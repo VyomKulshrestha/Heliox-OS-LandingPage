@@ -15,6 +15,8 @@ PAGES = [
         "eyebrow": "Voice-controlled desktop automation",
         "title": "Speak a task. Keep control.",
         "lede": "Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app—so speaking does not bypass planning, approvals, or verification.",
+        "meta_title": "Open-source voice-controlled desktop automation | Heliox OS",
+        "meta_description": "Heliox turns opt-in voice input into the same permission-checked actions as typed requests, so speaking does not bypass planning, approvals or verification.",
         "facts": ["Opt-in microphone", "Continuous listening available", "Same approval policy as text"],
         "does": [
             "Recognizes a wake phrase or an explicit listening session and converts speech to a command.",
@@ -54,6 +56,8 @@ PAGES = [
         "eyebrow": "Browser and application control",
         "title": "From intent to visible action.",
         "lede": "Heliox can open websites and installed applications, inspect supported browser interfaces, choose a likely target, act, and report what actually happened instead of declaring success after dispatch alone.",
+        "meta_title": "Browser and application control by an AI agent | Heliox OS",
+        "meta_description": "Heliox opens websites and apps, inspects supported browser interfaces, acts on a likely target and reports what actually happened instead of assuming success.",
         "facts": ["Browser + desktop actions", "Target resolution", "Postcondition checks"],
         "does": [
             "Opens URLs, navigates pages, and performs supported element-level browser actions.",
@@ -90,6 +94,8 @@ PAGES = [
         "eyebrow": "Gesture and gaze control",
         "title": "On-device visual intent, bounded by safety.",
         "lede": "The camera pipeline derives hand gestures and a coarse gaze region on the user's device. It combines temporal and spatial checks to reduce face-driven and single-frame false positives.",
+        "meta_title": "On-device gesture and gaze computer control | Heliox OS",
+        "meta_description": "Heliox reads hand gestures and a coarse gaze region on your device, with temporal and spatial checks that reduce face-driven and single-frame false positives.",
         "facts": ["On-device inference", "Temporal confirmation", "Coarse gaze regions"],
         "does": [
             "Tracks hand landmarks and uses depth-aware geometry for supported gesture labels.",
@@ -107,6 +113,8 @@ PAGES = [
         "eyebrow": "Autonomous workflows",
         "title": "Long-running work without unlimited authority.",
         "lede": "Heliox can plan multi-step work, run independent actions, recover durable tasks, and offer a next step—while keeping high-risk or irreversible effects behind supervision.",
+        "meta_title": "Autonomous desktop workflows with approval gates | Heliox OS",
+        "meta_description": "Heliox plans multi-step work, runs independent actions, recovers durable tasks and offers a next step, keeping high-risk or irreversible effects supervised.",
         "facts": ["Durable jobs", "Bounded parallelism", "Interruptible execution"],
         "does": [
             "Breaks a goal into registered actions and routes them to specialist agents.",
@@ -124,6 +132,8 @@ PAGES = [
         "eyebrow": "Plugin marketplace",
         "title": "Extend Heliox without hiding trust decisions.",
         "lede": "Plugins add actions and integrations through declared manifests. The public marketplace is repository-governed so a submission can be reviewed, tested, and distributed without rebuilding the desktop application for every listing change.",
+        "meta_title": "Moderated plugin marketplace for agent actions | Heliox OS",
+        "meta_description": "Heliox plugins add actions and integrations through declared manifests, listed in a repository-moderated marketplace with hash verification and review.",
         "facts": ["Manifest-declared capabilities", "Hash verification", "Repository moderation"],
         "does": [
             "Lists approved marketplace packages from a versioned public catalog.",
@@ -141,6 +151,8 @@ PAGES = [
         "eyebrow": "Heliox OS neural intent research",
         "title": "Synthetic and recorded EEG research—not validated live brain control.",
         "lede": "Heliox OS includes a bounded neural-intent research path for BrainFlow synthetic signals, recorded EEG playback, and the public PhysioNet EEGBCI motor-imagery dataset.",
+        "meta_title": "Neural intent research on EEG, not live control | Heliox OS",
+        "meta_description": "Heliox OS neural intent research uses BrainFlow synthetic signals, recorded EEG playback and the PhysioNet EEGBCI dataset, with no live brain-control claim.",
         "facts": ["Synthetic signals", "Recorded EEG", "Non-neural arming required"],
         "does": [
             "Streams BrainFlow synthetic-board data through the neural ingestion contract.",
@@ -172,6 +184,7 @@ PAGES = [
         "eyebrow": "Codex and Claude subscription model access",
         "title": "Use your existing AI subscription—without handing Heliox your login.",
         "lede": "Heliox can ask an officially authenticated Codex or Claude Code CLI to produce a text-only plan while keeping credentials, tools, approvals, execution, and verification inside their proper trust boundaries.",
+        "meta_description": "Heliox can ask an officially signed-in Codex or Claude Code CLI for a text-only plan without taking your login. Approvals and execution stay in Heliox.",
         "facts": ["Official provider CLI", "Selectable provider model", "Bounded usage evidence"],
         "does": [
             "Checks provider CLI availability and login status without reading or copying OAuth files.",
@@ -313,8 +326,8 @@ def render_html(page: dict[str, object]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(page['eyebrow'])} | Heliox OS</title>
-  <meta name="description" content="{esc(page['lede'])}">
+  <title>{esc(page.get('meta_title') or str(page['eyebrow']) + ' | Heliox OS')}</title>
+  <meta name="description" content="{esc(page.get('meta_description') or page['lede'])}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{SITE}/{slug}.html">
   <link rel="alternate" type="text/markdown" href="{SITE}/{slug}.md">

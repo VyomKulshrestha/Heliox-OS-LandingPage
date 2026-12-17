@@ -16,6 +16,7 @@ PAGES = [
         "other": "Copilot on Windows",
         "title": "Heliox OS vs Copilot on Windows",
         "lede": "Both accept conversational input, but they solve different problems: Heliox is an open-source execution system for registered desktop actions; Copilot on Windows is Microsoft's assistant with Windows-specific chat, vision, file, web, and settings-help experiences.",
+        "meta_description": "Heliox OS runs registered desktop actions as open-source software; Copilot on Windows is Microsoft's assistant for chat, vision, files, web and settings help.",
         "rows": [
             ("Primary role", "Execute and verify registered desktop, browser, integration, and workflow actions.", "Answer, inspect, search, view, and guide through Windows and Copilot experiences."),
             ("System changes", "Can perform supported changes subject to Heliox permission tiers and approvals.", "Microsoft documents PC Insights as informational: it cannot fix issues, make system changes, or run troubleshooting automatically."),
@@ -38,6 +39,8 @@ PAGES = [
         "other": "Open Interpreter",
         "title": "Heliox OS vs Open Interpreter",
         "lede": "Both are open-source agents that can act on a computer. Current Open Interpreter emphasizes a coding-agent harness for low-cost models; Heliox emphasizes a multimodal desktop companion, a declared action registry, specialist routing, and policy-gated system automation.",
+        "meta_title": "Heliox OS vs Open Interpreter | Honest agent comparison",
+        "meta_description": "Both act on a computer. Open Interpreter centers on a coding-agent harness for low-cost models; Heliox on a desktop companion with a declared action registry.",
         "rows": [
             ("Primary role", "Published v0.16.0 desktop and browser automation through 162 declared action types and 21 executable specialists; 22 actions currently have a separate observed post-condition verifier and the other 140 rely on the executor result.", "A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility."),
             ("Execution shape", "Typed actions with declared permission tiers, approval requirements, provider ownership, and verification metadata.", "Commands inside native sandboxing plus MCP, skills, hooks, permissions, and computer-use QA tools."),
@@ -60,6 +63,7 @@ PAGES = [
         "other": "Traditional automation",
         "title": "Heliox OS vs scripts, macros, and RPA",
         "lede": "Traditional automation is often the right answer. Heliox adds language-driven planning and cross-tool coordination when a fixed script is too rigid, but it also adds model uncertainty that deterministic automation avoids.",
+        "meta_description": "Scripts, macros and RPA are often the right answer. Heliox adds language-driven planning when a fixed script is too rigid, at the cost of model uncertainty.",
         "rows": [
             ("Input", "Natural-language goals plus optional voice, gesture, gaze, and contextual follow-up.", "Explicit code, selectors, rules, macros, or recorded steps."),
             ("Behavior", "Selects from registered actions and adapts a plan to available context.", "Repeats a predefined procedure; behavior is predictable when inputs and environment stay stable."),
@@ -132,8 +136,8 @@ def render_html(page: dict[str, object]) -> str:
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(page['title'])} | Honest comparison</title>
-  <meta name="description" content="{esc(page['lede'])}"><meta name="robots" content="index, follow">
+  <title>{esc(page.get('meta_title') or str(page['title']) + ' | Honest comparison')}</title>
+  <meta name="description" content="{esc(page.get('meta_description') or page['lede'])}"><meta name="robots" content="index, follow">
   <link rel="canonical" href="{SITE}/{slug}.html"><link rel="alternate" type="text/markdown" href="{SITE}/{slug}.md">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap"><link rel="stylesheet" href="content-page.css">
   <script type="application/ld+json">{structured}</script>

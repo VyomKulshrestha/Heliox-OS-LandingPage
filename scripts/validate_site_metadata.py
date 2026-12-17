@@ -347,7 +347,7 @@ def main() -> None:
     developer_html = (ROOT / "developers.html").read_text(encoding="utf-8")
     developer_markdown = (ROOT / "developers.md").read_text(encoding="utf-8")
     required_developer_contracts = (
-        "Heliox OS Developer Portal | API, OpenAPI and MCP",
+        "Heliox OS Developer Portal | Read-Only API, OpenAPI and MCP",
         '<link rel="canonical" href="https://www.helioxos.dev/developers">',
         'href="https://www.helioxos.dev/developers.md"',
         'href="https://www.helioxos.dev/openapi.json"',
@@ -460,6 +460,14 @@ def main() -> None:
             raise SystemExit(f"canonical or description metadata is missing/duplicated: {url}")
         if len(title) != 1 or not title[0].strip() or title[0] in titles or not any(tag == "h1" for tag, _ in metadata.tags):
             raise SystemExit(f"page needs a unique title and a visible h1: {url}")
+        # Bing Webmaster Tools flags titles over 60 characters, snippets outside
+        # its range, and pages with more than one h1.
+        if not 50 <= len(unescape(title[0]).strip()) <= 60:
+            raise SystemExit(f"search title must be 50-60 characters: {url}")
+        if not 120 <= len(descriptions[0]) <= 158:
+            raise SystemExit(f"meta description must be 120-158 characters: {url}")
+        if sum(tag == "h1" for tag, _ in metadata.tags) != 1:
+            raise SystemExit(f"page must have exactly one h1: {url}")
         if any("noindex" in value.lower() for value in robots):
             raise SystemExit(f"sitemap includes a noindex page: {url}")
         titles.add(title[0])

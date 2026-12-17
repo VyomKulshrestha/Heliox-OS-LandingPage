@@ -924,7 +924,7 @@ main, footer { position: relative; z-index: 1; }
     letter-spacing: 0.22em;
 }
 
-.heliox-scroll-fallback__copy h1 {
+.heliox-scroll-fallback__copy h2 {
     margin: 1.25rem 0;
     font: 600 clamp(3.4rem, 7vw, 7.5rem)/0.9 'Space Grotesk', sans-serif;
     letter-spacing: -0.065em;
