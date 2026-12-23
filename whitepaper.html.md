@@ -1,29 +1,52 @@
-# Heliox OS Security Overview
+# Is Heliox OS safe?
 
-Version 1.1, August 2026.
+Version 1.2, 23 December 2026, for Heliox OS v0.17.0.
+
+Heliox can change files, run code and control applications, so it shows the plan before anything runs and risky steps wait for you to press Approve. No software that acts on your computer is free of risk: read the approval card, keep backups, and do not run Heliox as administrator or root for ordinary work.
+
+## What checks a plan
+
+Each step gets a permission tier and a risk score in code. Three reviewers can then look at the plan:
+
+- a second model checks the plan against your words, before it runs whenever a step could do harm;
+- a safety reviewer reads the plans the risk score marks as dangerous;
+- an optional local model, Gnomon, can ask for one more check.
+
+A reviewer can stop a plan or ask for your approval. None can remove an approval a step needs. The approval card says in one sentence what each step will do and marks it "Can undo" or "Can't undo".
+
+## Execution controls
+
+- Actions are classified from read-only through root-level risk, and higher-risk actions require confirmation.
+- Interactive, autonomous, voice, gesture, background and specialist sources have enforced permission floors and deny lists. Per-task overrides can narrow authority and cannot widen it.
+- Plans are schema-validated. Risky plans can receive a critic review, a simulation report, a learned-risk warning and explicit confirmation.
+- Undo puts back recorded file, clipboard, environment-variable, volume and brightness changes, leaves alone what you changed since, and names what it could not put back.
+- Snapshots are used where a supported backend exists. A required snapshot fails closed when unavailable.
+
+## What always asks, and what is refused
+
+- Asks every time: shell commands, scripts, code outside the isolating container, and any write into a place the system runs by itself, such as start-up folders, the task scheduler, shell profiles and LaunchAgents.
+- Spoken requests: a spoken "yes" approves nothing and a spoken "no" denies. Only a click or a typed confirmation in the window approves. Administrator steps, system schedules and local network addresses stay refused for spoken requests.
+- Background jobs and triggers may do only what whoever started or made them could do directly.
+- A password or token inside a web address is taken out and the request stops. A local network address is reached only when you asked for it, and the card names it.
+- Every task that ran actions leaves a signed receipt you can check.
+
+The rules are published in [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md).
 
 ## Credential storage
 
 Heliox stores API credentials through Windows Credential Manager, macOS Keychain, or a Secret Service-compatible Linux keyring. It does not fall back to a machine-derived application vault when secure credential storage is unavailable. Secrets are redacted from application logs, but users remain responsible for their operating-system account and third-party providers.
 
-## Execution controls
-
-- Actions are classified from read-only through root-level risk.
-- Higher-risk operations require confirmation.
-- Interactive, autonomous, voice, gesture, background, and specialist sources have enforceable permission floors and deny lists.
-- Per-task overrides can narrow but cannot widen source authority.
-- Plans are schema-validated, and risky plans can receive critic review, simulation, learned-risk warnings, and explicit confirmation.
-- Snapshots are used where a supported backend exists; a required snapshot fails closed when unavailable.
-
 ## External communication
 
-When a user configures an external model or integration, the desktop daemon connects directly to that provider over its HTTPS API rather than through a Heliox-operated prompt proxy. The selected provider also governs transport, retention, authentication, regional processing, and availability. Local-only Ollama operation is available for supported models and tasks.
+When a user configures an external model or integration, the desktop daemon connects directly to that provider over its HTTPS API rather than through a Heliox-operated prompt proxy. The selected provider also governs transport, retention, authentication, regional processing and availability. Local-only operation is available for supported models and tasks.
 
 ## Auditing
 
 Heliox maintains local execution records and separate HMAC-SHA256 hash-chained audit stores for security-sensitive gateway and permission decisions. These records improve tamper detection but cannot make a compromised computer trustworthy.
 
 ## Known boundaries
+
+The installers are not code-signed or notarised yet. 6 of the 106 actions that change something have no independent check afterwards. Messages, web form submissions, shell commands and package changes can never be undone.
 
 Heliox is security-sensitive automation software, not a formally verified security boundary. Platform protections differ. The optional syscall guard is Linux-specific, desktop permissions require operating-system consent, external effects can be irreversible, and hardware-dependent features require testing on the user's device. Learned models can add caution but cannot remove deterministic warnings or grant authority.
 

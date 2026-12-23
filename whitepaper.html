@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Heliox OS Security Whitepaper | Permissions and Auditing</title>
-    <meta name="description" content="Heliox OS security design: OS credential storage, permission tiers, source-scoped authority, hash-chained audit records, rollback limits and known boundaries." />
+    <title>Is Heliox OS safe? | Approvals, undo and known limits</title>
+    <meta name="description" content="How Heliox OS checks a plan before it acts: permissions, three reviewers, approval cards, undo and signed receipts, plus what it refuses and its limits." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.helioxos.dev/whitepaper.html" />
     <link rel="alternate" type="text/markdown" href="https://www.helioxos.dev/whitepaper.html.md" title="Heliox OS security whitepaper in Markdown" />
@@ -104,13 +104,13 @@
             <!-- Background glow -->
             <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[150px] pointer-events-none"></div>
             
-            <h1 class="text-5xl md:text-6xl font-headline font-bold text-white mb-4 tracking-tight drop-shadow-lg relative z-10">Security Whitepaper</h1>
-            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Version: 1.1 — August 2026</p>
+            <h1 class="text-5xl md:text-6xl font-headline font-bold text-white mb-4 tracking-tight drop-shadow-lg relative z-10">Is Heliox OS safe?</h1>
+            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Version 1.2, 23 December 2026, for v0.17.0</p>
             
             <div class="space-y-10 text-on-surface-variant text-lg leading-relaxed font-light relative z-10">
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">1. Introduction</h2>
-                    <p>Heliox OS is built to be the highly advanced, deeply integrated AI system control layer for your edge device, granting autonomous agents unprecedented access to system modules. Because of this power, rigorous security architecture is inherently critical.</p>
+                    <h2 class="text-2xl font-headline font-bold text-white">1. The short answer</h2>
+                    <p>Heliox can change files, run code and control applications, so it shows the plan before anything runs and risky steps wait for you to press Approve. No software that acts on your computer is free of risk: read the approval card, keep backups, and do not run Heliox as administrator or root for ordinary work.</p>
                 </section>
                 
                 <section class="space-y-4">
@@ -119,16 +119,35 @@
                 </section>
                 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-primary">3. Agent Execution Sandboxing</h2>
-                    <p>Intelligent system agents present unique risks concerning code execution. Heliox layers deterministic controls around planned actions:</p>
+                    <h2 class="text-2xl font-headline font-bold text-primary">3. What checks a plan</h2>
+                    <p>Each step gets a permission tier and a risk score in code. Three reviewers can then look at the plan:</p>
+                    <ul class="list-disc pl-6 space-y-2 text-white/70">
+                        <li>a second model checks the plan against your words, before it runs whenever a step could do harm;</li>
+                        <li>a safety reviewer reads the plans the risk score marks as dangerous;</li>
+                        <li>an optional local model, Gnomon, can ask for one more check.</li>
+                    </ul>
+                    <p>A reviewer can stop a plan or ask for your approval. None can remove an approval a step needs. The approval card says in one sentence what each step will do and marks it "Can undo" or "Can't undo".</p>
+                    <p>The controls underneath:</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
                         <li><strong>Permission tiers:</strong> Actions are classified from read-only through root-level risk, with confirmation gates for higher-risk operations.</li>
                         <li><strong>Source-scoped authority:</strong> Interactive, autonomous, voice, gesture, background, and specialist sources have enforced permission floors and deny lists that task-level overrides can narrow but cannot widen.</li>
                         <li><strong>Validation and review:</strong> Plans are schema-validated; risky plans can receive an independent critic review, simulation report, learned-risk warning, and explicit user confirmation.</li>
-                        <li><strong>Rollback boundaries:</strong> Snapshots are used where a supported backend exists. Required snapshots fail closed when unavailable; not every external or irreversible effect can be rolled back.</li>
+                        <li><strong>Rollback boundaries:</strong> Undo puts back recorded file, clipboard, environment-variable, volume and brightness changes, leaves alone what you changed since, and names what it could not put back. Snapshots are used where a supported backend exists. Required snapshots fail closed when unavailable; not every external or irreversible effect can be rolled back.</li>
                     </ul>
                 </section>
-                
+
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-headline font-bold text-white">What always asks, and what is refused</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-white/70">
+                        <li><strong>Asks every time:</strong> shell commands, scripts, code outside the isolating container, and any write into a place the system runs by itself, such as start-up folders, the task scheduler, shell profiles and LaunchAgents.</li>
+                        <li><strong>Spoken requests:</strong> a spoken "yes" approves nothing and a spoken "no" denies. Only a click or a typed confirmation in the window approves. Administrator steps, system schedules and local network addresses stay refused for spoken requests.</li>
+                        <li><strong>Background jobs and triggers:</strong> they may do only what whoever started or made them could do directly.</li>
+                        <li><strong>Web addresses:</strong> a password or token inside a web address is taken out and the request stops. A local network address is reached only when you asked for it, and the card names it.</li>
+                        <li><strong>Receipts:</strong> every task that ran actions leaves a signed receipt you can check.</li>
+                    </ul>
+                    <p>The rules are published in <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md" class="text-primary hover:text-white transition-colors underline decoration-primary/50 underline-offset-4">SECURITY_DESIGN.md</a>.</p>
+                </section>
+
                 <section class="space-y-4">
                     <h2 class="text-2xl font-headline font-bold text-white">4. API Communication Security</h2>
                     <p>When a user configures an external model or integration, the desktop daemon connects directly to that provider over its HTTPS API rather than through a Heliox-operated prompt proxy. Transport security, retention, authentication, regional processing, and availability are also governed by the selected provider. Local-only Ollama operation remains available for supported models and tasks.</p>
@@ -141,7 +160,7 @@
 
                 <section class="space-y-4">
                     <h2 class="text-2xl font-headline font-bold text-white">6. Known Boundaries</h2>
-                    <p>Heliox is security-sensitive automation software, not a formally verified security boundary. Platform protections differ: the optional syscall guard is Linux-specific, desktop permissions require operating-system consent, browser and external-service effects may be irreversible, and hardware-dependent camera, microphone, gaze, gesture, or neural behavior requires testing on the user's device. Learned models can add caution but cannot remove deterministic warnings or grant authority.</p>
+                    <p>The installers are not code-signed or notarised yet. 6 of the 106 actions that change something have no independent check afterwards. Messages, web form submissions, shell commands and package changes can never be undone. Heliox is security-sensitive automation software, not a formally verified security boundary. Platform protections differ: the optional syscall guard is Linux-specific, desktop permissions require operating-system consent, browser and external-service effects may be irreversible, and hardware-dependent camera, microphone, gaze, gesture, or neural behavior requires testing on the user's device. Learned models can add caution but cannot remove deterministic warnings or grant authority.</p>
                 </section>
 
                 <section class="space-y-4">
@@ -159,7 +178,7 @@
                 HELIOX OS
             </div>
             <div class="text-white/40 font-['Space_Grotesk'] text-[10px] uppercase tracking-widest">
-                &copy; 2026 Heliox OS. The Sentient Interface.
+                &copy; 2026 Heliox OS. MIT licensed.
             </div>
         </div>
     </footer>

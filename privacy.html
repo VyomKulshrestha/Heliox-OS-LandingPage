@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Heliox OS Privacy Policy | Local-First Data Handling</title>
-    <meta name="description" content="How Heliox OS handles data: local-first execution, optional cloud model providers, no first-party analytics, OS credential storage, undo copies and receipts." />
+    <meta name="description" content="What Heliox OS keeps on your computer, what a cloud model provider receives, what the live companion never reads, and how to clear undo copies and receipts." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.helioxos.dev/privacy.html" />
     <link rel="alternate" type="text/markdown" href="https://www.helioxos.dev/privacy.html.md" title="Heliox OS privacy policy in Markdown" />
@@ -105,7 +105,7 @@
             <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] pointer-events-none"></div>
             
             <h1 class="text-5xl md:text-6xl font-headline font-bold text-white mb-4 tracking-tight drop-shadow-lg relative z-10">Privacy Policy</h1>
-            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Effective Date: October 26, 2026</p>
+            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Effective Date: December 23, 2026</p>
             
             <div class="space-y-10 text-on-surface-variant text-lg leading-relaxed font-light relative z-10">
                 <section class="space-y-4">
@@ -120,7 +120,7 @@
                 
                 <section class="space-y-4">
                     <h2 class="text-2xl font-headline font-bold text-secondary">3. Hybrid Cloud Mode (Optional)</h2>
-                    <p>Users can configure external model providers such as Anthropic Claude, OpenAI, Google Gemini, OpenRouter, or Meta. OpenRouter can route a request to the exact catalog model ID the user selects, including current DeepSeek IDs. Heliox 0.16.0 can also invoke an officially authenticated Codex or Claude Code CLI as a text-only planning helper without reading or copying provider OAuth files. Prompt context still reaches the selected provider under its account, retention, quota, and privacy terms. When an external provider is selected:</p>
+                    <p>Users can configure external model providers such as Anthropic Claude, OpenAI, Google Gemini, OpenRouter, or Meta. OpenRouter can route a request to the exact catalog model ID the user selects, including current DeepSeek IDs. Heliox can also invoke an officially authenticated Codex or Claude Code CLI as a text-only planning helper without reading or copying provider OAuth files. Prompt context still reaches the selected provider under its account, retention, quota, and privacy terms. When an external provider is selected:</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
                         <li>Prompts and the context needed for the requested task are sent directly from the device to that provider. Depending on the feature, context can include user instructions, extracted screen text, screenshots, files, or action results.</li>
                         <li>Heliox OS acts purely as a local interface client.</li>
@@ -169,12 +169,23 @@
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">8. Open Source Verifiability</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">8. The Live Companion</h2>
+                    <p>The live companion is off until you turn it on. When on, it checks the text field you are typing in and what you say to Heliox, and shows a card when it notices a slip.</p>
+                    <ul class="list-disc pl-6 space-y-2 text-white/70">
+                        <li>Password fields, Heliox's own window and the apps on the "Apps Heliox never reads" list are never read. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings.</li>
+                        <li>What it reads is not logged, stored or sent. A notification carries only the short piece of text it is about, with keys shortened.</li>
+                        <li>It keeps two things, both listed in Settings, Your data with a Clear button: a count of helpful and unwelcome corrections, and how long you pause while typing. Neither contains text.</li>
+                        <li>Reading the screen for errors is a separate setting, off by default.</li>
+                    </ul>
+                </section>
+
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-headline font-bold text-white">9. Open Source Verifiability</h2>
                     <p>Because the core engine is open-source, you do not have to trust our words blindly. You can independently verify our data routing and privacy claims by reviewing the underlying Python code and execution nodes directly at our <a href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank" class="text-primary hover:text-white transition-colors underline decoration-primary/50 underline-offset-4">GitHub Repository</a>.</p>
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">9. Contact Information</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">10. Contact Information</h2>
                     <p>For privacy-related inquiries, open-source feedback, or to discuss our cryptographic protocols, please reach out via email: <button onclick="navigator.clipboard.writeText('vyomkulshrestha2004@gmail.com'); const t = this; const o = t.innerText; t.innerText = 'Copied!'; setTimeout(() => t.innerText = o, 2000);" class="text-secondary hover:text-white transition-colors underline decoration-secondary/50 font-mono">vyo***@gmail.com</button>.</p>
                 </section>
             </div>
@@ -188,7 +199,7 @@
                 HELIOX OS
             </div>
             <div class="text-white/40 font-['Space_Grotesk'] text-[10px] uppercase tracking-widest">
-                &copy; 2026 Heliox OS. The Sentient Interface.
+                &copy; 2026 Heliox OS. MIT licensed.
             </div>
         </div>
     </footer>

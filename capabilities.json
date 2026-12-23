@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "product": {
     "name": "Heliox OS",
-    "version": "0.16.0",
+    "version": "0.17.0",
     "kind": "desktop AI system-control agent",
     "license": "MIT",
     "declared_platforms": [
@@ -19,12 +19,82 @@
   "sources": {
     "action_registry": {
       "path": "daemon/pilot/actions.py",
-      "sha256": "8137a14cd89b663683461ab2b7ec504d6617406a48b8ddddd88202a68c03c942"
+      "sha256": "6dde449a96ffa78843358f4fa19597475ab06bac8ce7b7e5210e2127bda44f9e"
     },
     "postcondition_verifier": {
       "path": "daemon/pilot/agents/verifier.py",
-      "sha256": "8bb9946f7a7e0c29abd2adaa41268f155f2d5ebb532d9d2aacdeff2062b33c8a"
+      "sha256": "42d7db38ee3df6f43fa1808c4fe3b9cda1d7cf0ccb877e0cc3e52dc2334c6ed1"
     },
+    "postcondition_area_modules": [
+      {
+        "path": "daemon/pilot/agents/postconditions/__init__.py",
+        "sha256": "eb102b62de6851b951547451f4de87b6a656c9ec05b7388f36c3e18973661ce1"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/_in_step.py",
+        "sha256": "d329e569ac499501249ae89ff5553f5dc6dabd5fd3c5818479fde59a13e5ff4d"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/_read_only.py",
+        "sha256": "1585a36dd9dad6cacd30b50da3c370bc5fec1d01a7d3c167f55c3e28a8097831"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/_run_deletions.py",
+        "sha256": "ed960931bcdc9767b583047e23c5a2ece64fdf9c2d11710c8bfa39e9dd6cbefb"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/_unobservable.py",
+        "sha256": "7b9fdc8f0b13613bece4c1d59d1c3b3b4c17a082b78051a682917c82e5dc69a4"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/browser.py",
+        "sha256": "94b83cf3cf76c73257bf1df9e718d54edb6dc71a664d3652688037a6fb4c4e1d"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/browser_ui.py",
+        "sha256": "5f6d9261b1e41001f4a10f71eb1dd372d11e3d4c98c140375fd0a111eee803f1"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/declared.py",
+        "sha256": "94a42812ef4af2ee11760e04492f90fca04a71859792cf0f9296f4c1c725cccc"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/desktop_input.py",
+        "sha256": "e73e70294c79833f052c991d476fa2baf1e68362ab5f13876e4e74687d878a87"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/files.py",
+        "sha256": "5c5e47fb9146f8fee52eb42e46baa3db4133145cbebf7908fcdce0cfeb863a0d"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/git_repo.py",
+        "sha256": "f6b690ddcd661c9f02ae0f8c60a9169bae9042b78b1ab60cad9bceaadf80fe8c"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/local_state.py",
+        "sha256": "2a328b27b9cc45de122d1fb6ebf2d0cc886b369956e3a09eb7623c753414c6e2"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/mail_calendar.py",
+        "sha256": "90f4d2623e9131507d0a5bfbc175f9eb90ee75bfe255e4049ac8d0b29b4a87b9"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/messaging.py",
+        "sha256": "b5ca474bf97cb0b67ac0925382cbf1314eb9ab7c46addbe934f37b843a47b719"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/reads.py",
+        "sha256": "d91f455096c303c716b0ee1c61551fac581d7f1551ff85da635aaac9d686f81f"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/system_state.py",
+        "sha256": "1f81f599a79bec526cb8a1ac15700f34f4c0eda06d9ce0f4dfd074af999f2c5b"
+      },
+      {
+        "path": "daemon/pilot/agents/postconditions/triggers_schedules.py",
+        "sha256": "d4dd2ef5836e9d36bb0b4fd6c59c9074df629bd4bf7d27abf3ffd8550ae8815a"
+      }
+    ],
     "plugin_manifests": [
       {
         "path": "daemon/pilot/plugins/developer/manifest.json",
@@ -87,10 +157,13 @@
     "permission_tiers": {
       "destructive": 11,
       "read_only": 57,
-      "system_modify": 36,
-      "user_write": 58
+      "system_modify": 39,
+      "user_write": 55
     },
-    "independent_postcondition_verifiers": 22,
+    "independent_postcondition_verifiers": 85,
+    "declared_postcondition_verifiers": 15,
+    "read_only_actions": 56,
+    "effect_actions": 106,
     "plugins": 6,
     "mesh": {
       "specialists": 21,
@@ -157,9 +230,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "file_read_content_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -197,6 +271,7 @@
       ],
       "verification": {
         "method": "file_content_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -236,6 +311,7 @@
       ],
       "verification": {
         "method": "file_absence_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -275,6 +351,7 @@
       ],
       "verification": {
         "method": "move_source_and_destination_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -314,6 +391,7 @@
       ],
       "verification": {
         "method": "copy_destination_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -352,9 +430,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists a folder; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -391,9 +471,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Searches file names in a folder; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -430,9 +512,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Summarises a folder; a second reading would ask the same source, and what its limits leave out is said.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -463,9 +547,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Measures a folder; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -496,9 +582,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "file_hash_second_reading_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -529,9 +616,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Compares two files by hash; the comparison is the result.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -568,9 +657,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_file_mode_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -601,9 +691,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conflict_block_replaced_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -634,9 +725,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the working tree through git; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -667,9 +760,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads a diff through git; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -700,9 +795,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads history through git; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -733,9 +830,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "current_branch_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -766,9 +864,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "index_matches_worktree_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -799,9 +898,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "commit_content_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -832,9 +932,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "remote_ref_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -872,6 +973,7 @@
       ],
       "verification": {
         "method": "package_installed_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -911,6 +1013,7 @@
       ],
       "verification": {
         "method": "package_removed_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -923,7 +1026,7 @@
         "name": "system_modify",
         "approval_required": true,
         "snapshot_required": false,
-        "irreversible": false
+        "irreversible": true
       },
       "platform_support": {
         "platforms": [
@@ -949,9 +1052,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "packages_current_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -988,9 +1092,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Searches the package index; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1028,6 +1134,7 @@
       ],
       "verification": {
         "method": "service_active_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -1067,6 +1174,7 @@
       ],
       "verification": {
         "method": "service_inactive_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -1106,6 +1214,7 @@
       ],
       "verification": {
         "method": "service_active_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -1144,9 +1253,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "service_enabled_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -1183,9 +1293,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "service_disabled_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -1222,9 +1333,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads a unit's state from systemd; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1259,9 +1372,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads a GNOME setting; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1297,6 +1412,7 @@
       ],
       "verification": {
         "method": "setting_value_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -1305,9 +1421,9 @@
       "id": "dbus_call",
       "family": "desktop",
       "permission": {
-        "tier": 1,
-        "name": "user_write",
-        "approval_required": false,
+        "tier": 2,
+        "name": "system_modify",
+        "approval_required": true,
         "snapshot_required": false,
         "irreversible": false
       },
@@ -1333,9 +1449,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -1372,9 +1489,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -1411,18 +1529,19 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
       "id": "pty_exec",
       "family": "code",
       "permission": {
-        "tier": 1,
-        "name": "user_write",
-        "approval_required": false,
+        "tier": 2,
+        "name": "system_modify",
+        "approval_required": true,
         "snapshot_required": false,
         "irreversible": false
       },
@@ -1444,9 +1563,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -1483,9 +1603,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "unobservable_at_run_time",
+        "postcondition": "none",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "The page opens in the person's default browser, which is not Heliox's: no program can ask it which pages it shows. A launcher that fails (ShellExecute, open, xdg-open) fails the action; beyond that nothing can be read.",
+        "note": "No check is possible when it would run; the result says the change was requested, not done."
       }
     },
     {
@@ -1522,9 +1644,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_application_window_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -1568,6 +1691,7 @@
       ],
       "verification": {
         "method": "executor_result_only",
+        "postcondition": "none",
         "independent_postcondition": false,
         "note": "No independent post-condition check is currently registered."
       }
@@ -1601,6 +1725,7 @@
       ],
       "verification": {
         "method": "executor_result_only",
+        "postcondition": "none",
         "independent_postcondition": false,
         "note": "No independent post-condition check is currently registered."
       }
@@ -1633,9 +1758,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists running processes; the value moves between two readings, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1667,6 +1794,7 @@
       ],
       "verification": {
         "method": "process_absence_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -1699,9 +1827,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads one process's details; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1738,9 +1868,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the clipboard; there is no second source, and anyone can copy over it at any moment.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1777,9 +1909,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "clipboard_text_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -1810,9 +1943,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads system details; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1843,9 +1978,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads system health; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1869,12 +2006,6 @@
       },
       "providers": [
         {
-          "id": "builtin:pilot.agents.monitor_agent.MonitorAgent",
-          "name": "MonitorAgent",
-          "role": "monitor_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.system_agent.SystemAgent",
           "name": "SystemAgent",
           "role": "system_agent",
@@ -1882,9 +2013,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads free disk space; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1908,12 +2041,6 @@
       },
       "providers": [
         {
-          "id": "builtin:pilot.agents.monitor_agent.MonitorAgent",
-          "name": "MonitorAgent",
-          "role": "monitor_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.system_agent.SystemAgent",
           "name": "SystemAgent",
           "role": "system_agent",
@@ -1921,9 +2048,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads memory use; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1947,12 +2076,6 @@
       },
       "providers": [
         {
-          "id": "builtin:pilot.agents.monitor_agent.MonitorAgent",
-          "name": "MonitorAgent",
-          "role": "monitor_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.system_agent.SystemAgent",
           "name": "SystemAgent",
           "role": "system_agent",
@@ -1960,9 +2083,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads CPU load; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -1986,12 +2111,6 @@
       },
       "providers": [
         {
-          "id": "builtin:pilot.agents.monitor_agent.MonitorAgent",
-          "name": "MonitorAgent",
-          "role": "monitor_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.domain_agents.NetworkAgent",
           "name": "NetworkAgent",
           "role": "network_agent",
@@ -2005,9 +2124,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads network state; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2031,12 +2152,6 @@
       },
       "providers": [
         {
-          "id": "builtin:pilot.agents.monitor_agent.MonitorAgent",
-          "name": "MonitorAgent",
-          "role": "monitor_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.system_agent.SystemAgent",
           "name": "SystemAgent",
           "role": "system_agent",
@@ -2044,9 +2159,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads battery state; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2078,6 +2195,7 @@
       ],
       "verification": {
         "method": "shutdown_transition_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -2111,6 +2229,7 @@
       ],
       "verification": {
         "method": "restart_transition_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -2143,9 +2262,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "unobservable_at_run_time",
+        "postcondition": "none",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "A sleeping computer runs nothing, so it cannot look at its own sleep: on Linux and macOS the command returns before the computer sleeps, on Windows after it wakes. The result says sleep was requested.",
+        "note": "No check is possible when it would run; the result says the change was requested, not done."
       }
     },
     {
@@ -2176,9 +2297,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "session_locked_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2210,6 +2332,7 @@
       ],
       "verification": {
         "method": "logout_transition_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -2248,9 +2371,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "schedule_definition_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2287,9 +2411,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists scheduled tasks from the system scheduler; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2327,6 +2453,7 @@
       ],
       "verification": {
         "method": "schedule_absence_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -2359,9 +2486,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads an environment variable; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2392,9 +2521,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_environment_value_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -2425,9 +2555,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists environment variables; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2464,9 +2596,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists open windows; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2503,9 +2637,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "focused_window_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2543,6 +2678,7 @@
       ],
       "verification": {
         "method": "window_absence_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -2581,9 +2717,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "window_state_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2620,9 +2757,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "window_state_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2659,9 +2797,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the volume; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2698,9 +2838,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_volume_level_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -2737,9 +2878,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_mute_state_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -2776,9 +2918,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the brightness; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2815,9 +2959,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_brightness_level_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -2854,9 +2999,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "image_file_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2893,9 +3039,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists Wi-Fi networks; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -2932,9 +3080,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "wifi_network_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -2971,9 +3120,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "wifi_disconnected_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3004,9 +3154,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists disks from the operating system; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3037,9 +3189,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "mount_presence_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3071,6 +3224,7 @@
       ],
       "verification": {
         "method": "mount_absence_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -3103,9 +3257,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists user accounts; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3136,9 +3292,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the current user's details; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3182,6 +3340,7 @@
       ],
       "verification": {
         "method": "download_file_exists_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks an observed post-condition."
       }
@@ -3212,9 +3371,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads a registry value; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3243,9 +3404,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "registry_value_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3276,9 +3438,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads and summarises a log; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3315,9 +3479,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3354,9 +3519,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3393,9 +3559,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3432,9 +3599,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "pointer_position_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3471,9 +3639,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3510,9 +3679,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3549,9 +3719,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the pointer position; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3588,9 +3760,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_typed_text_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3627,9 +3800,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "keys_released_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3666,9 +3840,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "keys_released_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3705,9 +3880,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "keys_released_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -3744,9 +3920,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads screen text by OCR; the value moves between two readings, and no working OCR engine fails the action.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3783,9 +3961,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Finds text on screen; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3822,9 +4002,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Describes the screen with a model; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3861,9 +4043,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Maps on-screen elements; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3898,9 +4082,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the accessibility tree; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -3932,6 +4118,7 @@
       ],
       "verification": {
         "method": "conditional_exact_url_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
@@ -3964,9 +4151,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_click_effect_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -3997,9 +4185,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_click_effect_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4031,6 +4220,7 @@
       ],
       "verification": {
         "method": "conditional_field_value_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
@@ -4064,6 +4254,7 @@
       ],
       "verification": {
         "method": "conditional_field_value_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
@@ -4096,9 +4287,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_pointer_over_element_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4129,9 +4321,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_scroll_position_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4162,9 +4355,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_extract_fresh_reading_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4195,9 +4389,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_table_fresh_reading_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4228,9 +4423,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the links of the open page; a second reading would ask the same source, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4261,9 +4458,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -4294,9 +4492,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "image_file_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -4328,6 +4527,7 @@
       ],
       "verification": {
         "method": "conditional_field_value_postcondition",
+        "postcondition": "independent",
         "independent_postcondition": true,
         "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
@@ -4360,9 +4560,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_new_tab_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4393,9 +4594,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_tab_closed_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4426,9 +4628,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists the browser's tabs; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4459,9 +4663,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_front_tab_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4492,9 +4697,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_history_back_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4525,9 +4731,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_history_forward_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4558,9 +4765,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_reload_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4591,9 +4799,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Waits for a page condition; it fails when the condition does not arrive.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4624,9 +4834,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_browser_exited_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -4657,9 +4868,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the open page's address and title; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4690,9 +4903,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Reads the open page's structure; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4729,9 +4944,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "trigger_present_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -4768,9 +4984,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists triggers from the daemon's trigger engine; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -4807,9 +5025,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "trigger_absence_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -4846,9 +5065,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "trigger_engine_running_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -4885,9 +5105,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "trigger_engine_stopped_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -4918,18 +5139,19 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
       "id": "code_generate_and_run",
       "family": "code",
       "permission": {
-        "tier": 1,
-        "name": "user_write",
-        "approval_required": false,
+        "tier": 2,
+        "name": "system_modify",
+        "approval_required": true,
         "snapshot_required": false,
         "irreversible": false
       },
@@ -4951,9 +5173,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -4984,9 +5207,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Parses event text; the parsed fields are the result.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5018,6 +5243,7 @@
       ],
       "verification": {
         "method": "executor_result_only",
+        "postcondition": "none",
         "independent_postcondition": false,
         "note": "No independent post-condition check is currently registered."
       }
@@ -5050,9 +5276,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "caldav_event_fields_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -5083,9 +5310,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists events from the calendar server; a second reading would ask the same source, and calendars or events not read are said.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5116,9 +5345,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "caldav_event_absence_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -5155,9 +5385,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_file_parse_count_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -5194,9 +5425,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Searches file contents in a folder; a second reading would ask the same source, and where it stopped or what it skipped is said.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5226,12 +5459,6 @@
           "source": "builtin"
         },
         {
-          "id": "builtin:pilot.agents.rss_agent.RssAgent",
-          "name": "RssAgent",
-          "role": "rss_agent",
-          "source": "builtin"
-        },
-        {
           "id": "builtin:pilot.agents.web_agent.WebAgent",
           "name": "WebAgent",
           "role": "web_agent",
@@ -5239,9 +5466,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5278,9 +5506,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5323,9 +5552,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_sent_copy_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -5363,6 +5593,7 @@
       ],
       "verification": {
         "method": "executor_result_only",
+        "postcondition": "none",
         "independent_postcondition": false,
         "note": "No independent post-condition check is currently registered."
       }
@@ -5401,9 +5632,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_slack_read_back_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -5440,9 +5672,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "discord_message_read_back_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -5479,9 +5712,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Fetches a web page; the value moves between two readings, an error status fails the action, and a cut is said in the output.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5512,9 +5747,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "workspace_index_store_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks an observed post-condition."
       }
     },
     {
@@ -5545,9 +5781,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Searches the workspace index; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5578,9 +5816,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Fetches mail from the mail server; a second fetch would ask the same server and mark messages read, and messages or bodies left out are said.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5611,9 +5851,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Summarises fetched mail with a model; the summary is the result.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5644,9 +5886,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
-        "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "method": "conditional_threaded_reply_postcondition",
+        "postcondition": "independent",
+        "independent_postcondition": true,
+        "note": "Verifier checks this post-condition only when the live state is unambiguous; other outcomes remain executor-reported."
       }
     },
     {
@@ -5677,9 +5920,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Fetches invitations from the calendar server; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5710,9 +5955,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Compares local and remote calendars; the comparison is the result.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5743,9 +5990,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5776,9 +6024,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5809,9 +6058,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Detects on-screen elements; the value moves between two readings.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5842,9 +6093,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5875,9 +6127,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5914,9 +6167,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     },
     {
@@ -5947,9 +6201,11 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "read_only",
+        "postcondition": "read_only",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "reason": "Lists the tools of configured MCP servers; a second reading would ask the same source.",
+        "note": "Read-only: it changes nothing, so there is no post-condition to observe; a read that fails fails its action instead of returning an error message as data."
       }
     },
     {
@@ -5980,9 +6236,10 @@
         }
       ],
       "verification": {
-        "method": "executor_result_only",
+        "method": "declared_expect_postcondition",
+        "postcondition": "declared",
         "independent_postcondition": false,
-        "note": "No independent post-condition check is currently registered."
+        "note": "Checked only when the plan declares a read-only probe of the effect; without one the outcome is the executor's word."
       }
     }
   ],

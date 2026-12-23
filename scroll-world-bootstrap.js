@@ -15,7 +15,7 @@
         document.body.classList.add('scroll-world-loading');
         window.__helioxExploreRequested = true;
         loadScript('scroll-world.js?v=36')
-            .then(() => loadScript('scroll-world-init.js?v=28'))
+            .then(() => loadScript('scroll-world-init.js?v=29'))
             .catch(() => {
                 // The animated HTML/CSS fallback remains usable if optional
                 // cinematic media code cannot be loaded.

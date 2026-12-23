@@ -1,4 +1,4 @@
-# From intent to visible action.
+# Browser and application control by an AI agent
 
 > Heliox can open websites and installed applications, inspect supported browser interfaces, choose a likely target, act, and report what actually happened instead of declaring success after dispatch alone.
 
@@ -20,7 +20,7 @@ Status: **Implemented with platform limits**
 
 ## Safety boundary
 
-Sending messages, making purchases, changing accounts, and other external effects can be irreversible. Heliox keeps these actions inside permission and approval gates.
+Sending messages, making purchases, changing accounts, and other external effects can be irreversible. Heliox keeps these actions inside permission and approval gates. Its own browser goes through the same address check as its HTTP requests: a local network address is reached only when you asked for it, and the approval card names it.
 
 ## Known limitations
 

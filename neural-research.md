@@ -1,4 +1,4 @@
-# Synthetic and recorded EEG research—not validated live brain control.
+# Synthetic and recorded EEG research, not validated live brain control.
 
 > Heliox OS includes a bounded neural-intent research path for BrainFlow synthetic signals, recorded EEG playback, and the public PhysioNet EEGBCI motor-imagery dataset.
 
@@ -9,6 +9,7 @@ Status: **Software-verified; no live EEG claim**
 - Streams BrainFlow synthetic-board data through the neural ingestion contract.
 - Replays recorded EEG so the classifier and action proposal pipeline can be tested deterministically.
 - Benchmarks motor-imagery decoding with public EEGBCI data and an MNE CSP/LDA workflow.
+- Shows a Brain interface section in Settings (since v0.17.0) that says what works in software today and what waits for a headset. The section records, uploads and signs up for nothing.
 - Maps a recognized neural intent only to a bounded proposal that still needs independent arming and confirmation.
 
 ## Typical flow
@@ -24,7 +25,7 @@ A neural signal cannot self-arm, widen permissions, or directly control a danger
 
 ## Known limitations
 
-Synthetic and recorded-data results are not evidence of live EEG accuracy, individual calibration, brain control, medical utility, or clinical validation. Physical hardware work remains unverified until tested with participants and an actual device.
+Synthetic and recorded-data results are not evidence of live EEG accuracy, individual calibration, brain control, medical utility, or clinical validation. Nothing has been tested with a live headset on a person, and physical control is turned off in code. Physical hardware work remains unverified until tested with participants and an actual device.
 
 ## Neural intent FAQ
 

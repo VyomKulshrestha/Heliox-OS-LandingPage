@@ -41,7 +41,7 @@ def main() -> int:
                 errors.append(f"{name} does not discover {expected}")
 
     copilot = (ROOT / "heliox-vs-windows-copilot.md").read_text(encoding="utf-8")
-    if "PC Insights" not in copilot or "cannot fix issues" not in copilot:
+    if "getting-started page" not in copilot or "Windows Settings option" not in copilot:
         errors.append("Copilot comparison lost the feature-specific scope boundary")
     interpreter = (ROOT / "heliox-vs-open-interpreter.md").read_text(encoding="utf-8")
     if "current official repository" not in interpreter or "Apache-2.0" not in interpreter:

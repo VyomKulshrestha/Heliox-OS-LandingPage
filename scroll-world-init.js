@@ -10,9 +10,9 @@
                 id: 'awakening',
                 label: 'Awakening',
                 anchors: ['#top'],
-                eyebrow: 'v0.16.0 / VERIFIED AUTONOMY',
-                title: 'Your computer becomes an intelligent world.',
-                body: 'Heliox is a privacy-first AI system control agent that plans, executes, and verifies complex work across your computer using natural language, voice, vision, and gesture.',
+                eyebrow: 'v0.17.0 / OPEN-SOURCE DESKTOP AGENT',
+                title: 'Tell Heliox what you want done on your computer.',
+                body: 'It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake.',
                 accent: '#6deeff',
                 align: 'left',
                 still: 'assets/scroll-world/posters/clip-01-start.webp',
@@ -26,13 +26,13 @@
                 },
                 scroll: 1.9,
                 metrics: [
-                    { target: 162, label: 'action types on main' },
-                    { target: 30, suffix: '+', label: 'gestures' },
+                    { target: 162, label: 'kinds of action' },
+                    { target: 30, suffix: '+', label: 'opt-in gestures' },
                     { target: 21, label: 'specialist agents' },
-                    { value: 'Tier 5', label: 'security' }
+                    { value: '5', label: 'permission tiers' }
                 ],
                 cta: {
-                    primary: { label: 'Download v0.16.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0' },
+                    primary: { label: 'Download v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
                     secondary: { label: 'Explore source', href: 'https://github.com/VyomKulshrestha/Heliox-OS' }
                 }
             },
@@ -40,66 +40,66 @@
                 id: 'features',
                 label: 'Perception',
                 anchors: ['#features'],
-                eyebrow: 'INTERACTION + INTELLIGENCE',
-                title: 'Intent enters through every human channel.',
-                body: 'The perception field fuses voice, hand motion, live screen context, and adaptive calibration into one continuously aware command surface.',
+                eyebrow: 'WAYS TO ASK',
+                title: 'Type, talk or point.',
+                body: 'Every way of asking goes through the same plan, checks and approvals. Microphone and camera features stay off until you turn them on.',
                 accent: '#77efff',
                 align: 'right',
                 still: 'assets/scroll-world/posters/clip-02-start.webp',
                 clip: 'assets/scroll-world/clip-02.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-02.mp4',
                 signals: [
-                    { title: 'Voice & speech', body: 'Ambient wake word, VAD endpoints, barge-in, and real-time push-free dispatch.' },
-                    { title: '30+ hand gestures', body: 'Static poses, motion gestures, air drawing, cursor control, and opt-in gaze fusion.' },
-                    { title: 'Always-on awareness', body: 'A local computer-vision loop keeps the active app and screen state available to the planner.' },
-                    { title: 'Adaptive control', body: 'On-device calibration personalizes interaction thresholds while staying bounded and resettable.' }
+                    { title: 'Voice', body: 'Say "Hey Heliox" and ask. It answers out loud and stops talking when you start.' },
+                    { title: '30+ hand gestures', body: 'Poses, motion gestures and cursor control through your camera, processed on your computer.' },
+                    { title: 'Screen context', body: '"Read my screen" runs text recognition when you ask. What is on screen never approves an action.' },
+                    { title: 'Text only', body: 'Turn off "Speak aloud" and everything stays on screen as text.' }
                 ]
             },
             {
                 id: 'jarvis',
                 label: 'Cognition',
                 anchors: ['#jarvis', '#cognitive'],
-                eyebrow: 'JARVIS COGNITIVE FIELD',
-                title: 'A system that reasons before it acts.',
-                body: 'JARVIS keeps continuous awareness, estimates cognitive load locally, and coordinates guarded plan–execute–verify work with an execution companion.',
+                eyebrow: 'WHILE YOU WORK',
+                title: 'It speaks up before you send a mistake.',
+                body: 'Turn on the live companion and it notices a wrong weekday, a wrong sum, a pasted key or a risky command, and says so at your next pause.',
                 accent: '#b998ff',
                 align: 'left',
                 still: 'assets/scroll-world/posters/clip-03-start.webp',
                 clip: 'assets/scroll-world/clip-03.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-03.mp4',
                 signals: [
-                    { title: 'Proactive suggestions', body: 'Grounded next actions emerge from the current screen, memory, and verified results.' },
-                    { title: 'Execution companion', body: 'Plans can be reviewed, corrected, stopped, or redirected while work is still running.' },
-                    { title: 'Cognitive engine', body: 'Attention, stress, and load estimates adapt pacing, confirmations, and notification timing.' },
-                    { title: 'Persona fingerprint', body: 'A local, resettable engagement model tunes behavior without external tracking.' }
+                    { title: 'What it never reads', body: 'Password fields, its own window, and the apps on your list, which starts with 1Password, Bitwarden and KeePass.' },
+                    { title: 'What it keeps', body: 'Nothing it reads is logged, stored or sent.' },
+                    { title: 'Correct a running task', body: 'Ask a question, change the task or stop it while it is still running.' },
+                    { title: 'Next steps', body: 'It can offer a next step after a checked result. You decide whether it runs.' }
                 ]
             },
             {
                 id: 'release',
-                label: 'v0.16 Release',
+                label: 'v0.17 Release',
                 anchors: ['#release', '#architecture'],
-                eyebrow: 'HELIOX OS v0.16.0',
-                title: 'To-dos, watchers, habits, and quick answers.',
-                body: 'v0.16 keeps a to-do list by voice, tells you when an app closes or a download finishes, repeats reminders, tracks habits, and works out sums and world time on the spot. All 91 built-in commands are answered in code, and nothing new can act on its own.',
+                eyebrow: 'HELIOX OS v0.17.0 / 23 DECEMBER 2026',
+                title: 'Talk to it. Read each step in plain words.',
+                body: 'Each approval card says in one sentence what a step will do and whether it can be undone. From your last word to the first sound of the answer took 1.48 to 2.10 s (median by voice) and up to 4.33 s, on one laptop with synthetic questions, 24 November 2026.',
                 accent: '#c4a4ff',
                 align: 'right',
                 still: 'assets/scroll-world/posters/clip-04-start.webp',
                 clip: 'assets/scroll-world/clip-04.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-04-stream.mp4',
                 metrics: [
-                    { target: 162, label: 'release action types' },
-                    { target: 21, label: 'specialist agents' },
-                    { value: '91 / 91', label: 'commands answered in code' }
+                    { value: '85 / 106', label: 'changing actions checked afterwards' },
+                    { value: '3', label: 'reviewers on the approval card' },
+                    { target: 162, label: 'kinds of action' }
                 ],
                 signals: [
-                    { title: 'To-do list', body: 'Add, read, and finish items by voice. Open items show in the Today tab and the daily brief.' },
-                    { title: 'Tell me when', body: 'Watch for an app closing, a download finishing, or a full battery. Watchers only look and give up after a day.' },
-                    { title: 'Reminders and habits', body: 'Repeating reminders skip the night, app reminders wait for that app, and habit streaks show in Good morning.' },
-                    { title: 'Quick answers', body: 'Sums, conversions, countdowns, and world time are worked out in code. Generated passwords go to the clipboard only.' }
+                    { title: 'Speak it, click to approve', body: 'A spoken "yes" approves nothing. A spoken "no" denies.' },
+                    { title: 'Undo that says what it left', body: 'The undo card names anything it could not put back.' },
+                    { title: 'Limits on background jobs', body: 'A job may do only what whoever started it could do directly.' },
+                    { title: 'Known limits', body: 'Installers are not code-signed yet. No live headset test of the Brain interface.' }
                 ],
                 cta: {
-                    primary: { label: 'Get v0.16.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0' },
-                    secondary: { label: 'Read release notes', href: 'https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/releases/v0.16.0.md' }
+                    primary: { label: 'Get v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
+                    secondary: { label: 'What is new and known limits', href: 'release-0-17.html' }
                 }
             },
             {
@@ -135,23 +135,23 @@
                 id: 'actions',
                 label: 'Actions',
                 anchors: ['#actions'],
-                eyebrow: 'THE ACTION LATTICE',
-                title: '162 actions become one command language.',
-                body: 'The planner schema spans the operating system, browser, code, packages, windows, Git, devices, schedules, and integrations with complete provider coverage.',
+                eyebrow: 'WHAT IT CAN DO',
+                title: '162 kinds of action.',
+                body: 'Files, applications, the browser, code, packages, windows, Git, devices, schedules and connected services. What is available depends on your system, permissions and accounts.',
                 accent: '#67efff',
                 align: 'right',
                 still: 'assets/scroll-world/continuation/posters/clip-06-start.jpg',
                 clip: 'assets/scroll-world/continuation/clip-06.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-06.mp4',
                 metrics: [
-                    { target: 162, label: 'declared actions on main' },
+                    { target: 162, label: 'declared actions' },
                     { target: 17, label: 'capability groups' },
-                    { value: '162/162', label: 'provider coverage on main' }
+                    { value: '162/162', label: 'actions with a provider' }
                 ],
                 signals: [
                     { title: 'Operate', body: 'Files, processes, shell, windows, packages, power, audio, display, network, and clipboard.' },
                     { title: 'Build', body: 'Code execution, Git workflows, environment variables, plugins, WASM, and reusable skills.' },
-                    { title: 'Observe', body: 'Browser control, screenshots, vision, system information, and scheduled tasks.' }
+                    { title: 'Observe', body: 'Browser pages, screenshots, text on screen, system information, and scheduled tasks.' }
                 ],
                 cta: {
                     primary: { label: 'Explore all 162 actions', href: '#capability-explorer-dialog' },
@@ -162,41 +162,41 @@
                 id: 'plugins',
                 label: 'Ecosystem',
                 anchors: ['#plugins'],
-                eyebrow: 'EXTENSIBLE BY DESIGN',
-                title: 'The system grows without surrendering trust.',
-                body: 'Signed plugins, WASM boundaries, and reusable skills let Heliox expand into weather, media, smart-home, and future integrations without weakening the core.',
+                eyebrow: 'EXTEND IT',
+                title: 'Add plugins without giving up the checks.',
+                body: 'Reviewed marketplace plugins and signed local ones add weather, music or smart-home actions. Plugin actions pass through the same permissions and approvals.',
                 accent: '#c89cff',
                 align: 'left',
                 still: 'assets/scroll-world/continuation/posters/clip-07-start.jpg',
                 clip: 'assets/scroll-world/continuation/clip-07.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-07.mp4',
                 signals: [
-                    { title: 'Weather intelligence', body: 'Contextual forecasts become inputs for proactive planning and daily routines.' },
-                    { title: 'Media control', body: 'Spotify and audio workflows operate through the same verified action model.' },
-                    { title: 'Home automation', body: 'Home Assistant integrations connect physical spaces to the command horizon.' },
-                    { title: 'Signed execution', body: 'Ed25519 verification and scoped capabilities keep extensions attributable and bounded.' }
+                    { title: 'Weather', body: 'Ask for the weather in a place, by voice or text.' },
+                    { title: 'Spotify control', body: 'Playback, search and playlists.' },
+                    { title: 'Home Assistant', body: 'Connect smart-home devices.' },
+                    { title: 'Signed plugins', body: 'Unsigned or changed local packages are rejected before their code is loaded.' }
                 ]
             },
             {
                 id: 'security',
                 label: 'Security',
                 anchors: ['#security'],
-                eyebrow: 'THE SAFETY CORE',
-                title: 'Autonomy with brakes, memory, and proof.',
-                body: 'Heliox is designed to make powerful actions inspectable, permissioned, reversible, and private on the machine where they run.',
+                eyebrow: 'IS IT SAFE?',
+                title: 'The plan comes before anything runs.',
+                body: 'Risky steps wait for you to press Approve. Reviewers can stop a plan or ask for your approval; none can remove an approval a step needs.',
                 accent: '#8feee1',
                 align: 'right',
                 still: 'assets/scroll-world/continuation/posters/clip-08-start.jpg',
                 clip: 'assets/scroll-world/continuation/clip-08.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-08.mp4',
                 signals: [
-                    { title: 'Five-tier permissions', body: 'Risk determines whether work proceeds, simulates, confirms, or stops.' },
-                    { title: 'Safety critic + learned risk', body: 'Plans are challenged before execution and compared with bounded local risk history.' },
-                    { title: 'Snapshot rollback', body: 'Recoverable operations keep a concrete path back when outcomes drift.' },
-                    { title: 'Private foundations', body: 'Encrypted key storage, open-source voice, and mid-flight cancellation keep authority local.' }
+                    { title: 'Five permission tiers', body: 'System changes and destructive steps wait for approval.' },
+                    { title: 'Three reviewers', body: 'They answer in one strip on the card: Clear, Flagged, Stopped or Did not run.' },
+                    { title: 'Undo and receipts', body: 'Undo puts back recorded file, clipboard and setting changes. Each task that ran actions leaves a signed receipt.' },
+                    { title: 'Not everything can be undone', body: 'Messages, web forms, shell commands and package changes cannot. The card says so before you approve.' }
                 ],
                 cta: {
-                    primary: { label: 'Read security whitepaper', href: 'whitepaper.html' },
+                    primary: { label: 'How plans are checked', href: 'whitepaper.html' },
                     secondary: { label: 'Privacy policy', href: 'privacy.html' }
                 }
             },
@@ -204,32 +204,32 @@
                 id: 'install',
                 label: 'Install',
                 anchors: ['#install', '#try'],
-                eyebrow: 'ENTER THE SYSTEM',
-                title: 'Three platforms. One command horizon.',
-                body: 'Install Heliox on Windows, macOS, or Linux, then test the complete interaction loop from natural-language intent to verified execution.',
+                eyebrow: 'INSTALL',
+                title: 'Windows, macOS and Linux.',
+                body: 'Free and MIT-licensed. Nothing else is installed until you press "Set up Heliox", and each part shows its size first. The installers are not code-signed yet, so Windows and macOS warn before the first open.',
                 accent: '#76ebff',
                 align: 'left',
                 still: 'assets/scroll-world/continuation/posters/clip-09-start.jpg',
                 clip: 'assets/scroll-world/continuation/clip-09.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-09-stream.mp4',
                 signals: [
-                    { title: 'Windows', body: 'Download the current release and launch the native desktop experience.' },
-                    { title: 'macOS', body: 'Build from source with the same local-first agent and security model.' },
-                    { title: 'Linux', body: 'Run the open stack directly and extend the adapters for your environment.' },
-                    { title: 'Try the live loop', body: 'Speak, gesture, or type an objective and inspect every planned and verified step.' }
+                    { title: 'Windows 10 and 11', body: 'Run the setup .exe. In the SmartScreen window choose More info, then Run anyway. Smart App Control on Windows 11 blocks it.' },
+                    { title: 'macOS 10.15 or later', body: 'Choose the .dmg for Apple Silicon or Intel. If macOS cannot verify the app, use Open Anyway in Privacy & Security.' },
+                    { title: 'Linux (x86_64)', body: 'Install the .deb or .rpm, or run the AppImage.' },
+                    { title: 'Your model', body: 'Add your own key, sign in with a Codex or Claude subscription, or use a local model.' }
                 ],
                 cta: {
-                    primary: { label: 'Download release', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases' },
-                    secondary: { label: 'Installation docs', href: 'https://github.com/VyomKulshrestha/Heliox-OS#readme' }
+                    primary: { label: 'Download v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
+                    secondary: { label: 'What each system shows', href: 'release-0-17.html#install' }
                 }
             },
             {
                 id: 'contact',
                 label: 'Horizon',
                 anchors: ['#contact'],
-                eyebrow: 'THE COMMAND HORIZON',
-                title: 'Build the future of human–computer interaction.',
-                body: 'Heliox is open source, built independently, and growing with every contributor. Download it, inspect it, challenge it, and help shape what comes next.',
+                eyebrow: 'OPEN SOURCE',
+                title: 'Read the code. Try it. Say what broke.',
+                body: 'Heliox OS is free and open source. Download it, inspect it, and report what does not work.',
                 accent: '#bda1ff',
                 align: 'left',
                 still: 'assets/scroll-world/continuation/posters/clip-10-start.jpg',
@@ -244,13 +244,15 @@
                 footer: {
                     links: [
                         { label: 'About Heliox OS', href: 'what-is-heliox-os.html' },
+                        { label: 'FAQ', href: 'faq.html' },
+                        { label: 'Cost', href: 'cost.html' },
                         { label: 'Benchmarks', href: 'proof.html' },
                         { label: 'Documentation', href: 'https://github.com/VyomKulshrestha/Heliox-OS#readme' },
                         { label: 'Privacy', href: 'privacy.html' },
                         { label: 'Security', href: 'whitepaper.html' },
                         { label: 'YouTube', href: 'https://www.youtube.com/@HelioxOS' }
                     ],
-                    meta: '© 2026 HELIOX OS / v0.16.0'
+                    meta: '© 2026 HELIOX OS / v0.17.0'
                 }
             }
         ]

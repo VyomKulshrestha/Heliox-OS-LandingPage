@@ -13,7 +13,18 @@ function initializeCapabilityExplorer() {
     let loadPromise = null;
     let returnFocus = null;
 
-    const verificationState = (action) => action.verification?.independent_postcondition ? 'independent' : 'executor';
+    const verificationLabels = {
+        independent: 'Independent check afterwards',
+        declared: 'Checked when the plan declares it',
+        read_only: 'Read-only action',
+        executor: 'Executor result only'
+    };
+    const verificationState = (action) => {
+        const verification = action.verification || {};
+        if (verification.method === 'read_only') return 'read_only';
+        if (verification.independent_postcondition) return 'independent';
+        return verification.postcondition === 'declared' ? 'declared' : 'executor';
+    };
 
     const readableName = (value) => value
         .replace(/_/g, ' ')
@@ -51,7 +62,7 @@ function initializeCapabilityExplorer() {
         const verificationLink = createElement(
             'a',
             `capability-verification capability-verification--${verification}`,
-            verification === 'independent' ? 'Independent post-condition' : 'Executor result only'
+            verificationLabels[verification]
         );
 
         verificationLink.href = 'proof.html#verification-depth';
@@ -97,7 +108,7 @@ function initializeCapabilityExplorer() {
         filtered.forEach((action) => fragment.appendChild(renderAction(action)));
 
         results.replaceChildren(fragment);
-        resultCount.textContent = `${filtered.length} of ${actions.length} actions · ${representedSpecialists.size} specialists represented · ${independentCount} with independent post-condition checks`;
+        resultCount.textContent = `${filtered.length} of ${actions.length} actions · ${representedSpecialists.size} specialists represented · ${independentCount} with an independent check afterwards`;
 
         const url = currentStateUrl();
         stateLink.href = url.href;
@@ -113,7 +124,7 @@ function initializeCapabilityExplorer() {
         if (specialist && Array.from(specialistFilter.options).some((option) => option.value === specialist)) {
             specialistFilter.value = specialist;
         }
-        if (verification === 'independent' || verification === 'executor') {
+        if (Object.hasOwn(verificationLabels, verification)) {
             verificationFilter.value = verification;
         }
     };

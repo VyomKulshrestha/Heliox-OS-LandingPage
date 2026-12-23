@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heliox OS FAQ | Cost, safety, offline use, undo, setup</title>
+  <meta name="description" content="Answers about Heliox OS: what it does, what it costs, whether it is safe, what works offline, which systems it runs on, how undo works and how to fix setup.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.helioxos.dev/faq.html">
+  <link rel="alternate" type="text/markdown" href="https://www.helioxos.dev/faq.md">
+  <link rel="describedby" href="https://www.helioxos.dev/llms.txt" type="text/plain">
+  <meta property="og:title" content="Heliox OS FAQ | Cost, safety, offline use, undo, setup">
+  <meta property="og:description" content="Answers about Heliox OS: what it does, what it costs, whether it is safe, what works offline, which systems it runs on, how undo works and how to fix setup.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.helioxos.dev/faq.html">
+  <meta property="og:image" content="https://www.helioxos.dev/assets/v0.17/approval-card.webp">
+  <meta property="og:image:alt" content="Heliox OS approval card in dark mode. The strip shows Safety review: Flagged, World model: Stopped, Gnomon: Clear. Below it, step one copies a folder of 12,480 files and is marked Can undo; step two deletes a folder and is marked Can&#x27;t undo. Deny is highlighted beside Approve &amp; Execute.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="content-page.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.helioxos.dev/faq.html#page",
+      "url": "https://www.helioxos.dev/faq.html",
+      "name": "Heliox OS questions, answered",
+      "description": "Answers about Heliox OS: what it does, what it costs, whether it is safe, what works offline, which systems it runs on, how undo works and how to fix setup.",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.helioxos.dev/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.helioxos.dev/#software"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.helioxos.dev/#software",
+      "name": "Heliox OS",
+      "alternateName": [
+        "Heliox OS desktop agent",
+        "Heliox desktop automation agent"
+      ],
+      "identifier": "https://github.com/VyomKulshrestha/Heliox-OS",
+      "url": "https://www.helioxos.dev/",
+      "codeRepository": "https://github.com/VyomKulshrestha/Heliox-OS",
+      "downloadUrl": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0",
+      "softwareVersion": "0.17.0",
+      "dateModified": "2026-12-23",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "AI desktop automation agent",
+      "operatingSystem": "Windows 10/11, macOS 10.15 or later, Linux (x86_64)",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0"
+      },
+      "sameAs": "https://github.com/VyomKulshrestha/Heliox-OS",
+      "description": "Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards.",
+      "disambiguatingDescription": "Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.helioxos.dev/faq.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Heliox OS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heliox OS is a free, open-source desktop agent for Windows, macOS and Linux. You tell it what you want done on your computer, by typing or talking. It shows the plan, has it checked before it acts, and can put things back afterwards. Despite its name it is an application, not an operating system or a kernel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Heliox OS the same product as Heliox IDE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Heliox OS free? What does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer's memory, storage and electricity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Heliox OS safe to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heliox shows the plan before anything runs, and risky steps wait for you to press Approve. Up to three reviewers can look at a plan and stop it or ask for your approval; none can remove an approval a step needs. No software that acts on your computer is free of risk, so read the approval card, keep backups and do not run Heliox as administrator or root for ordinary work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Heliox OS work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. With a local model (Ollama or the built-in llama.cpp runner), planning runs on your computer, and speech recognition and Heliox's own voices run there too. You need a network to download Heliox, its parts and the models, and for anything that is online by nature: cloud models, web pages, mail and other integrations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which operating systems does Heliox OS support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Windows or macOS warn me when I open the installer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the installers are not code-signed or notarised yet. On Windows, choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Heliox OS download on the first run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing until you press \"Set up Heliox\". The screen lists each part with its size and source. The core takes about 450 MB on Windows, 430 MB on macOS and 530 MB on Linux once installed. A computer without Python 3.11 to 3.13 gets a private Python of about 110 to 160 MB, and the system's Python is left alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI models can Heliox OS use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your own key for OpenAI, Gemini, Claude, OpenRouter or Meta, an existing Codex or Claude subscription through the provider's official command-line tool, or a local model through Ollama or the built-in llama.cpp runner. OpenRouter accepts an exact catalog model ID, including DeepSeek models it currently lists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I talk to Heliox OS, and how fast does it answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It answers out loud and stops talking when you start. From your last word to the first sound of its answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn, measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a spoken \"yes\" approve a step in Heliox OS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A spoken request may ask for anything a typed one may, but a step that voice alone may not run raises a card that only a click or a typed confirmation in the window approves. A spoken \"yes\" approves nothing, and a spoken \"no\" denies. Administrator steps, system schedules, writes the system would run by itself and local network addresses stay refused for spoken requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Heliox live companion do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It notices slips while you type or speak, such as a weekday that does not match its date, a wrong sum, a doubled word, a pasted API key or a risky command, and says so at your next pause. It is off until you turn it on. It never reads password fields, Heliox's own window or the apps on the \"Apps Heliox never reads\" list. Nothing it reads is logged, stored or sent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Heliox OS undo what it did?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step \"Can undo\" or \"Can't undo\" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a signed task receipt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A record Heliox writes after every task that ran at least one action: the request, each action and its target, whether you approved it, and the outcome. Parameters and outputs appear only as SHA-256 hashes. A receipt is signed with a key that belongs to your computer and carries the hash of the previous one, so a changed or missing receipt breaks the chain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What may a Heliox OS background job do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only what whoever started it could do directly. A trigger's stored steps obey whoever made the trigger, both when it is made and every time it fires. Shell commands and scripts ask every time in ordinary use, and background jobs may not run them by themselves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Heliox OS collect telemetry, and where are my keys stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Heliox has no first-party analytics and no automatic crash reporting. Logs and audit records stay on your computer. API keys go to Windows Credential Manager, macOS Keychain or a Secret Service keyring on Linux; if none is available, Heliox refuses to store them elsewhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Heliox OS record what I do on my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you turn on the activity timeline, which is off by default. It records which app and window title were in front and when, never pixels or screen text, and skips password managers and private windows. It is deleted after 7 days by default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my phone run tasks on my computer through Heliox OS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you turn on phone requests for a paired phone. A request waits on the computer until you press Run there. A fixed read-only list, such as system status, can be allowed to start at once. The phone can never approve or deny anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I say to Heliox OS besides tasks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Built-in commands are answered in code, without a model: \"undo that\", \"what did you do today\", \"remind me tomorrow at 9 am to send the report\", \"add call the bank to my list\", \"tell me when Chrome closes\", \"what's 15 percent of 240\" and \"why is my computer slow\". Press Ctrl+K or say \"what can I say?\" for the whole list."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Heliox OS be controlled by brain signals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a validated product. In software it works with synthetic and recorded EEG and can read BrainFlow devices, decode in observe-only mode and choose one of a fixed set of reversible goals. Nothing has been tested with a live headset on a person, and physical control is turned off in code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I update from Heliox OS 0.16 to 0.17?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install v0.17.0 for your system. When the app finds the 0.16.0 daemon it offers \"Update Heliox\", and \"See what changes\" lists every package that will change with its download size. The update is all or nothing: if it fails, the previous version is put back. Schedules, recordings and triggers made with 0.16 keep running."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heliox OS stays offline or does not connect. What should I check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm that first-run setup finished, look at the log at ~/.local/state/heliox-os/pilot.log, and make sure port 8785 is free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heliox OS rejects my model key. What should I check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter it again in Settings and confirm that the operating system's credential store is available. Heliox does not read keys from .env files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The microphone or camera does not work in Heliox OS. What should I check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give Heliox the operating-system permission, select the right device, and close other applications that are using it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Heliox OS cannot find an installed application. What should I do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the application's installed display name. A missing or ambiguous match fails visibly instead of opening something else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "An optional model on Windows reports missing DLLs. How do I fix it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the Microsoft Visual C++ Redistributable, open a new terminal (or restart Windows if the error stays), then reinstall the optional part."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Heliox OS assistance co-adaptation help real people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That has not been shown. It is an opt-in study that changes presentation only, such as larger targets or a confirmation step, and can never approve or run an action. Published results use simulated people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the known limits of Heliox OS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Heliox OS compare with other tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the job. The comparison pages say what each tool documents, link to the source and say when another tool or a plain script is the better choice."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/release-0-17.html">Release 0.17</a><a href="/faq.html">FAQ</a><a href="/cost.html">Cost</a><a href="/proof.html">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
+  <main class="shell">
+    <div class="breadcrumb"><a href="/">Heliox OS</a> / FAQ</div>
+    <header class="hero">
+      <div class="eyebrow">Questions and answers</div>
+      <h1>Heliox OS questions, answered</h1>
+      <p class="lede">Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. These answers describe v0.17.0.</p>
+      <div class="truth-strip"><span>Free and MIT-licensed</span><span>Windows, macOS, Linux</span><span>Updated 23 December 2026</span></div>
+    </header>
+    <section class="grid">
+      <article class="card wide" id="what"><h2>What is Heliox OS?</h2><p>Heliox OS is a free, open-source desktop agent for Windows, macOS and Linux. You tell it what you want done on your computer, by typing or talking. It shows the plan, has it checked before it acts, and can put things back afterwards. Despite its name it is an application, not an operating system or a kernel.</p><p>More: <a href="/what-is-heliox-os.html">what Heliox OS is and is not</a>.</p></article>
+      <article class="card" id="heliox-ide"><h2>Is Heliox OS the same product as Heliox IDE?</h2><p>No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.</p></article>
+      <article class="card" id="cost"><h2>Is Heliox OS free? What does it cost?</h2><p>Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer&#x27;s memory, storage and electricity.</p><p>More: <a href="/cost.html">what costs money and what does not</a>.</p></article>
+      <article class="card" id="safe"><h2>Is Heliox OS safe to use?</h2><p>Heliox shows the plan before anything runs, and risky steps wait for you to press Approve. Up to three reviewers can look at a plan and stop it or ask for your approval; none can remove an approval a step needs. No software that acts on your computer is free of risk, so read the approval card, keep backups and do not run Heliox as administrator or root for ordinary work.</p><p>More: <a href="/whitepaper.html">approvals, reviewers, undo and what is refused</a>.</p></article>
+      <article class="card" id="offline"><h2>Does Heliox OS work offline?</h2><p>Partly. With a local model (Ollama or the built-in llama.cpp runner), planning runs on your computer, and speech recognition and Heliox&#x27;s own voices run there too. You need a network to download Heliox, its parts and the models, and for anything that is online by nature: cloud models, web pages, mail and other integrations.</p></article>
+      <article class="card" id="systems"><h2>Which operating systems does Heliox OS support?</h2><p>Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer.</p><p>Downloads and first-open warnings: <a href="/release-0-17.html#install">v0.17.0 release page</a>.</p></article>
+      <article class="card" id="installer-warning"><h2>Why does Windows or macOS warn me when I open the installer?</h2><p>Because the installers are not code-signed or notarised yet. On Windows, choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy &amp; Security, and press Open Anyway.</p><p>The installers are not code-signed or notarised yet. <code>SHA256SUMS.txt</code> and the build attestations on the release show that a file is the one the release workflow built; they are not a code signature. <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/RELEASE_SIGNING.md">How to check a download</a>.</p></article>
+      <article class="card" id="first-run"><h2>What does Heliox OS download on the first run?</h2><p>Nothing until you press &quot;Set up Heliox&quot;. The screen lists each part with its size and source. The core takes about 450 MB on Windows, 430 MB on macOS and 530 MB on Linux once installed. A computer without Python 3.11 to 3.13 gets a private Python of about 110 to 160 MB, and the system&#x27;s Python is left alone.</p><p>Details per system: <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/FIRST_RUN.md">FIRST_RUN.md</a>.</p></article>
+      <article class="card" id="models"><h2>Which AI models can Heliox OS use?</h2><p>Your own key for OpenAI, Gemini, Claude, OpenRouter or Meta, an existing Codex or Claude subscription through the provider&#x27;s official command-line tool, or a local model through Ollama or the built-in llama.cpp runner. OpenRouter accepts an exact catalog model ID, including DeepSeek models it currently lists.</p><p>Heliox does not copy provider login files, and a subscription&#x27;s quota and terms stay with the provider. More: <a href="/subscription-models.html">using an existing AI subscription</a>.</p></article>
+      <article class="card" id="voice"><h2>Can I talk to Heliox OS, and how fast does it answer?</h2><p>Yes. It answers out loud and stops talking when you start. From your last word to the first sound of its answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn, measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model.</p><p>To keep everything on screen as text, turn off &quot;Speak aloud&quot; in Settings, Voice. The per-voice table is on the <a href="/release-0-17.html#conversation">v0.17.0 page</a>.</p></article>
+      <article class="card" id="spoken-approval"><h2>Can a spoken &quot;yes&quot; approve a step in Heliox OS?</h2><p>No. A spoken request may ask for anything a typed one may, but a step that voice alone may not run raises a card that only a click or a typed confirmation in the window approves. A spoken &quot;yes&quot; approves nothing, and a spoken &quot;no&quot; denies. Administrator steps, system schedules, writes the system would run by itself and local network addresses stay refused for spoken requests.</p></article>
+      <article class="card" id="live-companion"><h2>What does the Heliox live companion do?</h2><p>It notices slips while you type or speak, such as a weekday that does not match its date, a wrong sum, a doubled word, a pasted API key or a risky command, and says so at your next pause. It is off until you turn it on. It never reads password fields, Heliox&#x27;s own window or the apps on the &quot;Apps Heliox never reads&quot; list. Nothing it reads is logged, stored or sent.</p><p>The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say &quot;be my live companion&quot; to turn it on and &quot;stop correcting me&quot; to turn it off.</p></article>
+      <article class="card" id="undo"><h2>Can Heliox OS undo what it did?</h2><p>It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step &quot;Can undo&quot; or &quot;Can&#x27;t undo&quot; before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone.</p><p>Say &quot;undo that&quot; or press Undo on the finished task. Both open a preview, and the undo needs your click. It is worked out in code, never by a model, and is refused while a task runs. Copies stay on your computer and are pruned after 7 days by default.</p></article>
+      <article class="card" id="receipts"><h2>What is a signed task receipt?</h2><p>A record Heliox writes after every task that ran at least one action: the request, each action and its target, whether you approved it, and the outcome. Parameters and outputs appear only as SHA-256 hashes. A receipt is signed with a key that belongs to your computer and carries the hash of the previous one, so a changed or missing receipt breaks the chain.</p><p>Check one with <code>python -m pilot.workflows.task_receipts verify receipt.json</code>. When no signing key can be stored, receipts are written unsigned and say so.</p></article>
+      <article class="card" id="background-jobs"><h2>What may a Heliox OS background job do?</h2><p>Only what whoever started it could do directly. A trigger&#x27;s stored steps obey whoever made the trigger, both when it is made and every time it fires. Shell commands and scripts ask every time in ordinary use, and background jobs may not run them by themselves.</p><p>The full rules: <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md">SECURITY_DESIGN.md</a>.</p></article>
+      <article class="card" id="privacy"><h2>Does Heliox OS collect telemetry, and where are my keys stored?</h2><p>Heliox has no first-party analytics and no automatic crash reporting. Logs and audit records stay on your computer. API keys go to Windows Credential Manager, macOS Keychain or a Secret Service keyring on Linux; if none is available, Heliox refuses to store them elsewhere.</p><p>A cloud model or integration you configure receives the context its task needs, under that provider&#x27;s terms. More: <a href="/privacy.html">privacy policy</a>.</p></article>
+      <article class="card" id="activity"><h2>Does Heliox OS record what I do on my computer?</h2><p>Only if you turn on the activity timeline, which is off by default. It records which app and window title were in front and when, never pixels or screen text, and skips password managers and private windows. It is deleted after 7 days by default.</p><p>Clipboard history is also off by default and stays in memory only. Settings, Your data lists every store with its size and a Clear button.</p></article>
+      <article class="card" id="phone"><h2>Can my phone run tasks on my computer through Heliox OS?</h2><p>Only if you turn on phone requests for a paired phone. A request waits on the computer until you press Run there. A fixed read-only list, such as system status, can be allowed to start at once. The phone can never approve or deny anything.</p></article>
+      <article class="card" id="commands"><h2>What can I say to Heliox OS besides tasks?</h2><p>Built-in commands are answered in code, without a model: &quot;undo that&quot;, &quot;what did you do today&quot;, &quot;remind me tomorrow at 9 am to send the report&quot;, &quot;add call the bank to my list&quot;, &quot;tell me when Chrome closes&quot;, &quot;what&#x27;s 15 percent of 240&quot; and &quot;why is my computer slow&quot;. Press Ctrl+K or say &quot;what can I say?&quot; for the whole list.</p><p>In the 26 October 2026 benchmark all 91 command-guide examples were handled in code with zero model calls. That measures the control path, not speech recognition. See <a href="/voice-control.html">voice control</a>.</p></article>
+      <article class="card" id="brain"><h2>Can Heliox OS be controlled by brain signals?</h2><p>Not as a validated product. In software it works with synthetic and recorded EEG and can read BrainFlow devices, decode in observe-only mode and choose one of a fixed set of reversible goals. Nothing has been tested with a live headset on a person, and physical control is turned off in code.</p><p>More: <a href="/neural-research.html">neural research and its limits</a>.</p></article>
+      <article class="card wide" id="upgrade"><h2>How do I update from Heliox OS 0.16 to 0.17?</h2><p>Install v0.17.0 for your system. When the app finds the 0.16.0 daemon it offers &quot;Update Heliox&quot;, and &quot;See what changes&quot; lists every package that will change with its download size. The update is all or nothing: if it fails, the previous version is put back. Schedules, recordings and triggers made with 0.16 keep running.</p><p>The window is now dark unless you chose light before. A trigger whose steps you never approved on a card runs with the narrowest scope, and Heliox tells you once how to bring it back. On macOS, Microphone, Accessibility and Screen Recording permissions may need to be turned off and on again. <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md">All upgrade notes</a>.</p></article>
+      <article class="card" id="daemon-offline"><h2>Heliox OS stays offline or does not connect. What should I check?</h2><p>Confirm that first-run setup finished, look at the log at ~/.local/state/heliox-os/pilot.log, and make sure port 8785 is free.</p></article>
+      <article class="card" id="key-rejected"><h2>Heliox OS rejects my model key. What should I check?</h2><p>Enter it again in Settings and confirm that the operating system&#x27;s credential store is available. Heliox does not read keys from .env files.</p></article>
+      <article class="card" id="microphone"><h2>The microphone or camera does not work in Heliox OS. What should I check?</h2><p>Give Heliox the operating-system permission, select the right device, and close other applications that are using it.</p></article>
+      <article class="card" id="app-not-found"><h2>Heliox OS cannot find an installed application. What should I do?</h2><p>Use the application&#x27;s installed display name. A missing or ambiguous match fails visibly instead of opening something else.</p></article>
+      <article class="card" id="missing-dlls"><h2>An optional model on Windows reports missing DLLs. How do I fix it?</h2><p>Install the Microsoft Visual C++ Redistributable, open a new terminal (or restart Windows if the error stays), then reinstall the optional part.</p></article>
+      <article class="card" id="co-adaptation"><h2>Does Heliox OS assistance co-adaptation help real people?</h2><p>That has not been shown. It is an opt-in study that changes presentation only, such as larger targets or a confirmation step, and can never approve or run an action. Published results use simulated people.</p><p>It is a software feature, unrelated to heliox medical gas. <a href="/proof.html#coadaptation">Evidence</a>.</p></article>
+      <article class="card wide limit" id="limits"><h2>What are the known limits of Heliox OS?</h2><p>The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.</p><p>The full list is on the <a href="/release-0-17.html#known-limits">v0.17.0 page</a>.</p></article>
+      <article class="card wide" id="compare"><h2>How does Heliox OS compare with other tools?</h2><p>It depends on the job. The comparison pages say what each tool documents, link to the source and say when another tool or a plain script is the better choice.</p><ul><li><a href="/heliox-vs-windows-copilot.html">Heliox OS and Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS and Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS and scripts, macros or RPA</a></li></ul></article>
+    </section>
+    <section class="cta"><div><h2>Download Heliox OS 0.17.0</h2><p>Free for Windows, macOS and Linux. The installers are not code-signed yet.</p></div><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0">Get the installers</a></section>
+  </main>
+  <footer><div class="shell footer-inner"><span>Heliox OS · MIT licensed · Updated <time datetime="2026-12-23">23 December 2026</time></span><span><a href="/faq.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
+</body>
+</html>

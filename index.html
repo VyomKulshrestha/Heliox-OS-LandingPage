@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Heliox OS | AI System Control Agent for Voice and Gestures</title>
-    <meta name="description" content="Heliox OS is an open-source desktop agent for voice, gesture and browser control with approval gates, per-task undo, signed receipts and published benchmarks." />
-    <meta name="keywords" content="Heliox OS, AI agent, voice control, hand gestures, system automation, open source, JARVIS, privacy-first" />
+    <title>Heliox OS | The AI desktop agent that shows its plan first</title>
+    <meta name="description" content="Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back. Free for Windows, macOS, Linux." />
+    <meta name="keywords" content="Heliox OS, AI desktop agent, computer use agent, voice control, desktop automation, undo, open source, local-first" />
     <meta name="application-name" content="Heliox OS" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="google-site-verification" content="0yi3QVespYvWjr5W8gw-nKKGP-Pt28xP65A2IVWJvfM" />
@@ -16,16 +16,16 @@
     <link rel="help" href="https://www.helioxos.dev/what-is-heliox-os.html" title="Heliox OS identity and name disambiguation" />
     <link rel="describedby" href="https://raw.githubusercontent.com/VyomKulshrestha/Heliox-OS/main/codemeta.json" type="application/ld+json" />
     <link rel="sitemap" type="application/xml" href="https://www.helioxos.dev/sitemap.xml" />
-    <meta property="og:title" content="Heliox OS | Open-Source Desktop Automation Agent" />
-    <meta property="og:description" content="Open-source desktop automation with typed actions, approval gates, reproducible software benchmarks, and bounded multimodal control." />
+    <meta property="og:title" content="Heliox OS | The AI desktop agent that shows its plan first" />
+    <meta property="og:description" content="Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.helioxos.dev/" />
     <meta property="og:site_name" content="Heliox OS" />
     <meta property="og:image" content="https://www.helioxos.dev/assets/scroll-world/posters/clip-01-start.webp" />
     <meta property="og:image:alt" content="A Heliox service robot overlooking a storm-lit autonomous city" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Heliox OS | Open-Source AI System Control Agent" />
-    <meta name="twitter:description" content="A local-first desktop agent for natural-language, voice, gesture, browser, and system automation." />
+    <meta name="twitter:title" content="Heliox OS | The AI desktop agent that shows its plan first" />
+    <meta name="twitter:description" content="Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards." />
     <meta name="twitter:image" content="https://www.helioxos.dev/assets/scroll-world/posters/clip-01-start.webp" />
     <link rel="alternate" type="application/rss+xml" title="Heliox OS releases (RSS)" href="https://www.helioxos.dev/releases.xml" />
     <link rel="alternate" type="application/feed+json" title="Heliox OS releases (JSON Feed)" href="https://www.helioxos.dev/releases.feed.json" />
@@ -55,21 +55,32 @@
           "url": "https://www.helioxos.dev/",
           "mainEntityOfPage": "https://www.helioxos.dev/what-is-heliox-os.html",
           "codeRepository": "https://github.com/VyomKulshrestha/Heliox-OS",
-          "downloadUrl": "https://github.com/VyomKulshrestha/Heliox-OS/releases",
-          "softwareVersion": "0.16.0",
-          "dateModified": "2026-10-26",
+          "downloadUrl": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0",
+          "softwareVersion": "0.17.0",
+          "releaseNotes": "https://www.helioxos.dev/release-0-17.html",
+          "dateModified": "2026-12-23",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "AI desktop automation agent",
-          "operatingSystem": "Windows 10/11, macOS, Linux",
-          "softwareRequirements": "Python 3.11 or newer",
+          "operatingSystem": "Windows 10/11, macOS 10.15 or later, Linux (x86_64)",
+          "softwareRequirements": "Python 3.11 to 3.13; without one, setup downloads a private copy. About 450 MB on Windows, 430 MB on macOS or 530 MB on Linux for the core.",
           "license": "https://opensource.org/license/mit",
           "isAccessibleForFree": true,
           "sameAs": "https://github.com/VyomKulshrestha/Heliox-OS",
-          "description": "An open-source, local-first desktop agent that plans, executes, and verifies natural-language, voice, gesture, browser, and system-automation tasks.",
-          "disambiguatingDescription": "Heliox OS is the open-source desktop automation agent published at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.",
+          "description": "Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud.",
+          "screenshot": {
+            "@type": "ImageObject",
+            "url": "https://www.helioxos.dev/assets/v0.17/approval-card.webp",
+            "caption": "The Heliox OS v0.17.0 approval card, rendered from the production window with invented data."
+          },
+          "disambiguatingDescription": "Heliox OS is the open-source desktop agent published at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.",
           "featureList": [
+            "Approval cards that say in one sentence what each step will do and whether it can be undone",
+            "Spoken conversation in real time that stops when you start talking",
+            "Opt-in live companion that points out a slip at your next pause",
+            "Independent checks after 85 of the 106 actions that change something",
+            "Undo that names anything it could not put back",
             "Natural-language desktop automation",
-            "Voice and hand-gesture input",
+            "Voice and opt-in hand-gesture input",
             "Browser and operating-system actions",
             "Permission tiers and confirmation gates",
             "Local Ollama and optional Gemini, OpenAI, OpenRouter, Claude, and Meta providers",
@@ -112,7 +123,7 @@
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
-            "url": "https://github.com/VyomKulshrestha/Heliox-OS/releases"
+            "url": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0"
           },
           "subjectOf": {
             "@type": "Dataset",
@@ -169,7 +180,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=account_tree,arrow_back,arrow_right_alt,auto_awesome,back_hand,bolt,brightness_6,calculate,calendar_month,checklist,cloud,close,code,computer,content_paste,data_object,desktop_windows,devices,dns,download,extension,fact_check,favorite,fingerprint,folder,forward_to_inbox,front_hand,history,home,hub,info,inventory_2,key,labs,language,laptop,laptop_mac,laptop_windows,mail,manage_search,memory,menu,merge,mic,model_training,monitor_heart,monitoring,music_note,neurology,new_releases,notifications,open_in_new,play_circle,power_settings_new,psychology,receipt_long,record_voice_over,repeat,rss_feed,schedule,science,screenshot_monitor,search,settings,shield,speed,stop_circle,terminal,trending_up,undo,verified,visibility,volume_up,wb_sunny,web_asset,wifi&amp;display=block" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=account_tree,arrow_back,arrow_right_alt,auto_awesome,back_hand,bolt,brightness_6,calculate,calendar_month,checklist,cloud,close,code,computer,content_paste,data_object,desktop_windows,devices,dns,download,extension,fact_check,favorite,fingerprint,folder,forward_to_inbox,front_hand,history,home,hub,info,inventory_2,key,labs,language,laptop,laptop_mac,laptop_windows,mail,manage_search,memory,menu,merge,mic,model_training,monitor_heart,monitoring,music_note,neurology,new_releases,notifications,open_in_new,play_circle,power_settings_new,psychology,receipt_long,record_voice_over,repeat,rss_feed,schedule,science,screenshot_monitor,search,settings,shield,speed,stop_circle,terminal,trending_up,undo,verified,visibility,volume_up,wb_sunny,web_asset,wifi&amp;display=block" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="style.css?v=26" />
+    <link rel="stylesheet" href="style.css?v=27" />
 </head>
 
 <body class="font-body text-on-background selection:bg-primary-container selection:text-on-primary-container">
@@ -186,14 +197,14 @@
                 </span>
                 <span class="heliox-brand__wordmark">
                     <strong>HELIOX OS</strong>
-                    <small>AI SYSTEM CONTROL AGENT</small>
+                    <small>OPEN-SOURCE DESKTOP AGENT</small>
                 </span>
             </a>
             <div class="heliox-nav__links">
                 <a class="heliox-nav__link" href="#features">System</a>
                 <a class="heliox-nav__link" href="proof.html">Evidence</a>
                 <a class="heliox-nav__link" href="/developers">Developers / API</a>
-                <a class="heliox-nav__link" href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0" target="_blank" rel="noopener noreferrer">Release</a>
+                <a class="heliox-nav__link" href="release-0-17.html">Release 0.17</a>
                 <a class="heliox-nav__action heliox-nav__action--sponsor" href="https://github.com/sponsors/VyomKulshrestha" target="_blank" rel="noopener noreferrer" aria-label="Sponsor Heliox OS on GitHub">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.35-9.54-8.72C.55 8.71 2.2 4.5 6.32 4.08A6.02 6.02 0 0 1 12 7.1a6.02 6.02 0 0 1 5.68-3.02c4.12.42 5.77 4.63 3.86 8.2C19.2 16.65 12 21 12 21Z" /></svg>
                     <span>Sponsor</span>
@@ -212,7 +223,7 @@
             <a href="#features">Explore the system</a>
             <a href="proof.html">Evidence</a>
             <a href="/developers">Developers / API</a>
-            <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0" target="_blank" rel="noopener noreferrer">Download v0.16.0</a>
+            <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0" target="_blank" rel="noopener noreferrer">Download v0.17.0</a>
             <a class="heliox-nav__mobile-sponsor" href="https://github.com/sponsors/VyomKulshrestha" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>
             <a class="heliox-nav__mobile-github" href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
         </div>
@@ -287,9 +298,9 @@
             <img src="assets/scroll-world/posters/clip-01-start.webp" alt="A Heliox service robot overlooking a storm-lit autonomous city" width="1920" height="1080" fetchpriority="high" />
             <div class="heliox-scroll-fallback__shade"></div>
             <div class="heliox-scroll-fallback__copy">
-                <span>HELIOX OS / CINEMATIC SYSTEM</span>
-                <h2>Command the machine.<br />Move the world.</h2>
-                <p>Scroll to enter a living operating system where perception, agents, and safety move as one.</p>
+                <span>v0.17.0 / OPEN-SOURCE DESKTOP AGENT</span>
+                <h2>Tell Heliox what you want done on your computer.</h2>
+                <p>It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake. Free for Windows, macOS and Linux.</p>
             </div>
         </div>
     </section>
@@ -304,21 +315,20 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
-                    v0.16.0 To-dos, Watchers, Habits and Quick Answers
+                    v0.17.0 Conversation, the Live Companion and Plain Approval Cards
                 </div>
                 <h1 class="text-5xl sm:text-6xl md:text-7xl font-headline font-bold text-white leading-[1.1]">
-                    The Open-Source <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#00daf7] to-secondary animate-gradient">AI System
-                        Control Agent</span>
+                    The desktop agent that <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#00daf7] to-secondary animate-gradient">shows its plan first</span>
                 </h1>
                 <p class="text-on-surface-variant text-lg max-w-xl leading-relaxed">
-                    Control your entire computer with natural language, voice, and hand gestures. An open-source, privacy-first AI agent that plans, executes, and verifies complex multi-step tasks &mdash; running locally on your hardware.
+                    Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake.
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#install"
                         class="bg-primary-container text-on-primary-fixed px-8 py-4 font-bold rounded-lg shadow-[0_0_20px_rgba(0,225,255,0.2)] hover:scale-105 hover:shadow-[0_0_35px_rgba(0,225,255,0.35)] transition-all inline-flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">download</span>
-                        Download v0.16.0
+                        Download v0.17.0
                     </a>
                     <a href="#features"
                         class="glass-panel ghost-border px-8 py-4 font-bold text-primary rounded-lg hover:bg-primary/10 transition-all flex items-center justify-center">
@@ -329,7 +339,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
                     <div class="glass-panel ghost-border p-4 rounded-lg text-center animate-pulse-glow">
                         <div class="text-primary font-headline text-2xl font-bold count-up" data-target="162">162</div>
-                        <div class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Actions on main</div>
+                        <div class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Kinds of action</div>
                     </div>
                     <div class="glass-panel ghost-border p-4 rounded-lg text-center">
                         <div class="text-secondary font-headline text-2xl font-bold count-up" data-target="30" data-suffix="+">30+</div>
@@ -340,8 +350,8 @@
                         <div class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Agents</div>
                     </div>
                     <div class="glass-panel ghost-border p-4 rounded-lg text-center">
-                        <div class="text-primary font-headline text-2xl font-bold">Tier 5</div>
-                        <div class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Security</div>
+                        <div class="text-primary font-headline text-2xl font-bold">5</div>
+                        <div class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">Permission tiers</div>
                     </div>
                 </div>
             </div>
@@ -350,8 +360,8 @@
         <!-- ═══════════════ FEATURES GRID ═══════════════ -->
         <section id="features" class="space-y-12">
             <div class="text-center space-y-4">
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Intuitive Command. Infinite Power.</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto">Control your entire digital ecosystem with zero friction through four core modalities.</p>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Type, talk or point</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">Every way of asking goes through the same plan, checks and approvals.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1 -->
@@ -360,7 +370,7 @@
                         <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">mic</span>
                     </div>
                     <h3 class="text-xl font-headline font-bold text-white">Voice & Speech</h3>
-                    <p class="text-sm text-on-surface-variant leading-relaxed">"Hey Heliox" ambient wake-word with VAD-based endpoints, barge-in support, and real-time push-free dispatch for frictionless execution.</p>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Say "Hey Heliox" and ask. It answers out loud and stops talking when you start. A spoken "yes" never approves a step; a click does.</p>
                 </div>
                 <!-- Card 2 -->
                 <div class="glass-panel ghost-border p-8 rounded-xl space-y-5 hover:translate-y-[-8px] transition-all duration-300 group">
@@ -375,8 +385,8 @@
                     <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                         <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">visibility</span>
                     </div>
-                    <h3 class="text-xl font-headline font-bold text-white">Always-On Awareness</h3>
-                    <p class="text-sm text-on-surface-variant leading-relaxed">Continuous computer-vision loop taking screenshots every 3s, detecting active apps, and maintaining a rolling context buffer fed into the LLM planner.</p>
+                    <h3 class="text-xl font-headline font-bold text-white">Screen context</h3>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Opt-in monitoring follows the active window and visual changes. "Read my screen" runs text recognition on your computer when you ask. What is on screen never approves an action.</p>
                 </div>
                 <!-- Card 4 -->
                 <div class="glass-panel ghost-border p-8 rounded-xl space-y-5 hover:translate-y-[-8px] transition-all duration-300 group">
@@ -384,14 +394,14 @@
                         <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">bolt</span>
                     </div>
                     <h3 class="text-xl font-headline font-bold text-white">Autonomous Jobs</h3>
-                    <p class="text-sm text-on-surface-variant leading-relaxed">Fire-and-forget background tasks that decompose, execute, and verify completely independent of the UI or main event loop.</p>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">Background jobs can be paused, resumed and cancelled. A job may do only what whoever started it could do directly.</p>
                 </div>
             </div>
         </section>
 
         <div class="section-divider"></div>
 
-        <!-- ═══════════════ JARVIS AUTONOMY v0.16.0 ═══════════════ -->
+        <!-- ═══════════════ JARVIS AUTONOMY v0.17.0 ═══════════════ -->
         <section id="jarvis" class="relative overflow-hidden rounded-2xl p-[1px] bg-gradient-to-r from-primary/40 via-secondary/40 to-primary/40 shadow-[0_0_40px_rgba(162,5,255,0.15)]">
             <div class="bg-surface-container-low rounded-2xl px-6 py-10 md:px-10 lg:px-12 relative overflow-hidden space-y-10">
                 <div class="absolute top-0 right-0 w-80 h-80 bg-secondary/10 blur-[100px] pointer-events-none"></div>
@@ -399,11 +409,11 @@
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
                     <div class="flex-1 space-y-4">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/50 bg-secondary/10 text-secondary text-xs font-label tracking-widest uppercase shadow-[0_0_15px_rgba(223,183,255,0.2)]">
-                            <span class="material-symbols-outlined text-[14px]">psychology</span> v0.16.0 — Verified Multi-Agent
+                            <span class="material-symbols-outlined text-[14px]">psychology</span> While you work
                         </div>
                         <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">JARVIS Autonomy</h2>
                         <p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
-                            Heliox OS combines reactive commands with opt-in <strong class="text-secondary">proactive and background capabilities</strong> — all running through the same permission and verification pipeline.
+                            Heliox OS combines reactive commands with opt-in <strong class="text-secondary">proactive and background capabilities</strong>, all running through the same permissions and approvals.
                         </p>
                     </div>
                     <div class="relative z-10 shrink-0">
@@ -437,17 +447,17 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">⚡</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Fire-and-Forget Jobs</h4>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Background jobs</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">Spawn complex multi-step background tasks that decompose, execute, and verify completely independent of the UI or main event loop.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Longer tasks keep running while you do something else, and stop when you say so. They may not run shell commands or write to start-up places on their own.</p>
                     </div>
                     <!-- 4 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">👁️</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Always-On Screen Awareness</h4>
+                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Live companion</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">Auto-bootstrapped computer vision tracks your contextual state cross-platform, natively bridging exactly what you see into the LLM planner.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Off until you turn it on. It notices a wrong weekday, a wrong sum, a pasted key or a risky command and says so at your next pause. It never reads password fields or the apps on your "never reads" list.</p>
                     </div>
                     <!-- 5 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -455,7 +465,7 @@
                             <span class="text-lg">🎤</span>
                             <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Continuous Voice Listener</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">"Hey Heliox" ambient wake-word with VAD-based speech endpoints and barge-in — start talking and Heliox stops mid-sentence to listen.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Say "Hey Heliox" once and keep talking. Start speaking and Heliox stops mid-sentence to listen.</p>
                     </div>
                     <!-- 5 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -471,7 +481,7 @@
                             <span class="text-lg">🖱️</span>
                             <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Gesture Cursor Control</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">Point to move the real OS cursor, pinch to click — opt in via Settings. Open palm always exits instantly. Off by default for safety.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Point to move the real cursor, pinch to click. Opt in through Settings. Open palm always exits instantly. Off by default for safety.</p>
                     </div>
                     <!-- 7 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -479,7 +489,7 @@
                             <span class="text-lg">🎯</span>
                             <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Calibration</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">On-device continual-learning loop personalizes pinch/thumb thresholds and wake-word matching from implicit signals — no retraining, bounded, resettable.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">On-device continual-learning loop personalizes pinch/thumb thresholds and wake-word matching from implicit signals. The changes are bounded and can be reset.</p>
                     </div>
                     <!-- 8 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -585,7 +595,7 @@
         <section id="architecture" class="space-y-12">
             <div class="text-center space-y-4">
                 <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Modular Cognitive Architecture</h2>
-                <p class="text-on-surface-variant max-w-3xl mx-auto">A governed plan–execute–verify system with a modular multi-agent orchestrator — not a simple command runner or an exposed chain-of-thought pipeline.</p>
+                <p class="text-on-surface-variant max-w-3xl mx-auto">What happens between your request and the result.</p>
             </div>
             <!-- 7-Step Pipeline -->
             <div class="grid grid-cols-1 md:grid-cols-7 gap-3">
@@ -612,7 +622,7 @@
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">05</div>
                     <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Verifier</h4>
-                    <p class="text-[10px] text-on-surface-variant leading-snug">Normalizes executor results; 22 actions also check observed postconditions</p>
+                    <p class="text-[10px] text-on-surface-variant leading-snug">Checks the result independently after 85 of the 106 actions that change something</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-secondary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-secondary text-secondary flex items-center justify-center text-xs font-bold font-headline mx-auto">06</div>
@@ -622,7 +632,7 @@
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">07</div>
                     <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Security</h4>
-                    <p class="text-[10px] text-on-surface-variant leading-snug">Five-tier permission system with confirmation gates & rollback</p>
+                    <p class="text-[10px] text-on-surface-variant leading-snug">Five permission tiers, approval cards and per-task undo</p>
                 </div>
             </div>
 
@@ -745,7 +755,7 @@
                         <span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">labs</span>
                         <h4 class="font-bold text-white text-sm">Evolution Harness</h4>
                     </div>
-                    <p class="text-xs text-on-surface-variant leading-relaxed">Detached worktrees evaluated in a network-disabled, credential-free Docker runner — no automatic code promotion.</p>
+                    <p class="text-xs text-on-surface-variant leading-relaxed">Detached worktrees evaluated in a network-disabled, credential-free Docker runner. No automatic code promotion.</p>
                 </div>
             </div>
         </section>
@@ -755,12 +765,12 @@
         <!-- ═══════════════ ACTION CATALOG ═══════════════ -->
         <section id="actions" class="space-y-10">
             <div class="text-center space-y-4">
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white"><span class="count-up" data-target="162">162</span> Action Types on Main</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto">The v0.16.0 planner schema declares 162 action types with 162/162 provider coverage across 21 executable specialists. Availability still depends on OS, dependencies, credentials, integrations, and security policy; 22 actions currently have a separate observed post-condition verifier and the other 140 rely on the executor result.</p>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white"><span class="count-up" data-target="162">162</span> Action Types</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">v0.17.0 declares 162 action types, each with a provider among 21 specialists. 85 of the 106 actions that change something have an independent check afterwards, 15 more are checked when a plan declares a check, and the other 6 rely on the executor result. The remaining 56 only read. What is available depends on your system, permissions and connected services.</p>
             </div>
             <div class="capability-explorer-launch glass-panel ghost-border" aria-labelledby="capability-explorer-launch-title">
                 <div>
-                    <p class="capability-explorer-kicker">v0.16 capability explorer</p>
+                    <p class="capability-explorer-kicker">v0.17 capability explorer</p>
                     <h3 id="capability-explorer-launch-title">Trace every action to its specialist and verification depth.</h3>
                     <p>Filter the canonical 162-action catalog without treating provider coverage as independent outcome verification.</p>
                 </div>
@@ -1022,7 +1032,7 @@
                 <div class="space-y-8">
                     <h2 class="text-4xl md:text-5xl font-headline font-bold text-white leading-tight">Built for Privacy & Security</h2>
                     <p class="text-on-surface-variant text-lg leading-relaxed">
-                        Run entirely on local hardware for total privacy, or seamlessly connect to frontier cloud models. All AI outputs pass through structured schema validation before execution.
+                        Use a model on your own computer, or connect a cloud model, which then receives the context its task needs. Every plan is checked against a fixed schema before anything runs.
                     </p>
                     <div class="flex items-center gap-6 flex-wrap">
                         <div class="flex flex-col">
@@ -1031,8 +1041,8 @@
                         </div>
                         <div class="h-10 w-px bg-outline-variant"></div>
                         <div class="flex flex-col">
-                            <span class="text-2xl font-headline font-bold text-secondary">AES-256</span>
-                            <span class="text-[10px] uppercase font-label text-on-surface-variant">Vault Encryption</span>
+                            <span class="text-2xl font-headline font-bold text-secondary">Keyring</span>
+                            <span class="text-[10px] uppercase font-label text-on-surface-variant">System credential store</span>
                         </div>
                         <div class="h-10 w-px bg-outline-variant"></div>
                         <div class="flex flex-col">
@@ -1046,7 +1056,7 @@
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">shield</span>
                         <div>
                             <h4 class="text-sm font-bold text-white">Five-Tier Permission System</h4>
-                            <p class="text-xs text-on-surface-variant mt-1">Read-only through root-level with confirmation gates and per-action granular approve/deny.</p>
+                            <p class="text-xs text-on-surface-variant mt-1">From read-only to root. System changes and destructive steps wait for approval, and you can untick single steps.</p>
                         </div>
                     </div>
                     <div class="security-feature">
@@ -1060,7 +1070,7 @@
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">psychology</span>
                         <div>
                             <h4 class="text-sm font-bold text-white">LLM Safety Critic</h4>
-                            <p class="text-xs text-on-surface-variant mt-1">Secondary LLM independently reviews Tier 3-4 plans before the confirmation gate fires.</p>
+                            <p class="text-xs text-on-surface-variant mt-1">A second model reviews plans marked dangerous and answers on the approval card: Clear, Flagged or Stopped.</p>
                         </div>
                     </div>
                     <div class="security-feature">
@@ -1081,7 +1091,7 @@
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">undo</span>
                         <div>
                             <h4 class="text-sm font-bold text-white">Per-Task Undo</h4>
-                            <p class="text-xs text-on-surface-variant mt-1">Restores only what Heliox recorded, re-checks each item first and leaves anything you changed since alone. Computed in code, never by a model, and every undo needs your click.</p>
+                            <p class="text-xs text-on-surface-variant mt-1">Restores only what Heliox recorded, re-checks each item first and leaves anything you changed since alone. It names what it could not put back. Computed in code, never by a model, and every undo needs your click.</p>
                         </div>
                     </div>
                     <div class="security-feature">
@@ -1095,7 +1105,7 @@
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
                         <div>
                             <h4 class="text-sm font-bold text-white">Pocket TTS (Open-Source Voice)</h4>
-                            <p class="text-xs text-on-surface-variant mt-1">Free, CPU-only local speech model — no API key, no cost. Falls back to platform TTS if not installed.</p>
+                            <p class="text-xs text-on-surface-variant mt-1">Free, CPU-only local speech model with no API key and no cost. Falls back to platform TTS if not installed.</p>
                         </div>
                     </div>
                     <div class="security-feature">
@@ -1109,7 +1119,7 @@
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">key</span>
                         <div>
                             <h4 class="text-sm font-bold text-white">Encrypted Key Storage</h4>
-                            <p class="text-xs text-on-surface-variant mt-1">API keys stored via platform keyring (GNOME Keyring / Windows Credential Manager). Never logged or sent to local LLMs.</p>
+                            <p class="text-xs text-on-surface-variant mt-1">API keys stored via platform keyring (GNOME Keyring / Windows Credential Manager). Never logged or included in plans.</p>
                         </div>
                     </div>
                 </div>
@@ -1123,25 +1133,44 @@
             <div class="max-w-4xl space-y-5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/10 text-secondary text-xs font-label tracking-widest uppercase">
                     <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">new_releases</span>
-                    Public release &middot; v0.16.0
+                    Public release &middot; v0.17.0 &middot; <time datetime="2026-12-23">23 December 2026</time>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">To-dos, Watchers, Habits and Quick Answers</h2>
-                <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl">v0.16.0 handles the small things you ask a computer all day. Keep a to-do list by voice, ask Heliox to tell you when an app closes or a download finishes, set reminders that repeat or wait for an app, track habits, and get sums, conversions and world time on the spot. All 91 built-in commands are answered in code, without a model, and none of the new features can act on their own.</p>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Conversation, the Live Companion and Plain Approval Cards</h2>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl">In v0.17.0 you can talk with Heliox in real time, and each approval card says in one sentence what a step will do and whether it can be undone. <a href="release-0-17.html">Read everything that is new in 0.17</a>.</p>
             </div>
+            <figure class="glass-panel ghost-border rounded-xl p-6 space-y-3">
+                <img src="assets/v0.17/approval-card.webp" width="1440" height="900" loading="lazy" decoding="async" class="w-full rounded-lg" alt="Heliox OS approval card in dark mode. The strip shows Safety review: Flagged, World model: Stopped, Gnomon: Clear. Step one copies a folder and is marked Can undo; step two deletes a folder and is marked Can't undo. Deny is highlighted." />
+                <figcaption class="text-xs text-on-surface-variant">The v0.17.0 approval card, rendered from the production window with invented data.</figcaption>
+            </figure>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">checklist</span><h3 class="text-lg font-bold text-white mt-4">To-do list</h3><p class="text-sm text-on-surface-variant mt-2">"Add call the bank to my list", "what's on my list" and "mark call the bank as done". Open items show in the Today tab, the daily brief and the exported report.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">visibility</span><h3 class="text-lg font-bold text-white mt-4">Tell me when</h3><p class="text-sm text-on-surface-variant mt-2">"Tell me when Chrome closes", "let me know when my download finishes" or "tell me when my battery is full". Watchers check every few seconds, say once what happened and give up after a day. They only look.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">repeat</span><h3 class="text-lg font-bold text-white mt-4">Repeating and app reminders</h3><p class="text-sm text-on-surface-variant mt-2">"Remind me every hour to stand up" repeats, and interval reminders skip 10 PM to 7 AM. "Remind me to submit my timesheet when I open Outlook" waits for that app to come to the front.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">wb_sunny</span><h3 class="text-lg font-bold text-white mt-4">Good morning and good night</h3><p class="text-sm text-on-surface-variant mt-2">"Good morning" gives the date, today's reminders, your list, habit streaks to keep and a nearly full drive or low battery. "Good night" sums up the day with focus time, finished to-dos and tomorrow's first reminder.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">trending_up</span><h3 class="text-lg font-bold text-white mt-4">Habits and focus history</h3><p class="text-sm text-on-surface-variant mt-2">"Log a workout", "how many workouts this week" and "what's my workout streak". "I did &hellip;" only logs habits you already track. Focus sessions are logged, so "how long did I focus this week" has an answer.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">calculate</span><h3 class="text-lg font-bold text-white mt-4">Quick answers and helpers</h3><p class="text-sm text-on-surface-variant mt-2">Sums, percentages, unit conversions, date countdowns and the time in about 60 cities are worked out exactly; arithmetic is parsed, never run as code. "Generate a password" puts one on the clipboard and nowhere else. Coin flips, dice and a stopwatch need no model.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">folder</span><h3 class="text-lg font-bold text-white mt-4">Your files and this computer</h3><p class="text-sm text-on-surface-variant mt-2">"What did I download today" and "where is my budget spreadsheet" search your own folders, never inside code repositories. "Why is my computer slow" reads the processor, memory, disks and biggest apps. Heliox only reports; closing anything still asks first.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">content_paste</span><h3 class="text-lg font-bold text-white mt-4">Clipboard history and snippets</h3><p class="text-sm text-on-surface-variant mt-2">Opt-in clipboard history stays in memory only and never keeps passwords, keys or private windows. "Save that as my signature" reuses text, and "during focus, tell me if I open YouTube" gives one heads-up per session and blocks nothing.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">mic</span><h3 class="text-lg font-bold text-white mt-4">Talk in real time</h3><p class="text-sm text-on-surface-variant mt-2">Heliox answers out loud and stops talking when you start. "Speak aloud" in Settings turns the voice off and keeps everything as text.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">visibility</span><h3 class="text-lg font-bold text-white mt-4">Live companion</h3><p class="text-sm text-on-surface-variant mt-2">Opt-in. It notices slips while you type or speak and says so at your next pause. It never reads password fields, its own window or the apps on your list, which starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">fact_check</span><h3 class="text-lg font-bold text-white mt-4">Plain approval cards</h3><p class="text-sm text-on-surface-variant mt-2">What you asked, then one sentence per step. Three reviewers answer in one strip: Clear, Flagged, Stopped or Did not run. If one stopped the plan, Deny is highlighted.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">record_voice_over</span><h3 class="text-lg font-bold text-white mt-4">Speak it, click to approve</h3><p class="text-sm text-on-surface-variant mt-2">A spoken request may ask for what a typed one may, but only a click or a typed confirmation in the window approves it. A spoken "no" denies.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">undo</span><h3 class="text-lg font-bold text-white mt-4">Undo that says what it left</h3><p class="text-sm text-on-surface-variant mt-2">The undo card counts what it put back and names anything it could not, such as a file that stays.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">shield</span><h3 class="text-lg font-bold text-white mt-4">Limits on background jobs</h3><p class="text-sm text-on-surface-variant mt-2">A job may do only what whoever started it could do directly. Shell commands and writes to start-up places ask every time.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">download</span><h3 class="text-lg font-bold text-white mt-4">A first run that asks</h3><p class="text-sm text-on-surface-variant mt-2">Nothing is installed until you press "Set up Heliox", and each part shows its size and source first.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">neurology</span><h3 class="text-lg font-bold text-white mt-4">Brain interface: research</h3><p class="text-sm text-on-surface-variant mt-2">Synthetic and recorded EEG work in software. Nothing has been tested with a live headset on a person, and physical control is turned off in code.</p></article>
             </div>
-            <p class="text-on-surface-variant max-w-3xl">Clipboard history stays off until you turn it on. To-dos, habits, focus history, snippets and app reminders stay on this computer, appear in Settings &rarr; Your data with a Clear button each, and are included in backups. Closing an app, opening a file or anything else that changes the computer is an ordinary request with the usual approvals. v0.16.0 keeps v0.15.0's per-task undo, signed receipts, opt-in activity timeline, phone requests and fail-closed approvals.</p>
+            <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 space-y-4">
+                <h3 class="text-lg font-bold text-white">How fast it answers</h3>
+                <p class="text-sm text-on-surface-variant">Time from your last word to the first sound of the answer. Measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.</p>
+                <div class="overflow-x-auto"><table class="w-full text-sm text-on-surface-variant"><thead><tr><th scope="col" class="py-2 text-left">Voice</th><th scope="col" class="py-2 text-left">Median</th><th scope="col" class="py-2 text-left">Slowest turn</th></tr></thead><tbody><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Pocket TTS on the processor, streaming</th><td class="py-2">1.48 to 1.59 s</td><td class="py-2">2.00 to 4.33 s</td></tr><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Kokoro on a graphics card</th><td class="py-2">1.53 to 1.60 s</td><td class="py-2">2.14 to 2.69 s</td></tr><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Kokoro on the processor</th><td class="py-2">2.10 s</td><td class="py-2">3.94 s</td></tr></tbody></table></div>
+                <p class="text-xs text-on-surface-variant">Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, 0.72 to 1.12 s across those runs. A person's own voice in a real room has not been measured. <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md#3-measured">How it was measured</a>.</p>
+            </div>
+            <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 space-y-4">
+                <h3 class="text-lg font-bold text-white">Known limits</h3>
+                <ul class="list-disc pl-6 space-y-2 text-sm text-on-surface-variant">
+                    <li>The installers are not code-signed or notarised yet, so Windows and macOS warn before the first open. Windows 11 with Smart App Control on blocks the app.</li>
+                    <li>Not built yet: a cost estimate before a task runs, one clarifying question in the middle of a run, and an "only these apps" mode for the live companion.</li>
+                    <li>6 of the 106 actions that change something rely on the executor's result without an independent check.</li>
+                    <li>Automated tests do not prove the camera, microphone, speakers, EEG or human accuracy.</li>
+                </ul>
+                <p class="text-sm"><a href="release-0-17.html#known-limits">All known limits of v0.17.0</a></p>
+            </div>
             <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div><p class="text-xs font-mono text-primary tracking-widest uppercase">Versioned evidence</p><p class="text-white mt-2"><a href="proof.html">Read the dated benchmark results</a> and <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml">current CI results</a>.</p><p class="text-xs text-on-surface-variant mt-2">Physical microphone, camera, gaze, gesture, audible TTS, and live-EEG accuracy remains device-dependent.</p></div>
-                <div class="flex flex-wrap gap-3 shrink-0"><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0" target="_blank" class="bg-primary-container text-on-primary-fixed px-6 py-3 font-bold rounded-lg hover:scale-105 transition-all">Download v0.16.0</a><a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/releases/v0.16.0.md" target="_blank" class="glass-panel border border-secondary/30 text-secondary px-6 py-3 font-bold rounded-lg hover:bg-secondary/10 transition-all">Release notes</a></div>
+                <div><p class="text-xs font-mono text-primary tracking-widest uppercase">Versioned evidence</p><p class="text-white mt-2"><a href="proof.html">Read the dated benchmark results</a> and <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml">current CI results</a>.</p><p class="text-xs text-on-surface-variant mt-2">The benchmark snapshot is from 26 October 2026 and was taken with v0.16.0.</p></div>
+                <div class="flex flex-wrap gap-3 shrink-0"><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0" target="_blank" class="bg-primary-container text-on-primary-fixed px-6 py-3 font-bold rounded-lg hover:scale-105 transition-all">Download v0.17.0</a><a href="release-0-17.html" class="glass-panel border border-secondary/30 text-secondary px-6 py-3 font-bold rounded-lg hover:bg-secondary/10 transition-all">What is new</a></div>
             </div>
         </section>
 
@@ -1149,10 +1178,13 @@
 
         <section id="identity-faq" class="space-y-4 scroll-mt-28" aria-label="About Heliox OS">
             <h2 class="text-3xl font-headline font-bold text-white">About Heliox OS</h2>
-            <p><a href="what-is-heliox-os.html">What is Heliox OS? Current release, benchmarks, and research limits.</a></p>
-            <details><summary>Is Heliox OS the same product as Heliox IDE?</summary><p>No. Heliox OS is the desktop automation agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.</p></details>
-            <details><summary>Which operating systems does Heliox OS support?</summary><p>Heliox OS publishes Windows, macOS, and Linux release targets. Windows 10/11 is its primary hardware-development platform, and device-dependent behavior still needs validation on the target system.</p></details>
-            <details><summary>What are the most important current Heliox OS limitations?</summary><p>Hardware-dependent features need device-specific validation, operating-system permissions and action availability vary by platform, and external model behavior, availability, quotas, and terms remain provider-owned.</p></details>
+            <p><a href="what-is-heliox-os.html">What Heliox OS is and is not</a> &middot; <a href="faq.html">All questions and answers</a></p>
+            <details><summary>Is Heliox OS the same product as Heliox IDE?</summary><p>No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.</p></details>
+            <details><summary>What does Heliox OS cost?</summary><p>Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer's memory, storage and electricity. <a href="cost.html">Cost in detail</a></p></details>
+            <details><summary>Is Heliox OS safe to use?</summary><p>Heliox shows the plan before anything runs, and risky steps wait for you to press Approve. Up to three reviewers can look at a plan and stop it or ask for your approval; none can remove an approval a step needs. No software that acts on your computer is free of risk, so read the approval card, keep backups and do not run Heliox as administrator or root for ordinary work. <a href="whitepaper.html">How plans are checked</a></p></details>
+            <details><summary>Does Heliox OS work offline?</summary><p>Partly. With a local model (Ollama or the built-in llama.cpp runner), planning runs on your computer, and speech recognition and Heliox's own voices run there too. You need a network to download Heliox, its parts and the models, and for anything that is online by nature: cloud models, web pages, mail and other integrations.</p></details>
+            <details><summary>Which operating systems does Heliox OS support?</summary><p>Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer.</p></details>
+            <details><summary>What are the most important current Heliox OS limitations?</summary><p>The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.</p></details>
         </section>
 
         <section id="benchmarks" class="space-y-10 scroll-mt-28">
@@ -1168,7 +1200,7 @@
                         onerror="this.hidden=true;" />
                     <span class="olud-badge-fallback">OLUD listing &middot; badge unavailable</span>
                 </a>
-                <p class="text-on-surface-variant text-lg leading-relaxed">The public evidence bundle records distributions, regression controls, raw data, reproduction commands, and known exclusions. These are software-path measurements on one Windows host—not universal device, provider, network, or human-accuracy claims.</p>
+                <p class="text-on-surface-variant text-lg leading-relaxed">The public evidence bundle records distributions, regression controls, raw data, reproduction commands, and known exclusions. These are software-path measurements on one Windows host, not universal device, provider, network, or human-accuracy claims.</p>
             </div>
             <p class="text-on-surface-variant">Heliox OS assistance co-adaptation is a desktop-software study, unrelated to heliox medical gas. It passed 3/3 policy agency audits on simulated tuning families and changes presentation only. The adaptive engine does not beat the plain interface for every simulated family, and these results do not establish an improvement for real people. <a href="proof.html#coadaptation">Read the simulation evidence</a>.</p>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1190,7 +1222,7 @@
         <section id="install" class="space-y-10">
             <div class="text-center space-y-4">
                 <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Get Started</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto">Download the compiled desktop app or build from source for development.</p>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">Download the installer for your system. Nothing else is installed until you press "Set up Heliox", and each part shows its size first.</p>
             </div>
 
             <!-- Platform Tabs -->
@@ -1216,15 +1248,15 @@
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">1.</span>
-                            <p class="text-sm text-on-surface-variant">Download <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.16.0_x64-setup.exe</code> or the <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">.msi</code> from the latest published release.</p>
+                            <p class="text-sm text-on-surface-variant">Download <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_x64-setup.exe</code> or the <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">.msi</code> from the latest published release.</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
-                            <p class="text-sm text-on-surface-variant">Install and open Heliox OS.</p>
+                            <p class="text-sm text-on-surface-variant">Run it. The installer is not code-signed yet, so SmartScreen shows "Windows protected your PC": choose More info, then Run anyway. With Smart App Control on, Windows 11 blocks it.</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">3.</span>
-                            <p class="text-sm text-on-surface-variant">Enter your API key (Gemini, OpenAI, OpenRouter, Claude, or Meta) in Settings. OpenRouter users can enter an exact catalog model ID, including a current DeepSeek ID.</p>
+                            <p class="text-sm text-on-surface-variant">Press "Set up Heliox" (about 450 MB for the core), then add a model key, sign in with a Codex or Claude subscription, or pick a local model.</p>
                         </div>
                     </div>
                     <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases" target="_blank"
@@ -1242,15 +1274,15 @@
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">1.</span>
-                            <p class="text-sm text-on-surface-variant">Download for Apple Silicon: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.16.0_aarch64.dmg</code></p>
+                            <p class="text-sm text-on-surface-variant">Download for Apple Silicon: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_aarch64.dmg</code></p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
-                            <p class="text-sm text-on-surface-variant">Download for Intel: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.16.0_x64.dmg</code></p>
+                            <p class="text-sm text-on-surface-variant">Download for Intel: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_x64.dmg</code></p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">3.</span>
-                            <p class="text-sm text-on-surface-variant">Mount, drag to Applications, and configure your API key in Settings.</p>
+                            <p class="text-sm text-on-surface-variant">Drag Heliox-OS to Applications. The app is not notarised yet: on macOS 15 and later, open System Settings, Privacy &amp; Security, and press Open Anyway. Then press "Set up Heliox" (about 430 MB for the core).</p>
                         </div>
                     </div>
                     <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases" target="_blank"
@@ -1272,11 +1304,11 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
-                            <p class="text-sm text-on-surface-variant">Install and run. Requires Python 3.11+.</p>
+                            <p class="text-sm text-on-surface-variant">Install it with <code>sudo apt install ./Heliox-OS_0.17.0_amd64.deb</code> or <code>sudo dnf install ./Heliox-OS-0.17.0-1.x86_64.rpm</code>, or make the AppImage executable and run it. x86_64 only; the files are not signed.</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">3.</span>
-                            <p class="text-sm text-on-surface-variant">Configure API key in Settings. First launch may need time for env initialization.</p>
+                            <p class="text-sm text-on-surface-variant">Press "Set up Heliox" (about 530 MB for the core), then add a model key, sign in with a subscription, or pick a local model.</p>
                         </div>
                     </div>
                     <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases" target="_blank"
@@ -1313,7 +1345,7 @@
                 </div>
             </div>
 
-            <p class="text-center text-xs text-on-surface-variant/50">Requires Python 3.11+. The desktop app starts the local daemon automatically. Browser-only UI development requires a manually started daemon.</p>
+            <p class="text-center text-xs text-on-surface-variant/50">The app uses Python 3.11 to 3.13 if you have it and otherwise downloads a private copy (about 110 to 160 MB). Building from source needs Python 3.11 or newer. The desktop app starts the local daemon automatically. Browser-only UI development requires a manually started daemon.</p>
         </section>
 
         <div class="section-divider"></div>
@@ -1322,7 +1354,7 @@
         <section class="grid lg:grid-cols-2 gap-16 items-center">
             <div class="space-y-6">
                 <h2 class="text-3xl font-headline font-bold text-white">Try It</h2>
-                <p class="text-on-surface-variant text-sm leading-relaxed">Natural language commands for anything on your system — from simple queries to complex multi-step automations.</p>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Things you can type or say. Steps that change your system ask first.</p>
                 <div class="flex flex-wrap gap-2">
                     <span class="action-badge">"Show me my system info"</span>
                     <span class="action-badge">"Kill the process using the most CPU"</span>
@@ -1349,42 +1381,24 @@
                         <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
                         <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
                     </div>
-                    <span class="text-[10px] font-label text-on-surface-variant">heliox_agent.py</span>
+                    <span class="text-[10px] font-label text-on-surface-variant">terminal</span>
                 </div>
                 <div class="p-6 font-mono text-sm leading-relaxed overflow-x-auto" id="terminal-code">
                     <div class="flex gap-4">
                         <span class="text-outline-variant select-none">1</span>
-                        <span class="text-secondary">import</span> <span class="text-white">heliox</span>
+                        <span class="text-primary-fixed-dim"># Check a task receipt you exported from Heliox</span>
                     </div>
                     <div class="flex gap-4">
                         <span class="text-outline-variant select-none">2</span>
-                        <span class="text-secondary">from</span> <span class="text-white">heliox.core</span> <span class="text-secondary">import</span> <span class="text-white">Agent</span>
+                        <span class="text-white">python -m pilot.workflows.task_receipts verify <span class="text-primary">receipt.json</span></span>
                     </div>
                     <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">3</span><span></span>
+                        <span class="text-outline-variant select-none">3</span>
+                        <span class="text-primary-fixed-dim"># Connect a local MCP host; every action still asks you</span>
                     </div>
                     <div class="flex gap-4">
                         <span class="text-outline-variant select-none">4</span>
-                        <span class="text-primary-fixed-dim"># Initialize with 21 specialist agents</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">5</span>
-                        <span class="text-white">agent = Agent(name=<span class="text-primary">"Heliox-Alpha"</span>, mode=<span class="text-primary">"Autonomous"</span>)</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">6</span>
-                        <span class="text-white">agent.spawn_agent(permissions=[<span class="text-primary">"sys_control"</span>, <span class="text-primary">"vision"</span>])</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">7</span><span></span>
-                    </div>
-                    <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">8</span>
-                        <span class="text-white">agent.execute_loop(prompt=<span class="text-primary">"Organize my workspace"</span>)</span>
-                    </div>
-                    <div class="flex gap-4">
-                        <span class="text-outline-variant select-none">9</span>
-                        <span class="text-primary-fixed-dim">&gt;&gt; Status: Agent Active. 21 specialists online.</span>
+                        <span class="text-white">heliox-mcp</span>
                     </div>
                 </div>
             </div>
@@ -1396,7 +1410,7 @@
         <section id="use-cases" class="space-y-10">
             <div class="max-w-3xl space-y-4">
                 <p class="text-primary font-mono text-xs tracking-[0.22em] uppercase">Capability guides</p>
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">What Heliox can do—without the hype</h2>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">What Heliox can do, guide by guide</h2>
                 <p class="text-on-surface-variant text-lg">Plain-language guides explain the real workflow, safety boundary, hardware requirements, and known limits for every major interaction mode.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1404,7 +1418,7 @@
                 <a href="browser-app-control.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-primary/50 transition-all"><span class="text-primary font-mono text-xs">02</span><h3 class="text-xl font-bold mt-3">Browser + apps</h3><p class="text-on-surface-variant mt-2 text-sm">Target resolution, visible actions, and verified outcomes.</p></a>
                 <a href="accessibility-hands-free.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-primary/50 transition-all"><span class="text-primary font-mono text-xs">03</span><h3 class="text-xl font-bold mt-3">Hands-free access</h3><p class="text-on-surface-variant mt-2 text-sm">Multiple input paths with independent stop controls.</p></a>
                 <a href="gesture-gaze-control.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-secondary/50 transition-all"><span class="text-secondary font-mono text-xs">04</span><h3 class="text-xl font-bold mt-3">Gesture + gaze</h3><p class="text-on-surface-variant mt-2 text-sm">On-device signals, temporal checks, and calibration.</p></a>
-                <a href="autonomous-workflows.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-secondary/50 transition-all"><span class="text-secondary font-mono text-xs">05</span><h3 class="text-xl font-bold mt-3">Autonomous work</h3><p class="text-on-surface-variant mt-2 text-sm">Durable jobs and bounded execution—not unlimited authority.</p></a>
+                <a href="autonomous-workflows.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-secondary/50 transition-all"><span class="text-secondary font-mono text-xs">05</span><h3 class="text-xl font-bold mt-3">Autonomous work</h3><p class="text-on-surface-variant mt-2 text-sm">Durable jobs with limits on what they may do.</p></a>
                 <a href="plugin-marketplace.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-secondary/50 transition-all"><span class="text-secondary font-mono text-xs">06</span><h3 class="text-xl font-bold mt-3">Plugin marketplace</h3><p class="text-on-surface-variant mt-2 text-sm">Reviewed submissions, integrity checks, and capabilities.</p></a>
                 <a href="neural-research.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-tertiary/50 transition-all md:col-span-2 lg:col-span-3"><span class="text-tertiary font-mono text-xs">07 · RESEARCH BOUNDARY</span><h3 class="text-xl font-bold mt-3">Recorded-EEG research</h3><p class="text-on-surface-variant mt-2 text-sm">Synthetic and recorded signal validation, clearly separated from any live brain-control claim.</p></a>
                 <a href="subscription-models.html" class="glass-panel ghost-border rounded-xl p-6 hover:border-primary/50 transition-all md:col-span-2 lg:col-span-3"><span class="text-primary font-mono text-xs">08 · PROVIDER BOUNDARY</span><h3 class="text-xl font-bold mt-3">Existing AI subscriptions</h3><p class="text-on-surface-variant mt-2 text-sm">Official CLI login, model selection, bounded token evidence, and Heliox-owned approvals.</p></a>
@@ -1482,13 +1496,13 @@
             class="relative overflow-hidden rounded-2xl p-[1px] bg-gradient-to-r from-primary/30 via-secondary/30 to-primary/30">
             <div class="bg-background rounded-2xl px-8 md:px-12 py-20 flex flex-col items-center text-center space-y-8 relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-full bg-primary/5 blur-[100px] pointer-events-none"></div>
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white max-w-2xl relative z-10">Ready to supercharge your OS?</h2>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white max-w-2xl relative z-10">Try Heliox on your computer</h2>
                 <p class="text-on-surface-variant text-lg relative z-10">An open-source project built solo, growing with every contributor. Be part of what comes next.</p>
                 <div class="flex flex-wrap justify-center gap-4 relative z-10">
                     <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases" target="_blank" id="download-btn-2"
                         class="bg-primary-container text-on-primary-fixed px-10 py-4 font-bold rounded-lg shadow-[0_0_25px_rgba(0,225,255,0.4)] hover:scale-105 transition-all inline-flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">download</span>
-                        Download v0.16.0
+                        Download v0.17.0
                     </a>
                     <a id="discord-btn" href="https://discord.gg/EcEtkBfXU" target="_blank"
                         class="glass-panel ghost-border px-10 py-4 font-bold text-white rounded-lg hover:bg-white/5 transition-all flex items-center justify-center">
@@ -1523,7 +1537,7 @@
         <div class="capability-explorer-shell">
             <header class="capability-explorer-header">
                 <div>
-                    <p class="capability-explorer-kicker">Heliox OS / v0.16.0</p>
+                    <p class="capability-explorer-kicker">Heliox OS / v0.17.0</p>
                     <h2 id="capability-explorer-title">Capability explorer</h2>
                     <p>Provider coverage shows that an action has an executable route. It does not mean the outcome has a separate observed post-condition check.</p>
                 </div>
@@ -1543,7 +1557,9 @@
                     <span>Verification status</span>
                     <select id="capability-verification-filter" name="verification" disabled>
                         <option value="all">All verification states</option>
-                        <option value="independent">Independent post-condition</option>
+                        <option value="independent">Independent check afterwards</option>
+                        <option value="declared">Checked when the plan declares it</option>
+                        <option value="read_only">Read-only action</option>
                         <option value="executor">Executor result only</option>
                     </select>
                 </label>
@@ -1590,6 +1606,10 @@
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
                     href="#comparisons">Comparisons</a>
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
+                    href="release-0-17.html">Release 0.17</a>
+                <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
+                    href="faq.html">FAQ</a>
+                <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
                     href="changelog.md">Changelog</a>
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
                     href="#use-cases">Use Cases</a>
@@ -1603,12 +1623,12 @@
                     href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank">GitHub</a>
             </div>
             <div class="text-white/40 font-headline text-[10px] uppercase tracking-widest">
-                &copy; 2026 Heliox OS. v0.16.0 &middot; Updated <time datetime="2026-10-26">26 October 2026</time>
+                &copy; 2026 Heliox OS. v0.17.0 &middot; Updated <time datetime="2026-12-23">23 December 2026</time>
             </div>
         </div>
     </footer>
-    <script defer src="scroll-world-bootstrap.js?v=4"></script>
-    <script defer src="script.js?v=21"></script>
+    <script defer src="scroll-world-bootstrap.js?v=5"></script>
+    <script defer src="script.js?v=22"></script>
 </body>
 
 </html>

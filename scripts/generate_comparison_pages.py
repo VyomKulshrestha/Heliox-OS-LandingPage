@@ -8,28 +8,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
-VERIFIED = "2026-08-16"
+VERIFIED = "2026-12-23"
 
 PAGES = [
     {
         "slug": "heliox-vs-windows-copilot",
         "other": "Copilot on Windows",
         "title": "Heliox OS vs Copilot on Windows",
-        "lede": "Both accept conversational input, but they solve different problems: Heliox is an open-source execution system for registered desktop actions; Copilot on Windows is Microsoft's assistant with Windows-specific chat, vision, file, web, and settings-help experiences.",
-        "meta_description": "Heliox OS runs registered desktop actions as open-source software; Copilot on Windows is Microsoft's assistant for chat, vision, files, web and settings help.",
+        "lede": "Both take requests in plain language. Heliox shows a plan and carries out steps on your computer after checks and approvals. Copilot on Windows is Microsoft's assistant for chat, screen vision, file search, web content and help finding settings.",
+        "meta_description": "Heliox OS shows a plan and carries out steps on your computer after approval. Copilot on Windows is Microsoft's assistant for chat, vision, files, settings.",
         "rows": [
-            ("Primary role", "Execute and verify registered desktop, browser, integration, and workflow actions.", "Answer, inspect, search, view, and guide through Windows and Copilot experiences."),
-            ("System changes", "Can perform supported changes subject to Heliox permission tiers and approvals.", "Microsoft documents PC Insights as informational: it cannot fix issues, make system changes, or run troubleshooting automatically."),
-            ("Background operation", "Supports bounded background jobs, durable recovery, monitoring, and user interruption.", "Microsoft documents PC Insights as request-driven and says it does not monitor the device in the background."),
-            ("Platforms", "Windows, macOS, and Linux, with platform-specific action availability.", "The compared Copilot app features are documented for Windows."),
+            ("Primary role", "Carry out desktop, browser, file and workflow steps you ask for, after showing the plan.", "Answer questions, look at apps or browser windows with Copilot Vision, search files and guide you through steps."),
+            ("System changes", "Makes supported changes itself. Risky steps wait for you to press Approve, and the card marks each step Can undo or Can't undo.", "Microsoft's getting-started page describes settings help as guidance to the right Windows Settings option. It does not list Copilot making system changes itself."),
+            ("Voice", "Talks out loud and stops when you start. A spoken \"yes\" never approves a step.", "\"Hey, Copilot\" is an opt-in wake word; Microsoft's page says voice interactions need a personal Microsoft account."),
+            ("Files", "Finds, moves, copies, writes and deletes files as plan steps; recorded file changes can be undone.", "Finds, opens and answers questions about files on the device, with access you can restrict in account settings."),
+            ("Background operation", "Background jobs that can be paused and cancelled, limited to what whoever started them could do. The live companion is off until you turn it on.", "See Microsoft's page for current behavior; this page makes no claim about it."),
+            ("Platforms", "Windows, macOS, and Linux, with platform-specific action availability.", "The compared features are the Windows app's. It is installed from the Microsoft Store if it is not already on the PC."),
             ("Source and license", "Heliox core is public under the MIT license.", "A Microsoft product and service; this comparison does not claim its implementation is open source."),
-            ("Models and data path", "Supports local Ollama or user-configured cloud providers; cloud use sends task context to that provider.", "Uses Microsoft's Copilot service and account/privacy controls; individual data behavior depends on feature and settings."),
-            ("Best fit", "Users who want inspectable, extensible, cross-platform computer execution with explicit action policy.", "Windows users who want an integrated Microsoft assistant for chat, voice, vision, files, web content, and guided settings help."),
+            ("Models and data path", "A local model, your own provider key, or an existing Codex or Claude subscription. A cloud model receives the context its task needs.", "Uses Microsoft's Copilot service and needs a Microsoft account sign-in; data behavior depends on the feature and settings."),
+            ("Price", "Free. A provider bills for your own model key.", "See Microsoft's pages; this page quotes no price."),
+            ("Best fit", "People who want steps carried out on their computer with the plan, approvals and undo in view.", "Windows users who want an integrated Microsoft assistant for chat, voice, vision, files, web content, and guided settings help."),
         ],
-        "verdict": "Choose Heliox when the goal is auditable execution across supported local actions and platforms. Choose Copilot on Windows when the goal is a Microsoft-integrated assistant and guidance experience. They can coexist; neither product's name implies universal computer control.",
+        "verdict": "Choose Heliox when you want steps carried out on Windows, macOS or Linux with approvals and undo. Choose Copilot on Windows when you want Microsoft's assistant for answers, screen help and finding files or settings. They can run side by side.",
         "sources": [
             ("Microsoft: Getting started with Copilot on Windows", "https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-copilot-on-windows"),
-            ("Microsoft: PC Insights capabilities and limits", "https://support.microsoft.com/en-us/microsoft-copilot/pc-insights"),
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
         ],
@@ -38,19 +40,19 @@ PAGES = [
         "slug": "heliox-vs-open-interpreter",
         "other": "Open Interpreter",
         "title": "Heliox OS vs Open Interpreter",
-        "lede": "Both are open-source agents that can act on a computer. Current Open Interpreter emphasizes a coding-agent harness for low-cost models; Heliox emphasizes a multimodal desktop companion, a declared action registry, specialist routing, and policy-gated system automation.",
+        "lede": "Both are open-source agents that can act on a computer. Open Interpreter is now a terminal coding agent, forked from OpenAI's Codex, for low-cost models. Heliox is a desktop app you type or talk to: it shows a plan, asks before risky steps and can undo recorded changes.",
         "meta_title": "Heliox OS vs Open Interpreter | Honest agent comparison",
-        "meta_description": "Both act on a computer. Open Interpreter centers on a coding-agent harness for low-cost models; Heliox on a desktop companion with a declared action registry.",
+        "meta_description": "Open Interpreter is a terminal coding agent for low-cost models. Heliox OS is a desktop app that shows a plan, asks before risky steps and can undo changes.",
         "rows": [
-            ("Primary role", "Published v0.16.0 desktop and browser automation through 162 declared action types and 21 executable specialists; 22 actions currently have a separate observed post-condition verifier and the other 140 rely on the executor result.", "A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility."),
-            ("Execution shape", "Typed actions with declared permission tiers, approval requirements, provider ownership, and verification metadata.", "Commands inside native sandboxing plus MCP, skills, hooks, permissions, and computer-use QA tools."),
-            ("Interaction modes", "Text, continuous voice, hand gestures, coarse gaze fusion, narration, and bounded proactive suggestions.", "The current official README centers its terminal/agent interfaces and computer-use QA skill; this page makes no claim about every external client."),
-            ("Extensibility", "Specialist agents and reviewed plugin marketplace with manifest capabilities and verified package files.", "Shared AGENTS.md, .agents/skills, MCP, ACP, Codex exec protocol, and selectable harnesses."),
-            ("Platforms", "Windows, macOS, and Linux; physical feature quality is device-specific.", "Officially documents native sandboxed commands on macOS, Linux, and Windows."),
+            ("Primary role", "Desktop and browser tasks through 162 declared kinds of action (v0.17.0). 85 of the 106 actions that change something have an independent check afterwards; 15 more are checked when a plan declares a check and 6 rely on the executor result.", "A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility."),
+            ("Execution shape", "A plan of typed steps, each with a permission tier. The approval card says what each step will do and whether it can be undone. Model-written code runs in an isolating container or asks first.", "Commands inside native sandboxing plus MCP, skills, hooks, permissions, and computer-use QA tools."),
+            ("Interaction modes", "A desktop window: text, spoken conversation, opt-in hand gestures and gaze, and an opt-in live companion.", "A terminal interface, plus ACP-compatible editors. The README also describes a QA skill that operates web and native apps."),
+            ("Extensibility", "Catch packs, skills, plugins from a reviewed marketplace, and tools from MCP servers you configure.", "Shared AGENTS.md, .agents/skills, MCP, ACP, Codex exec protocol, and selectable harnesses."),
+            ("Platforms", "Windows, macOS, and Linux. Camera and microphone features depend on the device.", "Officially documents native sandboxed commands on macOS, Linux, and Windows."),
             ("License", "MIT.", "Apache-2.0 in the current official repository."),
-            ("Best fit", "A visual desktop companion with multiple input modes, explicit action policy, and user-facing workflow controls.", "Developers who want a portable coding-agent runtime, low-cost model harnesses, and terminal/editor integration."),
+            ("Best fit", "People who want everyday computer tasks done from a window, by typing or talking, with approvals and undo.", "Developers who want a portable coding-agent runtime, low-cost model harnesses, and terminal/editor integration."),
         ],
-        "verdict": "Heliox is not presented as a replacement for a focused coding agent, and Open Interpreter is not reduced to its historical Python version. Pick the execution model and interface that match the job—or connect tools through shared protocols where practical.",
+        "verdict": "For coding in a terminal or editor, a focused coding agent such as Open Interpreter is the closer fit. For everyday computer tasks from a desktop window, Heliox is. The original Python version of Open Interpreter now lives on as a community fork and is not what this page compares.",
         "sources": [
             ("Open Interpreter: current official README", "https://github.com/openinterpreter/openinterpreter"),
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
@@ -65,15 +67,15 @@ PAGES = [
         "lede": "Traditional automation is often the right answer. Heliox adds language-driven planning and cross-tool coordination when a fixed script is too rigid, but it also adds model uncertainty that deterministic automation avoids.",
         "meta_description": "Scripts, macros and RPA are often the right answer. Heliox adds language-driven planning when a fixed script is too rigid, at the cost of model uncertainty.",
         "rows": [
-            ("Input", "Natural-language goals plus optional voice, gesture, gaze, and contextual follow-up.", "Explicit code, selectors, rules, macros, or recorded steps."),
-            ("Behavior", "Selects from registered actions and adapts a plan to available context.", "Repeats a predefined procedure; behavior is predictable when inputs and environment stay stable."),
+            ("Input", "A request in plain language, typed or spoken.", "Explicit code, selectors, rules, macros, or recorded steps."),
+            ("Behavior", "Writes a plan from 162 declared kinds of action and shows it before it runs.", "Repeats a predefined procedure; behavior is predictable when inputs and environment stay stable."),
             ("Failure mode", "Can misunderstand intent, select a poor plan, or hit model/provider latency in addition to ordinary tool failures.", "Usually fails at a known step because an input, selector, dependency, or environment changed."),
-            ("Verification", "Uses executor results and, for covered actions, independent postcondition verifiers; coverage is published.", "Uses whatever assertions, exit codes, tests, or human review the author designed."),
-            ("Governance", "Central action registry, permission tiers, approvals, source policy, audit records, and bounded autonomy.", "Governance varies from a personal script to enterprise RPA controls and change management."),
+            ("Verification", "85 of the 106 actions that change something have an independent check afterwards; the coverage of every action is published.", "Uses whatever assertions, exit codes, tests, or human review the author designed."),
+            ("Governance", "Permission tiers, approval cards, undo for recorded changes, signed task receipts and audit records.", "Governance varies from a personal script to enterprise RPA controls and change management."),
             ("Maintenance", "Registry and integrations still require maintenance; language may absorb some variation but cannot eliminate drift.", "Selectors, APIs, dependencies, and business rules must be updated explicitly."),
             ("Best fit", "Variable, multi-application work where intent is easier to state than every step and supervision is acceptable.", "High-volume, stable, well-specified processes where repeatability and low variance matter most."),
         ],
-        "verdict": "Use deterministic automation for stable high-volume procedures. Use Heliox for variable tasks that benefit from planning, explanation, and human interruption. A strong system often lets Heliox choose and supervise a proven script instead of regenerating every step.",
+        "verdict": "Use deterministic automation for stable high-volume procedures. Use Heliox for variable tasks that benefit from planning, explanation, and human interruption. You can also ask Heliox to run a script you already trust; shell commands and scripts ask every time.",
         "sources": [
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
@@ -146,9 +148,9 @@ def render_html(page: dict[str, object]) -> str:
   <nav class="site-nav"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/capabilities.json">Capabilities</a><a href="/proof.md">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
   <main class="shell">
     <div class="breadcrumb"><a href="/">Heliox OS</a> / Comparisons / {esc(page['other'])}</div>
-    <header class="hero"><div class="eyebrow">Honest comparison · verified {VERIFIED}</div><h1>{esc(page['title'])}</h1><p class="lede">{esc(page['lede'])}</p><div class="truth-strip"><span>First-party sources</span><span>Known differences</span><span>No universal-winner claim</span></div></header>
+    <header class="hero"><div class="eyebrow">Comparison · sources checked {VERIFIED}</div><h1>{esc(page['title'])}</h1><p class="lede">{esc(page['lede'])}</p><div class="truth-strip"><span>First-party sources</span><span>Known differences</span><span>No universal-winner claim</span></div></header>
     <section class="grid">
-      <article class="card wide"><h2>Side-by-side</h2><p>Scope and defaults matter more than feature-count marketing.</p><div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Heliox OS</th><th>{esc(page['other'])}</th></tr></thead><tbody>{rows}</tbody></table></div></article>
+      <article class="card wide"><h2>Side-by-side</h2><p>Checked on {VERIFIED} against the sources below.</p><div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Heliox OS</th><th>{esc(page['other'])}</th></tr></thead><tbody>{rows}</tbody></table></div></article>
       <article class="card wide"><div class="status">Practical choice</div><h2>Which one should you use?</h2><p>{esc(page['verdict'])}</p></article>
       <article class="card wide limit"><div class="status">Source boundary</div><h2>Verify the claims</h2><p>Products and previews change. These first-party links define the comparison:</p><ul class="source-list">{sources}</ul></article>
     </section>

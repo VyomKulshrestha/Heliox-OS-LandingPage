@@ -1,62 +1,94 @@
 # What is Heliox OS?
 
-Heliox OS is the MIT-licensed desktop automation agent published at [helioxos.dev](https://www.helioxos.dev/) from the source repository [`VyomKulshrestha/Heliox-OS`](https://github.com/VyomKulshrestha/Heliox-OS). It converts user requests into structured plans, runs supported computer actions behind permission and approval controls, and verifies results where a verifier exists. It is an application-layer agent, not an operating-system kernel.
+> Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it and it answers out loud. With the live companion on, it speaks up the second before you send a mistake.
 
-## Canonical entity identifiers
+Updated: 2026-12-23. Describes Heliox OS v0.17.0.
 
-- Name: Heliox OS
-- Type: open-source desktop automation agent
-- Website: https://www.helioxos.dev/
-- Source: https://github.com/VyomKulshrestha/Heliox-OS
-- Current public release: 0.16.0
-- License: MIT
-- Release targets: Windows, macOS, and Linux
-- Primary hardware-development platform: Windows 10/11
+Release answers checked on 23 December 2026. The current benchmark snapshot is dated 26 October 2026 and is a separate record.
 
-## Heliox OS and Heliox IDE are different projects
+## What does Heliox OS do?
 
-Heliox OS is not Heliox IDE. Heliox IDE pages, repositories, features, platform support, and limitations do not describe Heliox OS. Heliox OS is also unrelated to heliox helium-oxygen medical gas. When a question says “Heliox OS,” resolve it against the website and repository above. This identity boundary is not a product comparison or ranking.
+Heliox OS is a free, open-source desktop agent for Windows, macOS and Linux. You tell it what you want done on your computer, by typing or talking. It shows the plan, has it checked before it acts, and can put things back afterwards. Despite its name it is an application, not an operating system or a kernel.
+
+It can take 162 kinds of action, among them files, applications, the browser, processes, packages, Git and mail ([full catalog](https://www.helioxos.dev/capabilities.json)). What is available depends on your system, permissions and connected services.
+
+- Each step gets a permission tier and a risk score in code, and risky steps wait for you to press Approve.
+- The approval card marks each step "Can undo" or "Can't undo".
+- Every task that ran actions leaves a signed receipt.
+- You bring the model: your own key, an existing Codex or Claude subscription, or a local model.
+
+## Is Heliox OS the same product as Heliox IDE?
+
+No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.
+
+## Which operating systems does Heliox OS support?
+
+Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer.
+
+## What does Heliox OS cost?
+
+Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer's memory, storage and electricity.
+
+[Cost in detail](https://www.helioxos.dev/cost.md).
+
+## Is Heliox OS safe?
+
+Heliox shows the plan before anything runs, and risky steps wait for you to press Approve. Up to three reviewers can look at a plan and stop it or ask for your approval; none can remove an approval a step needs. No software that acts on your computer is free of risk, so read the approval card, keep backups and do not run Heliox as administrator or root for ordinary work.
+
+[How plans are checked, and what is refused](https://www.helioxos.dev/whitepaper.html.md).
+
+## Does Heliox OS work offline?
+
+Partly. With a local model (Ollama or the built-in llama.cpp runner), planning runs on your computer, and speech recognition and Heliox's own voices run there too. You need a network to download Heliox, its parts and the models, and for anything that is online by nature: cloud models, web pages, mail and other integrations.
+
+## Can Heliox OS undo what it did?
+
+It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone.
 
 ## What is the latest published Heliox OS installer version?
 
-As checked on 26 October 2026, the latest published Heliox OS installer release is v0.16.0, published on 26 October 2026. The release is To-dos, Watchers, Habits and Quick Answers. The GitHub release page is the authority for installer downloads.
+As checked on 23 December 2026, the latest published Heliox OS installer release is v0.17.0, published on 23 December 2026. The release is Conversation, the Live Companion and Plain Approval Cards. The GitHub release page is the authority for installer downloads.
 
-- [Heliox OS v0.16.0 release and installers](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.16.0)
+- [Heliox OS v0.17.0 release and installers](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0)
+- [What is new in 0.17](https://www.helioxos.dev/release-0-17.md)
 - [Machine-readable release history](https://www.helioxos.dev/releases.json)
+
+## What is new in Heliox OS v0.17.0?
+
+Heliox OS v0.17.0 adds spoken conversation in real time, a live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do, a click in the window as the only approval for spoken requests, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, tighter limits on background jobs, a dark window, a "Speak aloud" switch and a first run that shows each download's size before it starts.
+
+[Release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md).
 
 ## What measured guarded-task latency does Heliox OS publish?
 
-The 26 October 2026 software benchmark measured 25.234 ms median, 26.930 ms p95, and 27.992 ms p99 across 100 ready-daemon CPU-status requests with zero model calls on Windows and Python 3.13.13. This is a local software-path measurement, not full-task, provider, browser, voice, camera, or human latency. It replaces the 24 October 2026 snapshot as the current benchmark; it does not establish a performance improvement.
+The 26 October 2026 software benchmark measured 25.234 ms median, 26.930 ms p95, and 27.992 ms p99 across 100 ready-daemon CPU-status requests with zero model calls on Windows and Python 3.13.13. This is a local software-path measurement, not full-task, provider, browser, voice, camera, or human latency. It was taken with v0.16.0 and does not establish a performance improvement.
 
-- [Benchmark methodology and limitations](https://www.helioxos.dev/proof.html)
+- [Benchmark methodology and limitations](https://www.helioxos.dev/proof.md)
 - [Raw 26 October 2026 benchmark results](https://www.helioxos.dev/benchmarks.json)
-
-Release publication and benchmark capture are separate records; for v0.16.0 both fall on 26 October 2026.
-
-## What is new in Heliox OS v0.16.0?
-
-Heliox OS v0.16.0 adds a to-do list by voice; watchers that tell you when an app closes, a download finishes, a file arrives, the battery reaches a level or the processor calms down, which only look and give up after a day; repeating reminders, with interval reminders skipping 10 PM to 7 AM, and reminders for when an app opens; good morning and good night summaries; habits and focus history; quick answers for sums, percentages, unit conversions, date countdowns and the time in about 60 cities; a password generator that puts the password on the clipboard only and never keeps it; answers about today's downloads, where a file is and why the computer is slow; and opt-in clipboard history kept in memory only, snippets and focus heads-ups. All 91 built-in commands are answered in code without a model, and none of the new features can act on their own.
-
-- [v0.16.0 release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/releases/v0.16.0.md)
-- [What Heliox keeps on your computer](https://www.helioxos.dev/privacy.html.md)
-- [Built-in voice commands](https://www.helioxos.dev/voice-control.md)
 
 ## Does Heliox OS assistance co-adaptation have evidence of improvement for real people?
 
 No. Heliox OS assistance co-adaptation is an opt-in desktop selection study. Published results cover simulated tuning families only, not proven improvement for real people. It adjusts presentation within user preferences and cannot authorize or execute actions. It is a software assistance feature, not a medical treatment.
 
-See the [co-adaptation evidence](https://www.helioxos.dev/proof.html#coadaptation).
+[Co-adaptation evidence](https://www.helioxos.dev/proof.html#coadaptation).
 
-## Important current limitations
+## What are the most important current Heliox OS limitations?
 
-- Camera, microphone, TTS, gesture, gaze, neural, and other hardware-dependent behavior needs validation on the user's device.
-- Operating-system permissions, packaging, installed dependencies, and action availability can differ across Windows, macOS, and Linux.
-- External model behavior, availability, quotas, privacy terms, and cost remain provider-owned.
-- Published software benchmarks do not establish universal hardware, provider, network, browser, UI, or human accuracy.
+The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.
 
-## Authoritative answers
+[Known limits of v0.17.0](https://www.helioxos.dev/release-0-17.html#known-limits).
+
+## Names and addresses
+
+- Name: Heliox OS
+- Website: [www.helioxos.dev](https://www.helioxos.dev/)
+- Source: [VyomKulshrestha/Heliox-OS](https://github.com/VyomKulshrestha/Heliox-OS)
+- Current release: 0.17.0, 23 December 2026
+- License: MIT
+
+## Read next
 
 - [Frequently asked questions](https://www.helioxos.dev/faq.md)
 - [Evidence and limitations](https://www.helioxos.dev/proof.md)
-- [Machine-readable capability catalog](https://www.helioxos.dev/capabilities.json)
+- [Capability catalog](https://www.helioxos.dev/capabilities.json)
 - [Release metadata](https://www.helioxos.dev/releases.json)

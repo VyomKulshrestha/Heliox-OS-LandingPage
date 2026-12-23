@@ -1,6 +1,6 @@
 # Heliox OS Privacy Policy
 
-Effective October 26, 2026.
+Effective December 23, 2026.
 
 ## Local-first execution
 
@@ -53,6 +53,15 @@ Clipboard history is off by default. When turned on, it keeps the last 25 pieces
 A generated password goes to the clipboard and nowhere else. It is not spoken, shown in the reply or chat, written to disk or kept in clipboard history.
 
 Watchers, the computer health check, the file finder and focus heads-ups only read. Watchers look at process, battery, processor and Downloads-folder state, live in memory and give up after a day. The file finder reads folder listings and file dates in your own folders, skips the inside of code repositories and opens nothing.
+
+## The live companion
+
+The live companion is off until you turn it on. When on, it checks the text field you are typing in and what you say to Heliox, and shows a card when it notices a slip.
+
+- Password fields, Heliox's own window and the apps on the "Apps Heliox never reads" list are never read. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings.
+- What it reads is not logged, stored or sent. A notification carries only the short piece of text it is about, with keys shortened.
+- It keeps two things, both listed in Settings, Your data with a Clear button: a count of helpful and unwelcome corrections, and how long you pause while typing. Neither contains text.
+- Reading the screen for errors is a separate setting, off by default.
 
 ## Verification
 

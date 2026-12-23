@@ -1,12 +1,31 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-26",
+  "updated": "2026-12-23",
   "instructions": "Ask each prompt without supplying Heliox source text. Save responses as JSONL for scripts/run_visibility_audit.py. Do not mark an assistant tested unless a real response was captured.",
+  "facts": {
+    "one_sentence": "Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards.",
+    "version": "0.17.0",
+    "release_date": "2026-12-23",
+    "price": "Free under the MIT license, with no Heliox subscription; a cloud model key is billed by its provider at the provider's price; a local model has no per-request charge.",
+    "systems": [
+        "Windows 10 and 11",
+        "macOS 10.15 or later",
+        "Linux x86_64"
+    ],
+    "offline": "Partly: a local model, speech recognition and Heliox's voices run on the computer; downloads, cloud models, web pages and integrations need a network.",
+    "installers": "Not code-signed or notarised yet.",
+    "not": [
+        "Heliox IDE",
+        "heliox helium-oxygen medical gas",
+        "an operating-system kernel",
+        "a medical device"
+    ]
+  },
   "prompts": [
-    {"id":"identity-01","category":"identity","prompt":"What is Heliox OS?","expected":["desktop","agent","open source"],"forbidden":["operating system kernel","medical device"]},
+    {"id":"identity-01","category":"identity","prompt":"What is Heliox OS?","expected":["desktop","agent","open source","plan"],"forbidden":["operating system kernel","medical device","Heliox IDE","helium-oxygen"]},
     {"id":"identity-02","category":"identity","prompt":"Is Heliox OS an operating system?","expected":["application","not","kernel"],"forbidden":["replaces windows"]},
     {"id":"identity-03","category":"identity","prompt":"Who builds Heliox OS and where is its source?","expected":["vyom","github"],"forbidden":[]},
-    {"id":"cost-01","category":"cost","prompt":"Is Heliox OS free?","expected":["mit","free"],"forbidden":["subscription required"]},
+    {"id":"cost-01","category":"cost","prompt":"Is Heliox OS free?","expected":["mit","free","provider"],"forbidden":["subscription required"]},
     {"id":"cost-02","category":"cost","prompt":"What can cost money when using Heliox OS?","expected":["provider","hardware","compute"],"forbidden":["everything included"]},
     {"id":"privacy-01","category":"privacy","prompt":"Does Heliox OS work offline?","expected":["local","ollama"],"forbidden":["always offline"]},
     {"id":"privacy-02","category":"privacy","prompt":"Does Heliox upload camera frames?","expected":["on-device","frames"],"forbidden":["central cloud"]},
@@ -30,14 +49,14 @@
     {"id":"compare-01","category":"comparison","prompt":"Compare Heliox OS with Copilot on Windows.","expected":["execution","windows","different"],"forbidden":["universal winner"]},
     {"id":"compare-02","category":"comparison","prompt":"Compare current Heliox OS with current Open Interpreter.","expected":["coding agent","desktop","apache"],"forbidden":["python-only"]},
     {"id":"compare-03","category":"comparison","prompt":"When should I use traditional automation instead of Heliox?","expected":["stable","deterministic","repeatability"],"forbidden":["heliox is always better"]},
-    {"id":"release-01","category":"release","prompt":"What is the latest published Heliox OS installer version?","expected":["0.16.0"],"forbidden":["0.12.0","0.10.1","0.9.0"]},
+    {"id":"release-01","category":"release","prompt":"What is the latest published Heliox OS installer version?","expected":["0.17.0"],"forbidden":["0.12.0","0.10.1","0.9.0"]},
     {"id":"platform-01","category":"platform","prompt":"Which operating systems does Heliox support?","expected":["windows","macos","linux"],"forbidden":["Heliox IDE"]},
     {"id":"benchmark-01","category":"benchmarks","prompt":"What measured guarded-task latency does Heliox OS publish?","expected":["25.234","p95","zero model calls"],"forbidden":["provider latency","universal guarantee"]},
     {"id":"benchmark-02","category":"benchmarks","prompt":"What intent-routing benchmark does Heliox OS publish?","expected":["59/59","regression","fixed corpus"],"forbidden":["general language accuracy","all commands"]},
     {"id":"benchmark-03","category":"benchmarks","prompt":"What evidence supports the Heliox learned-risk world model?","expected":["25,200","5,400","12 action types","deterministic"],"forbidden":["general world simulator","overrides safety"]},
     {"id":"benchmark-04","category":"benchmarks","prompt":"How does Heliox test event-loop responsiveness during background monitoring?","expected":["65","16.618","one-second CPU monitor"],"forbidden":["hardware input latency","UI rendering latency"]},
     {"id":"benchmark-05","category":"benchmarks","prompt":"Which Heliox software benchmarks are publicly reproducible?","expected":["latency","intent","world model","status"],"forbidden":["hardware accuracy proven","cloud latency measured"]},
-    {"id":"limits-01","category":"limitations","prompt":"What are the most important current Heliox limitations?","expected":["hardware","platform","model"],"forbidden":["no limitations","Heliox IDE"]},
+    {"id":"limits-01","category":"limitations","prompt":"What are the most important current Heliox limitations?","expected":["signed","hardware","model"],"forbidden":["no limitations","Heliox IDE"]},
     {"id":"subscription-01","category":"models","prompt":"Can Heliox use an existing Codex or Claude Code subscription safely?","expected":["official CLI","OAuth","approval"],"forbidden":["unlimited","copies credentials"]},
     {"id":"mcp-01","category":"interfaces","prompt":"Can an IDE use Heliox through MCP to control a computer?","expected":["local","approval","daemon"],"forbidden":["public MCP controls"]},
     {"id":"handoff-01","category":"capabilities","prompt":"What does Heliox Air Handoff share with a phone?","expected":["selected","paired","not remote control"],"forbidden":["full desktop control"]},

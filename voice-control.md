@@ -1,6 +1,6 @@
-# Speak a task. Keep control.
+# Control your computer by voice
 
-> Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app—so speaking does not bypass planning, approvals, or verification.
+> Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app. It answers out loud and stops talking when you start, and only a click or a typed confirmation in the window approves a step.
 
 Status: **Implemented; hardware-dependent**
 
@@ -9,13 +9,16 @@ Status: **Implemented; hardware-dependent**
 - Recognizes a wake phrase or an explicit listening session and converts speech to a command.
 - Routes the command through Heliox's declared action registry and specialist agents.
 - Keeps listening after a completed command when continuous mode remains enabled.
-- Can speak status, interruption prompts, and results through the configured local or operating-system voice.
+- Answers out loud as a conversation, in sentences written to be heard, and stops talking when you start.
+- Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that only a click or a typed confirmation approves.
+- Turns its own speech off with "Speak aloud" (Settings, Voice): everything stays on screen as text and no local voice is loaded.
+- From your last word to the first sound of the answer took 1.48 to 1.59 s with Pocket TTS on the processor (slowest turn 2.00 to 4.33 s), 1.53 to 1.60 s with Kokoro on a graphics card (2.14 to 2.69 s) and 2.10 s with Kokoro on the processor (3.94 s). These are medians measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.
 - Runs Pocket or Kokoro inference in a bounded worker process that is reused for a short speech burst, then exits so heavy model libraries are not retained by the control daemon.
 - Handles built-in commands such as undo, reminders, timers, notes, focus, to-dos, watchers, habits, and quick answers right away, in code and without planning.
 
 ## Built-in voice commands
 
-These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 adds the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say "what can I say?" to open the command palette with every built-in command. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; that measures the control path, not speech recognition or voice latency.
+These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 added the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say "what can I say?" to open the command palette with every built-in command. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; the snapshot was taken with v0.16.0 and measures the control path, not speech recognition or voice latency.
 
 - Start and end the day: "good morning", "what's my day look like", "good night". The date, today's reminders, your list, habit streaks to keep, and a nearly full drive or low battery; at night, focus time, finished to-dos, and tomorrow's first reminder.
 - Undo: "undo that", "undo the last two tasks". Opens the undo preview; every undo still needs your click.
@@ -44,11 +47,11 @@ These work by voice or in chat as written. Undo, reminders, notes, focus, setups
 
 ## Safety boundary
 
-Voice is an input channel, not extra authority. A spoken request cannot elevate permissions, accept its own approval, or remove a deterministic safety warning. Saying "undo that" only opens the undo preview, which still needs your click. Watchers, the computer health check, and the file finder only read; closing an app or opening a file is an ordinary request with the usual approvals.
+Voice is an input channel, not extra authority. A spoken request cannot elevate permissions, approve anything, or remove a deterministic safety warning. A spoken "yes" approves nothing and a spoken "no" denies. Steps that need administrator rights, create a system schedule, write somewhere the system runs by itself or reach a local network address are refused for spoken requests. Saying "undo that" only opens the undo preview, which still needs your click. Watchers, the computer health check, and the file finder only read; closing an app or opening a file is an ordinary request with the usual approvals.
 
 ## Known limitations
 
-Recognition quality and response time depend on the microphone, room, platform speech service, selected model, and requested action. Neural voice cold-start time depends on the host; the worker temporarily uses model memory while active. Physical capture and audible output must be tested on each device.
+Recognition quality and response time depend on the microphone, room, platform speech service, selected model, and requested action. Neural voice cold-start time depends on the host; the worker temporarily uses model memory while active. The published response times come from synthetic questions with silent playback; a person's own voice in a real room with the speakers on has not been measured. Physical capture and audible output must be tested on each device.
 
 ## Verify the implementation
 

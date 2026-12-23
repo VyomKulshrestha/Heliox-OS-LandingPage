@@ -28,6 +28,8 @@ EXPECTED = {
     "/cost.html": "/cost.md",
     "/proof.html": "/proof.md",
     "/what-is-heliox-os.html": "/what-is-heliox-os.md",
+    "/faq.html": "/faq.md",
+    "/release-0-17.html": "/release-0-17.md",
 }
 
 

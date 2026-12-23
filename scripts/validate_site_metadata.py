@@ -11,6 +11,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
+try:
+    from generate_answer_pages import VERSION as ANSWER_VERSION, validate as validate_answer_pages
+except ModuleNotFoundError:  # imported as scripts.validate_site_metadata by the unit tests
+    from scripts.generate_answer_pages import VERSION as ANSWER_VERSION, validate as validate_answer_pages
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -206,8 +211,10 @@ def main() -> None:
     if not required_dataset_fields.issubset(benchmark_dataset):
         missing = sorted(required_dataset_fields - set(benchmark_dataset))
         raise SystemExit(f"structured benchmark dataset is incomplete: {missing}")
-    if benchmark_dataset["dateModified"] != software["dateModified"]:
-        raise SystemExit("software and benchmark structured-data dates disagree")
+    if benchmark_dataset["dateModified"] != evidence["captured_on"]:
+        raise SystemExit("structured benchmark date differs from the evidence snapshot")
+    if software["dateModified"] < benchmark_dataset["dateModified"]:
+        raise SystemExit("structured software date is older than its benchmark evidence")
     raw_evidence_prefix = (
         "https://raw.githubusercontent.com/VyomKulshrestha/Heliox-OS/main/"
         "docs/evidence/"
@@ -233,7 +240,14 @@ def main() -> None:
     capabilities = json.loads((ROOT / "capabilities.json").read_text(encoding="utf-8"))
     if capabilities["summary"]["action_types"] != 162:
         raise SystemExit("current-source capability catalog is stale")
-    if "162 action types" not in html or "22 actions" not in html or "140 rely" not in html:
+    summary = capabilities["summary"]
+    checked, effects = summary["independent_postcondition_verifiers"], summary["effect_actions"]
+    unchecked = effects - checked - summary["declared_postcondition_verifiers"]
+    if (
+        "162 action types" not in html
+        or f"{checked} of the {effects} actions that change something" not in html
+        or f"{unchecked} rely on the executor result" not in html
+    ):
         raise SystemExit("homepage does not state current release coverage and verification depth")
     overview = (ROOT / "index.html.md").read_text(encoding="utf-8")
     if "OpenRouter" not in overview or "DeepSeek" not in overview:
@@ -381,8 +395,8 @@ def main() -> None:
     proof_html = (ROOT / "proof.html").read_text(encoding="utf-8")
     required_proof_claims = (
         '<link rel="canonical" href="https://www.helioxos.dev/proof.html">',
-        f'"dateModified":"{evidence["captured_on"]}"',
-        "22 independent post-condition verifiers",
+        f'<time datetime="{evidence["captured_on"]}">',
+        f"{checked} independent post-condition verifiers",
         "production certificate remains pending",
         "recorded/synthetic EEG research",
         "59/59 regression cases",
@@ -395,7 +409,7 @@ def main() -> None:
     for claim in required_proof_claims:
         if claim not in proof_html:
             raise SystemExit(f"evidence center is missing required claim: {claim}")
-    if "162 declared actions" not in proof_html or "140 rely" not in proof_html:
+    if "162 declared actions" not in proof_html or f"{unchecked} rely on the executor result" not in proof_html:
         raise SystemExit("human evidence center has stale current-source action evidence")
 
     proof_markdown = (ROOT / "proof.md").read_text(encoding="utf-8")
@@ -421,6 +435,12 @@ def main() -> None:
     releases = json.loads((ROOT / "releases.json").read_text(encoding="utf-8"))
     if releases["latest_published_version"] != software["softwareVersion"]:
         raise SystemExit("structured data and release feed disagree")
+
+    stale = validate_answer_pages()
+    if stale:
+        raise SystemExit("; ".join(stale))
+    if ANSWER_VERSION != releases["latest_published_version"]:
+        raise SystemExit("answer pages describe a different release")
 
     sitemap = ET.parse(ROOT / "sitemap.xml")
     namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -474,8 +494,8 @@ def main() -> None:
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S):
             json.loads(block)
     for url in ("https://www.helioxos.dev/", "https://www.helioxos.dev/proof.html"):
-        if last_modified.get(url) != evidence["captured_on"]:
-            raise SystemExit(f"evidence page lastmod differs from the benchmark date: {url}")
+        if (last_modified.get(url) or "") < evidence["captured_on"]:
+            raise SystemExit(f"evidence page lastmod is older than the benchmark date: {url}")
     print(f"Validated canonical metadata, release truth, and {len(urls)} sitemap URLs.")
 
 

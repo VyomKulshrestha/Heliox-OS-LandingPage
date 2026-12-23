@@ -1,34 +1,48 @@
 # What does Heliox OS cost?
 
-Heliox OS core is **free and MIT-licensed**. Official installers do not require a Heliox subscription.
+> Nothing. Heliox OS is free, MIT-licensed open-source software. What can cost money is the AI model you choose to connect, and that bill comes from the model's provider.
 
-## Core software
+Updated: 2026-12-23. Describes Heliox OS v0.17.0.
 
-- Desktop application and Python daemon: free under MIT
-- Declared action system, specialist agents, local records, and plugin framework: included
-- Paid hosted Heliox service: **none announced**
+Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
-## Optional costs
+## Is Heliox OS free?
 
-| Choice | Heliox charge | What you supply |
+Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer's memory, storage and electricity.
+
+The desktop app, the Python daemon, the action system, local records and the plugin framework are all under the MIT license.
+
+## What does each choice cost?
+
+Heliox adds no charge to any of these. What you supply differs.
+
+| Choice | Heliox charges | What you supply |
 | --- | --- | --- |
-| Local Ollama model | None | Model download, storage, memory, CPU/GPU time, and electricity |
-| Cloud model provider | None added by Heliox | Provider API charges under current provider pricing |
-| Existing Codex or Claude Code subscription | None added by Heliox | An eligible provider plan, official CLI login, and provider-owned quota |
-| Kokoro or Pocket TTS | None | Optional packages/weights, storage, CPU time, bandwidth, and temporary worker memory during speech |
-| Operating-system voice | None from Heliox | A compatible platform voice/audio device |
-| Voice, gesture, or gaze | None from Heliox | Compatible microphone or camera |
-| Synthetic/recorded EEG | None from Heliox | Computer resources and optional public dataset download |
-| Live EEG research | None from Heliox | Separately purchased compatible hardware and human calibration |
+| Local model through Ollama or the built-in llama.cpp runner | Nothing | The model download, storage, memory, processor or graphics time, and electricity |
+| Your own key: OpenAI, Gemini, Claude, OpenRouter or Meta | Nothing | The provider's usage charges at the provider's current price |
+| Existing Codex or Claude subscription | Nothing | An eligible provider plan, sign-in through the official command-line tool, and that plan's quota |
+| Kokoro or Pocket TTS voice | Nothing | The optional download, storage, processor time, and memory while it speaks |
+| The operating system's own voice | Nothing | A compatible system voice |
+| Voice, gesture or gaze input | Nothing | A compatible microphone or camera |
+| EEG research | Nothing | Nothing extra for synthetic or recorded signals; a separately bought headset for live work |
 
-Current third-party pricing: [OpenAI](https://openai.com/api/pricing/), [Anthropic](https://www.anthropic.com/pricing), [Gemini](https://ai.google.dev/gemini-api/docs/pricing), and the [OpenRouter model catalog](https://openrouter.ai/models). Heliox does not control these prices or OpenRouter's model routing.
+## How much will a model key cost me?
 
-## Zero-software-cost path
+That is your provider's price, and it depends on the model and on how much you use it. This page does not estimate it, because Heliox does not control provider prices.
 
-Use the MIT-licensed application, an existing computer, an installed Ollama model, operating-system speech, and no paid integrations. This avoids subscription and API charges but not ordinary electricity, internet, storage, and hardware costs. An existing AI subscription is an optional alternative, not a Heliox requirement and does not expand the provider's quota.
+- [OpenAI API pricing](https://openai.com/api/pricing/)
+- [Anthropic pricing](https://www.anthropic.com/pricing)
+- [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
+- [OpenRouter model catalog](https://openrouter.ai/models)
 
-## Hosted-service promise
+Settings has a monthly budget and a per-task limit. An estimate shown before a task runs is not built yet; it is first on the [roadmap](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/ROADMAP.md).
 
-No paid hosted Heliox plan or price has been announced. If one is introduced, this page must state the price, included usage, data path, and relationship to the free core.
+## How do I use Heliox OS without paying anyone?
 
-See [evidence and limitations](https://www.helioxos.dev/proof.md) and the [source repository](https://github.com/VyomKulshrestha/Heliox-OS).
+Use a local model, a local or system voice, and no paid integrations. Electricity, internet, storage and hardware still cost what they cost.
+
+Built-in commands such as reminders, to-dos and sums need no model at all.
+
+## Is there a paid Heliox plan?
+
+No paid hosted Heliox plan or price has been announced. If one is introduced, this page must state the price, what is included, where the data goes and how it relates to the free core.

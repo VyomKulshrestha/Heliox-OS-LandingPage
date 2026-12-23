@@ -66,6 +66,12 @@ th, td { padding: 15px 16px; text-align: left; vertical-align: top; border-botto
 th { color: var(--text); font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; }
 td { color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
+.card p + p, .card p + .table-wrap, .card .table-wrap + p, .card ul + p { margin-top: 14px; }
+.card p a, .card li a, .card td a { color: var(--cyan); }
+.shot { margin-bottom: 28px; }
+figure { margin: 18px 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+figcaption { margin-top: 10px; color: var(--muted); font-size: .85rem; }
 .source-list a { color: var(--cyan); overflow-wrap: anywhere; }
 .source-list li + li { margin-top: 10px; }
 code { color: #c8f6ff; font-family: "JetBrains Mono", Consolas, monospace; }
