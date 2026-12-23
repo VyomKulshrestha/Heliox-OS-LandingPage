@@ -43,7 +43,7 @@ Partly. With a local model (Ollama or the built-in llama.cpp runner), planning r
 
 ## Can Heliox OS undo what it did?
 
-It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone.
+It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and package changes can never be undone.
 
 ## What is the latest published Heliox OS installer version?
 

@@ -4,7 +4,13 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
+
+try:
+    import site_links
+except ModuleNotFoundError:  # imported as a package by the unit tests
+    from scripts import site_links
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
@@ -15,24 +21,76 @@ PAGES = [
         "slug": "heliox-vs-windows-copilot",
         "other": "Copilot on Windows",
         "title": "Heliox OS vs Copilot on Windows",
-        "lede": "Both take requests in plain language. Heliox shows a plan and carries out steps on your computer after checks and approvals. Copilot on Windows is Microsoft's assistant for chat, screen vision, file search, web content and help finding settings.",
-        "meta_description": "Heliox OS shows a plan and carries out steps on your computer after approval. Copilot on Windows is Microsoft's assistant for chat, vision, files, settings.",
+        "lede": "Copilot on Windows is Microsoft's assistant for chat, screen help, file search and settings, and its Cowork feature can carry out tasks for eligible accounts. Heliox OS is a free, open-source app that carries out steps on your own computer, shows the plan first and can undo recorded changes.",
+        "meta_description": "Microsoft Copilot answers, sees your screen and finds files; Copilot Cowork does tasks. Heliox OS is open source, asks per step and can undo. Sources dated.",
         "rows": [
-            ("Primary role", "Carry out desktop, browser, file and workflow steps you ask for, after showing the plan.", "Answer questions, look at apps or browser windows with Copilot Vision, search files and guide you through steps."),
-            ("System changes", "Makes supported changes itself. Risky steps wait for you to press Approve, and the card marks each step Can undo or Can't undo.", "Microsoft's getting-started page describes settings help as guidance to the right Windows Settings option. It does not list Copilot making system changes itself."),
-            ("Voice", "Talks out loud and stops when you start. A spoken \"yes\" never approves a step.", "\"Hey, Copilot\" is an opt-in wake word; Microsoft's page says voice interactions need a personal Microsoft account."),
-            ("Files", "Finds, moves, copies, writes and deletes files as plan steps; recorded file changes can be undone.", "Finds, opens and answers questions about files on the device, with access you can restrict in account settings."),
-            ("Background operation", "Background jobs that can be paused and cancelled, limited to what whoever started them could do. The live companion is off until you turn it on.", "See Microsoft's page for current behavior; this page makes no claim about it."),
-            ("Platforms", "Windows, macOS, and Linux, with platform-specific action availability.", "The compared features are the Windows app's. It is installed from the Microsoft Store if it is not already on the PC."),
-            ("Source and license", "Heliox core is public under the MIT license.", "A Microsoft product and service; this comparison does not claim its implementation is open source."),
-            ("Models and data path", "A local model, your own provider key, or an existing Codex or Claude subscription. A cloud model receives the context its task needs.", "Uses Microsoft's Copilot service and needs a Microsoft account sign-in; data behavior depends on the feature and settings."),
-            ("Price", "Free. A provider bills for your own model key.", "See Microsoft's pages; this page quotes no price."),
-            ("Best fit", "People who want steps carried out on their computer with the plan, approvals and undo in view.", "Windows users who want an integrated Microsoft assistant for chat, voice, vision, files, web content, and guided settings help."),
+            ("What it does", "Carries out desktop, browser, file and workflow steps you ask for, after showing the plan.", "The Copilot app answers questions, looks at apps or browser windows with Copilot Vision, searches files and opens web content. Copilot Cowork creates documents, sends email, manages the calendar and manages files in OneDrive."),
+            ("Asking first", "Risky steps wait for you. The card says in one sentence what each step will do.", "Cowork asks before certain actions, including writing files, payments, messages to people and account changes. Its dialog previews the action."),
+            ("Undo", "Recorded file, clipboard, environment-variable, volume and brightness changes. Emails, web forms and shell commands can never be undone.", "Not mentioned in the articles read."),
+            ("Windows settings", "Can change supported settings as plan steps.", "Copilot on Windows guides you to the relevant option in Windows Settings."),
+            ("Files", "Finds, moves, copies, writes and deletes files on the computer.", "The app finds, opens and answers questions about files on the device, with access you can switch off. Cowork works with files you provide and with OneDrive."),
+            ("Voice", "Talks out loud and stops when you start. A spoken \"yes\" never approves a step.", "\"Hey, Copilot\" is an opt-in wake word. Voice interactions are listed for personal Microsoft accounts."),
+            ("Where it runs", "A desktop app on Windows, macOS and Linux.", "The app is for Windows in this comparison; Microsoft's help also covers macOS and phones. Cowork runs in the browser and in the Copilot desktop app."),
+            ("Accounts and price", "Free, with no Heliox account. A provider may bill for your own model key.", "The app needs a Microsoft sign-in. Cowork needs an eligible Microsoft 365 subscription, in preview for personal accounts, or a Copilot license with usage-based billing at work."),
+            ("Models", "Your own key, an existing Codex or Claude subscription, or a local model.", "Microsoft's Copilot service."),
+            ("Source code", "Public, MIT license.", "Not mentioned in the articles read."),
         ],
-        "verdict": "Choose Heliox when you want steps carried out on Windows, macOS or Linux with approvals and undo. Choose Copilot on Windows when you want Microsoft's assistant for answers, screen help and finding files or settings. They can run side by side.",
+        "other_better": [
+            "You use Microsoft 365 and want help with Word, Excel, Outlook and OneDrive in one place.",
+            "You want a service from a large company, with support articles.",
+            "You want to start without choosing a model or opening an unsigned installer.",
+        ],
+        "heliox_better": [
+            "You want the work done on your own computer, including on Linux.",
+            "You want a local model or your choice of provider.",
+            "You want each step marked \"Can undo\" or \"Can't undo\" before you approve it.",
+        ],
+        "verdict": "Choose Copilot for Microsoft 365 work and quick answers on Windows. Choose Heliox for steps on your own files and apps with approvals and undo. They can run side by side.",
+        "related": 'See also <a href="/claude-cowork-alternative.html">an open-source alternative to Claude Cowork</a>, <a href="/open-source-computer-use-agents.html">open-source computer use agents compared</a>, <a href="/ai-agent-approval-and-undo.html">how approval and undo work</a> and <a href="/download.html">the download page</a>.',
         "sources": [
-            ("Microsoft: Getting started with Copilot on Windows", "https://support.microsoft.com/en-US/microsoft-copilot/getting-started-with-copilot-on-windows"),
+            ("Microsoft: access Microsoft Copilot on Windows", "https://support.microsoft.com/en-us/microsoft-365-copilot/access-microsoft-365-copilot-on-windows"),
+            ("Microsoft: get started with Copilot Cowork", "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-cowork"),
+            ("Microsoft: take control of Cowork actions before they run", "https://support.microsoft.com/en-us/microsoft-365-copilot/cowork-take-control-actions"),
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
+            ("Heliox evidence and limitations", f"{SITE}/proof.md"),
+        ],
+    },
+    {
+        "slug": "heliox-vs-openclaw",
+        "other": "OpenClaw",
+        "title": "Heliox OS vs OpenClaw",
+        "lede": "OpenClaw runs an assistant on your computer that you reach from your chat apps and phone. Heliox OS is a desktop app you type or talk to: it shows the plan, asks before risky steps and can undo recorded changes. OpenClaw is a far larger project.",
+        "meta_title": "Heliox OS vs OpenClaw | Approvals, Undo and Platforms",
+        "meta_description": "OpenClaw runs an assistant in your chat apps. Heliox OS works on your desktop, asks before risky steps and undoes recorded changes. Dated and sourced.",
+        "rows": [
+            ("What it is", "A desktop app that turns a request into a plan and carries it out on that computer.", "An assistant with a gateway on your own computer, used from chat apps, a web page, a command line and companion apps."),
+            ("Where you talk to it", "Its own window, by typing or by voice. A paired phone can send a request that waits for Run on the computer.", "Discord, iMessage, Slack, Teams, Telegram, WhatsApp and more than 20 others, plus apps for macOS, iOS, Android, Windows and Linux."),
+            ("Asking before a command", "Shell commands, scripts and unisolated code ask every time, whatever the settings say.", "Set by policy. On gateway and node hosts, exec security defaults to full and ask defaults to off. Modes named ask, auto, allowlist and deny are available, and the documentation recommends auto for coding agents."),
+            ("Isolation", "Code a model writes runs without a card only in an isolating container; otherwise it asks or is refused.", "Tools run on the host for the main session unless you configure sandboxing, which is off by default."),
+            ("Undo", "Recorded file, clipboard, environment-variable, volume and brightness changes. Emails, web forms and shell commands can never be undone.", "Not mentioned in the pages read. The approvals page notes that an approved command can still change files."),
+            ("Record of what ran", "A signed receipt for every task that ran actions.", "Not checked."),
+            ("Models", "Your own key, an existing Codex or Claude subscription, or a local model.", "Hosted and local models, and agent harnesses such as Claude and Codex, as plugins."),
+            ("Price and license", "Free, MIT. A provider may bill for your own model key.", "MIT, with no paid tier or hosted service."),
+            ("Who runs it", "A small independent project: 70 GitHub stars on 23 December 2026. Installers are not code-signed yet.", "The OpenClaw Foundation, a non-profit that employs the core team: 396,654 GitHub stars on 23 December 2026. Its README says the Foundation signs releases."),
+        ],
+        "other_better": [
+            "You want to reach your assistant from WhatsApp, Slack, Telegram or your phone.",
+            "You want one assistant that several people can share.",
+            "You want a large project with a paid core team and plugins shared through ClawHub.",
+        ],
+        "heliox_better": [
+            "You sit at the computer and want to see each step before it runs.",
+            "You want commands to ask every time without setting a policy first.",
+            "You want file changes to be undoable afterwards.",
+        ],
+        "verdict": "Choose OpenClaw for an assistant in your chat apps and on your phone. Choose Heliox for supervised work at your own desk. If you use OpenClaw, its permission modes page shows how to make commands ask first.",
+        "related": 'See also <a href="/open-source-computer-use-agents.html">open-source computer use agents compared</a>, <a href="/ai-agent-approval-and-undo.html">how to make any agent ask before it acts</a>, <a href="/local-ai-assistant.html">running Heliox with a local model</a> and <a href="/download.html">the download page</a>.',
+        "sources": [
+            ("OpenClaw: README", "https://github.com/openclaw/openclaw#readme"),
+            ("OpenClaw: exec approvals", "https://docs.openclaw.ai/tools/exec-approvals"),
+            ("OpenClaw: permission modes", "https://docs.openclaw.ai/tools/permission-modes"),
+            ("OpenClaw: sandboxing", "https://docs.openclaw.ai/gateway/sandboxing"),
+            ("Heliox security design", "https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
         ],
     },
@@ -53,6 +111,7 @@ PAGES = [
             ("Best fit", "People who want everyday computer tasks done from a window, by typing or talking, with approvals and undo.", "Developers who want a portable coding-agent runtime, low-cost model harnesses, and terminal/editor integration."),
         ],
         "verdict": "For coding in a terminal or editor, a focused coding agent such as Open Interpreter is the closer fit. For everyday computer tasks from a desktop window, Heliox is. The original Python version of Open Interpreter now lives on as a community fork and is not what this page compares.",
+        "related": 'See also <a href="/open-source-computer-use-agents.html">open-source computer use agents compared</a>, <a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a>, <a href="/subscription-models.html">using a Codex or Claude subscription with Heliox</a> and <a href="/ai-agent-approval-and-undo.html">approval and undo</a>.',
         "sources": [
             ("Open Interpreter: current official README", "https://github.com/openinterpreter/openinterpreter"),
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
@@ -76,6 +135,7 @@ PAGES = [
             ("Best fit", "Variable, multi-application work where intent is easier to state than every step and supervision is acceptable.", "High-volume, stable, well-specified processes where repeatability and low variance matter most."),
         ],
         "verdict": "Use deterministic automation for stable high-volume procedures. Use Heliox for variable tasks that benefit from planning, explanation, and human interruption. You can also ask Heliox to run a script you already trust; shell commands and scripts ask every time.",
+        "related": 'See also <a href="/autonomous-workflows.html">background jobs and triggers in Heliox</a>, <a href="/browser-app-control.html">browser and app control</a>, <a href="/ai-agent-approval-and-undo.html">approval and undo</a> and <a href="/open-source-computer-use-agents.html">other open-source agents</a>.',
         "sources": [
             ("Heliox capability catalog", f"{SITE}/capabilities.json"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
@@ -93,6 +153,11 @@ def markdown_table(rows: list[tuple[str, str, str]], other: str) -> str:
 
 def render_markdown(page: dict[str, object]) -> str:
     sources = "\n".join(f"- [{label}]({url})" for label, url in page["sources"])
+    better = ""
+    if page.get("other_better"):
+        lists = [(f"Where {page['other']} is the better choice", page["other_better"]), ("Where Heliox OS is the better choice", page["heliox_better"])]
+        better = "".join(f"## {title}\n\n" + "\n".join(f"- {item}" for item in items) + "\n\n" for title, items in lists)
+    related = re.sub(r'<a href="([^"]+)">(.*?)</a>', rf"[\2]({SITE}\1)", str(page["related"]))
     return f"""# {page['title']}
 
 > {page['lede']}
@@ -103,9 +168,11 @@ Last fact-checked: **{VERIFIED}**. Product capabilities and availability change;
 
 {markdown_table(page['rows'], str(page['other']))}
 
-## Practical choice
+{better}## Practical choice
 
 {page['verdict']}
+
+{related}
 
 ## Sources
 
@@ -123,6 +190,13 @@ def render_html(page: dict[str, object]) -> str:
         for criterion, heliox, competitor in page["rows"]
     )
     sources = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in page["sources"])
+    better = ""
+    if page.get("other_better"):
+        lists = [(f"Where {page['other']} is the better choice", page["other_better"]), ("Where Heliox OS is the better choice", page["heliox_better"])]
+        better = "".join(
+            f'      <article class="card"><h2>{esc(title)}</h2><ul>' + "".join(f"<li>{esc(item)}</li>" for item in items) + "</ul></article>\n"
+            for title, items in lists
+        )
     structured = json.dumps(
         {
             "@context": "https://schema.org",
@@ -132,6 +206,14 @@ def render_html(page: dict[str, object]) -> str:
             "dateModified": VERIFIED,
             "url": f"{SITE}/{slug}.html",
             "isPartOf": {"@type": "WebSite", "name": "Heliox OS", "url": f"{SITE}/"},
+            "about": {"@id": f"{SITE}/#software"},
+            "breadcrumb": {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Heliox OS", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": page["title"], "item": f"{SITE}/{slug}.html"},
+                ],
+            },
         }
     ).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -145,17 +227,17 @@ def render_html(page: dict[str, object]) -> str:
   <script type="application/ld+json">{structured}</script>
 </head>
 <body>
-  <nav class="site-nav"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/capabilities.json">Capabilities</a><a href="/proof.md">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
+  <nav class="site-nav"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/download.html">Download</a><a href="/faq.html">FAQ</a><a href="/proof.html">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
   <main class="shell">
     <div class="breadcrumb"><a href="/">Heliox OS</a> / Comparisons / {esc(page['other'])}</div>
-    <header class="hero"><div class="eyebrow">Comparison · sources checked {VERIFIED}</div><h1>{esc(page['title'])}</h1><p class="lede">{esc(page['lede'])}</p><div class="truth-strip"><span>First-party sources</span><span>Known differences</span><span>No universal-winner claim</span></div></header>
+    <header class="hero"><div class="eyebrow">Comparison · sources checked {VERIFIED}</div><h1>{esc(page['title'])}</h1><p class="lede">{esc(page['lede'])}</p><div class="truth-strip"><span>Published by Heliox</span><span>First-party sources</span><span>Known differences</span><span>No universal-winner claim</span></div></header>
     <section class="grid">
       <article class="card wide"><h2>Side-by-side</h2><p>Checked on {VERIFIED} against the sources below.</p><div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Heliox OS</th><th>{esc(page['other'])}</th></tr></thead><tbody>{rows}</tbody></table></div></article>
-      <article class="card wide"><div class="status">Practical choice</div><h2>Which one should you use?</h2><p>{esc(page['verdict'])}</p></article>
+{better}      <article class="card wide"><div class="status">Practical choice</div><h2>Which one should you use?</h2><p>{esc(page['verdict'])}</p><p>{page['related']}</p></article>
       <article class="card wide limit"><div class="status">Source boundary</div><h2>Verify the claims</h2><p>Products and previews change. These first-party links define the comparison:</p><ul class="source-list">{sources}</ul></article>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><span>Heliox OS · MIT licensed</span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
+  <footer>{site_links.render()}<div class="shell footer-inner"><span>Heliox OS · MIT licensed</span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
 </body></html>
 """
 

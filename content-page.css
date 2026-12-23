@@ -68,6 +68,7 @@ td { color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
 .card p + p, .card p + .table-wrap, .card .table-wrap + p, .card ul + p { margin-top: 14px; }
 .card p a, .card li a, .card td a { color: var(--cyan); }
+.card h3 { margin: 22px 0 6px; font-size: 1.05rem; }
 .shot { margin-bottom: 28px; }
 figure { margin: 18px 0 0; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
@@ -101,3 +102,11 @@ footer { border-top: 1px solid var(--line); padding: 30px 0 42px; color: var(--m
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* The page list in every footer (scripts/site_links.py). */
+.site-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; width: min(1120px, calc(100% - 32px)); margin: 0 auto 28px; font-size: .88rem; line-height: 1.5; text-align: left; text-transform: none; letter-spacing: normal; }
+.site-links strong { display: block; margin-bottom: 8px; color: #dce6ef; }
+.site-links ul { margin: 0; padding: 0; list-style: none; }
+.site-links li { padding: 3px 0; }
+.site-links a { color: #a9b7c6; text-decoration: none; }
+.site-links a:hover, .site-links a:focus-visible { color: #ffffff; text-decoration: underline; }

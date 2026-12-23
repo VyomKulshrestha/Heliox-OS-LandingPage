@@ -4,28 +4,37 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
+
+try:
+    import generate_answer_pages as answers
+    import site_links
+except ModuleNotFoundError:  # imported as a package by the unit tests
+    from scripts import generate_answer_pages as answers, site_links
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
+SPEED_ROWS, SPEED_CONDITIONS = answers.SPEED_ROWS, answers.SPEED_CONDITIONS
 
 PAGES = [
     {
         "slug": "voice-control",
+        "speed": True,
+        "related": "For what a spoken yes can and cannot do when your hands are busy, read <a href=\"/accessibility-hands-free.html\">hands-free computer control</a>. To keep your words on your own computer, see <a href=\"/local-ai-assistant.html\">running a local model</a>. The <a href=\"/live-companion.html\">live companion</a> uses the same microphone to catch slips, and <a href=\"/ai-agent-approval-and-undo.html\">approval and undo</a> explains the card.",
         "eyebrow": "Voice-controlled desktop automation",
         "title": "Control your computer by voice",
-        "lede": "Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app. It answers out loud and stops talking when you start, and only a click or a typed confirmation in the window approves a step.",
-        "meta_title": "Open-source voice-controlled desktop automation | Heliox OS",
-        "meta_description": "Talk to your computer with Heliox OS: it answers out loud, stops when you speak, and carries out requests, but only a click on the card approves a risky step.",
-        "facts": ["Opt-in microphone", "Stops when you speak", "Only a click approves"],
+        "lede": "Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app. It answers out loud and stops talking when you start, and approval happens in the window, never by a spoken \"yes\".",
+        "meta_title": "Voice Control for Your PC with an AI Agent | Heliox OS",
+        "meta_description": "Speak a task and Heliox OS plans it, answers aloud and stops when you talk. Risky steps wait for a click, so a spoken yes never approves anything. Free, MIT.",
+        "facts": ["Opt-in microphone", "Stops when you speak", "A spoken yes never approves"],
         "does": [
             "Recognizes a wake phrase or an explicit listening session and converts speech to a command.",
             "Routes the command through Heliox's declared action registry and specialist agents.",
             "Keeps listening after a completed command when continuous mode remains enabled.",
             "Answers out loud as a conversation, in sentences written to be heard, and stops talking when you start.",
-            "Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that only a click or a typed confirmation approves.",
+            "Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that you approve in the window, with a click or the keyboard, or with a thumbs-up when camera gestures are on.",
             "Turns its own speech off with \"Speak aloud\" (Settings, Voice): everything stays on screen as text and no local voice is loaded.",
-            "From your last word to the first sound of the answer took 1.48 to 1.59 s with Pocket TTS on the processor (slowest turn 2.00 to 4.33 s), 1.53 to 1.60 s with Kokoro on a graphics card (2.14 to 2.69 s) and 2.10 s with Kokoro on the processor (3.94 s). These are medians measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.",
             "Runs Pocket or Kokoro inference in a bounded worker process that is reused for a short speech burst, then exits so heavy model libraries are not retained by the control daemon.",
             "Handles built-in commands such as undo, reminders, timers, notes, focus, to-dos, watchers, habits, and quick answers right away, in code and without planning.",
         ],
@@ -56,6 +65,48 @@ PAGES = [
     },
     {
         "slug": "browser-app-control",
+        "examples": [
+            {
+                "title": "Look something up",
+                "ask": "Go to Wikipedia's artificial-intelligence page and summarize the introduction.",
+                "card": [
+                    "Go to en.wikipedia.org in the browser."
+                ],
+                "result": "Opening a page in Heliox's own browser is a system-level step, so it waits for approval. Reading the page after that changes nothing and does not ask."
+            },
+            {
+                "title": "Click and type on a page",
+                "ask": "Type \"hello there\" in the search box, then click Download.",
+                "card": [
+                    "Type 11 characters into #q.",
+                    "Click \"Download\" on the page."
+                ],
+                "result": "Each click and each typed text is its own line on the card, and you can untick one. A form Heliox submits cannot be undone."
+            },
+            {
+                "title": "Close an application",
+                "ask": "Close Notepad.",
+                "card": [
+                    "Close Notepad (unsaved work would be lost)."
+                ],
+                "result": "Closing a window is marked destructive, so it always waits for you. Afterwards Heliox checks that the window is gone."
+            }
+        ],
+        "details": [
+            [
+                "Two kinds of browsing",
+                "\"Open this page\" can use your normal browser, as if you had clicked a link. To read, click or fill in a page, Heliox uses its own Chromium, an optional part you choose at setup."
+            ],
+            [
+                "Finding the right app",
+                "Heliox looks for an installed application by its display name. A missing or ambiguous name fails with a message. It does not open the closest guess."
+            ],
+            [
+                "Addresses it will not follow",
+                "A password or token inside a web address is taken out and the request stops. An address on your own network is reached only when you named it, and the card shows it."
+            ]
+        ],
+        "related": "The <a href=\"/ai-agent-approval-and-undo.html\">approval and undo page</a> explains the card. For repeated pages, compare with <a href=\"/heliox-vs-traditional-automation.html\">scripts and RPA</a>. You can also <a href=\"/voice-control.html\">ask by voice</a>, or leave a longer task to a <a href=\"/autonomous-workflows.html\">background job</a>.",
         "eyebrow": "Browser and application control",
         "title": "Browser and application control by an AI agent",
         "lede": "Heliox can open websites and installed applications, inspect supported browser interfaces, choose a likely target, act, and report what actually happened instead of declaring success after dispatch alone.",
@@ -75,27 +126,116 @@ PAGES = [
     },
     {
         "slug": "accessibility-hands-free",
-        "eyebrow": "Accessibility and hands-free operation",
-        "title": "More ways to operate a computer.",
-        "lede": "Voice, gesture, gaze-region signals, keyboard shortcuts, and ordinary text can be combined so a user is not forced into a single input method.",
-        "facts": ["Multiple input modes", "Keyboard stop path", "Local camera processing"],
-        "does": [
-            "Supports voice commands for common desktop and browser workflows.",
-            "Provides opt-in gesture cursor control and coarse gaze-region input.",
-            "Preserves keyboard, pointer, and in-app stop controls when sensor features are enabled.",
-            "Allows features to coexist without one sensor silently disabling another.",
-            "Offers an opt-in, consented selection study inside Heliox's own window. Assistance co-adaptation can suggest larger targets, a confirm step, or a clarifying question within the person's explicit preferences.",
-            "Keeps study results labelled as simulated users only until the human study reports; the assistance changes presentation and cannot approve or execute actions.",
+        "approval": {
+            "title": "How do I approve a risky step without hands?",
+            "intro": "You cannot do it by voice. In v0.17.0 a card can be answered in these ways:",
+            "rows": [
+                [
+                    "Way",
+                    "Approve",
+                    "Deny",
+                    "Conditions"
+                ],
+                [
+                    "Voice",
+                    "No. A spoken \"yes\" approves nothing; Heliox points you to the card.",
+                    "Yes. Say \"no\" or \"deny\".",
+                    "Works for any pending card."
+                ],
+                [
+                    "Pointer",
+                    "Yes",
+                    "Yes",
+                    "Click Approve or Deny in the window."
+                ],
+                [
+                    "Keyboard",
+                    "Yes",
+                    "Yes",
+                    "Move to the button with Tab and press Enter or Space. Escape denies."
+                ],
+                [
+                    "Camera gesture",
+                    "Yes: thumbs-up, or an open palm pushed toward the camera",
+                    "Yes: thumbs-down, or a palm pulled back",
+                    "Gestures must be turned on. To approve, the card must have been on screen in the Command tab for at least one second, and your hand must leave the camera's view and come back after the card appears. Only the ticked steps are approved."
+                ]
+            ],
+            "after": "A gesture answers a card raised by a spoken request in the same way as any other card. It needs a working camera and a hand you can raise and shape. Its accuracy has not been established across people, cameras and lighting. If you cannot use a pointer, a keyboard or those hand shapes, Heliox OS cannot be your whole solution: tasks with a risky step will stop at the card. Some requests are refused by voice outright: administrator steps, system schedules, writes the system would run by itself, and local network addresses."
+        },
+        "examples": [
+            {
+                "title": "All by voice",
+                "ask": "What did I download today?",
+                "card": [],
+                "result": "Heliox lists the files out loud. Nothing changes on the computer, so there is no card."
+            },
+            {
+                "title": "Stops at a card",
+                "ask": "Delete the drafts folder in launch.",
+                "card": [
+                    "Delete the folder drafts in launch (14 files, 2.3 GB)."
+                ],
+                "result": "Heliox reads the step aloud and ends with \"Press Approve on the screen to go ahead.\" Saying \"no\" denies it. Saying \"yes\" does nothing."
+            }
         ],
-        "flow": ["Choose only the input modes that help.", "Calibrate device-dependent gesture or gaze behavior.", "Keep a non-sensor stop method available.", "Review results in the visible activity history."],
-        "safety": "Camera and microphone features are off until enabled, and their signals do not grant action authority. Emergency stop and approval controls remain separate from learned signals.",
-        "limits": "Heliox is not certified assistive technology and should not be the only control path for safety-critical use. Individual accessibility needs and hardware accuracy require human evaluation.",
-        "status": "Research-grade accessibility support",
+        "related": "Next: <a href=\"/voice-control.html\">what you can say to Heliox</a>, <a href=\"/gesture-gaze-control.html\">how gestures and gaze work</a>, <a href=\"/ai-agent-approval-and-undo.html\">what the approval card shows</a> and <a href=\"/whitepaper.html\">what is refused</a>. The <a href=\"/proof.html#coadaptation\">selection study</a> has results from simulated people only.",
+        "meta_title": "Hands-Free Computer Control with Voice | Heliox OS",
+        "meta_description": "What you can do with Heliox OS by voice, gesture and gaze, which steps still need a click, key or thumbs-up, and why it is not certified assistive technology.",
+        "eyebrow": "Accessibility and hands-free operation",
+        "title": "Hands-free computer control, and where it still needs hands",
+        "lede": "You can ask Heliox OS for things by voice and move around with gestures. Risky steps then stop at a card that your voice cannot approve. Read this page before you rely on it.",
+        "facts": ["Voice can ask and deny, never approve", "Camera gestures are opt-in", "Not certified assistive technology"],
+        "does": [
+            "Takes a spoken request for anything you could type, and answers out loud.",
+            "Runs steps that need no approval straight away, such as reading files, checking the system, reminders, timers and quick answers.",
+            "Lets you deny a card, stop a task or correct it by voice.",
+            "Moves the pointer with your index finger and clicks with a pinch, if you turn on gesture cursor control. An open palm leaves that mode.",
+            "Reads a coarse gaze region as a hint. Gaze cannot approve or start anything by itself.",
+            "Keeps the keyboard, the pointer and the Stop button working whichever input you use."
+        ],
+        "flow": ["Turn on only the inputs that help you.", "Try a request that changes nothing first.", "Practise answering a card with the way you will really use.", "Keep a second way to stop: the keyboard, the pointer or another person."],
+        "safety": "Camera and microphone features are off until you turn them on. Voice, gesture and gaze never raise what Heliox is allowed to do. An open palm or the word \"stop\" stops a task.",
+        "limits": "Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker.",
+        "status": "Works with limits; not certified",
     },
     {
         "slug": "gesture-gaze-control",
+        "examples": [
+            {
+                "title": "Approve a card by gesture",
+                "ask": "Delete the drafts folder in launch.",
+                "card": [
+                    "Delete the folder drafts in launch (14 files, 2.3 GB)."
+                ],
+                "result": "Lower your hand out of view, then raise a thumbs-up, and the ticked step runs. If your hand was already up when the card appeared, Heliox says \"Lower your hand out of view, then raise it to approve by gesture.\""
+            },
+            {
+                "title": "A gesture that is refused",
+                "ask": "A thumbs-up while another tab is open.",
+                "card": [
+                    "Open the Command tab to approve. Gestures can approve only a dialog you have had time to see."
+                ],
+                "result": "Nothing is approved. The card must be on screen for at least one second first."
+            }
+        ],
+        "details": [
+            [
+                "Built-in meanings",
+                "Open palm stops the current task. Thumbs-up and a palm pushed forward approve. Thumbs-down and a palm pulled back deny. Every other gesture does nothing until you bind it in Settings."
+            ],
+            [
+                "Moving the pointer",
+                "Gesture cursor control is a separate switch, off by default. Your index finger moves the pointer, a pinch clicks and an open palm leaves the mode. Other gestures wait while it is on."
+            ],
+            [
+                "How false triggers are reduced",
+                "A gesture must hold for five frames in a row, with a wait of 1.2 seconds between triggers. A check that a real hand is present can only reject a gesture, never create one."
+            ]
+        ],
+        "related": "Read <a href=\"/accessibility-hands-free.html\">hands-free computer control</a> for which steps still need another way to approve. <a href=\"/voice-control.html\">Voice control</a> covers speaking, <a href=\"/ai-agent-approval-and-undo.html\">approval and undo</a> covers the card, and the <a href=\"/proof.html\">evidence page</a> states what has not been measured.",
         "eyebrow": "Gesture and gaze control",
-        "title": "On-device visual intent, bounded by safety.",
+        "title": "Gesture and gaze control for your computer",
         "lede": "The camera pipeline derives hand gestures and a coarse gaze region on the user's device. It combines temporal and spatial checks to reduce face-driven and single-frame false positives.",
         "meta_title": "On-device gesture and gaze computer control | Heliox OS",
         "meta_description": "Heliox reads hand gestures and a coarse gaze region on your device, with temporal and spatial checks that reduce face-driven and single-frame false positives.",
@@ -107,12 +247,51 @@ PAGES = [
             "Publishes only a coarse gaze label and confidence; camera frames are not sent to Heliox's daemon.",
         ],
         "flow": ["Start the camera and confirm the preview.", "Allow the model to acquire a hand or face.", "Hold a supported gesture long enough for temporal confirmation.", "Use a non-camera control to stop or approve when required."],
-        "safety": "A gesture may respond to an already-pending approval only under the configured policy. Gaze remains a fusion signal and cannot authorize an action by itself.",
+        "safety": "A gesture can approve only the ticked steps of a card you have had on screen for at least a second. Gaze cannot approve or start anything by itself. Camera frames are processed on your computer and are not sent to Heliox's daemon.",
         "limits": "Lighting, camera placement, occlusion, skin visibility, motion blur, and model availability affect accuracy. Software tests do not prove performance on a user's physical camera.",
         "status": "Implemented; calibration required",
     },
     {
         "slug": "autonomous-workflows",
+        "examples": [
+            {
+                "title": "Tell me when a file changes",
+                "ask": "Watch report.docx and tell me when it changes.",
+                "card": [],
+                "result": "Telling you something needs no approval, so there is no card. Heliox says it once each time the file changes."
+            },
+            {
+                "title": "Run a build when a file changes",
+                "ask": "When report.docx changes, run npm run build.",
+                "card": [
+                    "Watch report.docx and run the command \"npm run build\" when it changes, without asking you each time."
+                ],
+                "result": "The card adds: \"A step of this trigger is one Heliox always asks about; approving the trigger approves it for every fire.\" Read that line twice before you approve."
+            },
+            {
+                "title": "A nightly command",
+                "ask": "Every night at 2, add done to ran.log.",
+                "card": [
+                    "Schedule nightly to add \"done\" to ran.log (0 2 * * *), without asking you each time."
+                ],
+                "result": "A system schedule always asks, and the card warns: \"The system will run this command by itself on its schedule, outside Heliox, until the task is removed.\" A spoken request cannot create one."
+            }
+        ],
+        "details": [
+            [
+                "What a job may do alone",
+                "A background job may do only what whoever started it could do directly. By itself it may not run shell commands or scripts, write into start-up places, or read the screen, the clipboard or environment variables."
+            ],
+            [
+                "Jobs and restarts",
+                "A job can be paused, resumed and cancelled. After a restart, an interrupted job does not carry on by itself; you decide."
+            ],
+            [
+                "Watching without acting",
+                "\"Tell me when Chrome closes\" starts a watcher. It only looks, tells you once and gives up after a day."
+            ]
+        ],
+        "related": "Compare this with <a href=\"/heliox-vs-traditional-automation.html\">scripts, macros and RPA</a> for work that never varies. See <a href=\"/ai-agent-approval-and-undo.html\">approval and undo</a> for the card, <a href=\"/whitepaper.html\">what is refused</a> for the limits, and <a href=\"/browser-app-control.html\">browser and app control</a> for the steps a job can take.",
         "eyebrow": "Autonomous workflows",
         "title": "Background jobs and desktop workflows with approvals",
         "lede": "Heliox can plan multi-step work, run independent actions, recover durable tasks, and offer a next step. High-risk or irreversible steps stay behind your approval.",
@@ -133,8 +312,41 @@ PAGES = [
     },
     {
         "slug": "plugin-marketplace",
+        "examples": [
+            {
+                "title": "Weather",
+                "ask": "What's the weather in Lisbon?",
+                "card": [
+                    "Run the plugin tool get_weather. I can't tell in advance what it changes."
+                ],
+                "result": "The weather plugin declares two tools, one network domain and no credentials. Heliox cannot know what a plugin's code does, so the card says so."
+            },
+            {
+                "title": "Turn off a light",
+                "ask": "Turn off the kitchen light.",
+                "card": [
+                    "Run the plugin tool ha_set_light. I can't tell in advance what it changes."
+                ],
+                "result": "The Home Assistant plugin declares your server's address and token as credentials, and marks itself as able to change things. It therefore cannot run straight from the marketplace page; it goes through a plan and a card."
+            }
+        ],
+        "details": [
+            [
+                "What the card warns about",
+                "A plugin runs \"in a process of its own with your own access: the limits its plugin declares are checked inside that process and do not stop every file, network or program it could reach.\" Install plugins you would trust as programs."
+            ],
+            [
+                "What happens at install",
+                "Heliox shows the declared capabilities, downloads only the files in the reviewed catalog, checks each one's SHA-256 and signs the installed copy so a later change is noticed."
+            ],
+            [
+                "Publish your own",
+                "Send a pull request with the plugin folder and its catalog entry. A maintainer reviews it, and merging publishes it without a new app release. A plugin only for yourself can be created in the app."
+            ]
+        ],
+        "related": "To connect tools from other MCP servers instead, see the <a href=\"/developers\">developer page</a>. The <a href=\"/whitepaper.html\">security page</a> covers what always asks, <a href=\"/ai-agent-approval-and-undo.html\">approval and undo</a> covers the card, and <a href=\"/voice-control.html\">voice control</a> covers asking for a plugin out loud.",
         "eyebrow": "Plugin marketplace",
-        "title": "Extend Heliox without hiding trust decisions.",
+        "title": "Plugins for Heliox OS, and what to check first",
         "lede": "Plugins add actions and integrations through declared manifests. The public marketplace is repository-governed so a submission can be reviewed, tested, and distributed without rebuilding the desktop application for every listing change.",
         "meta_title": "Moderated plugin marketplace for agent actions | Heliox OS",
         "meta_description": "Heliox plugins add actions and integrations through declared manifests, listed in a repository-moderated marketplace with hash verification and review.",
@@ -152,6 +364,7 @@ PAGES = [
     },
     {
         "slug": "neural-research",
+        "related": "For inputs you can use today, see <a href=\"/voice-control.html\">voice control</a>, <a href=\"/gesture-gaze-control.html\">gestures and gaze</a> and <a href=\"/accessibility-hands-free.html\">hands-free control</a>. The <a href=\"/proof.html\">evidence page</a> lists what is and is not proven.",
         "eyebrow": "Heliox OS neural intent research",
         "title": "Synthetic and recorded EEG research, not validated live brain control.",
         "lede": "Heliox OS includes a bounded neural-intent research path for BrainFlow synthetic signals, recorded EEG playback, and the public PhysioNet EEGBCI motor-imagery dataset.",
@@ -186,6 +399,7 @@ PAGES = [
     },
     {
         "slug": "subscription-models",
+        "related": "Compare the choices on the <a href=\"/cost.html\">cost page</a>, or <a href=\"/local-ai-assistant.html\">run a local model</a> instead. If you came from Anthropic's app, see <a href=\"/claude-cowork-alternative.html\">the Claude Cowork comparison</a>. <a href=\"/download.html\">Download Heliox OS</a> to set it up.",
         "eyebrow": "Codex and Claude subscription model access",
         "title": "Use your existing AI subscription without handing Heliox your login.",
         "lede": "Heliox can ask an officially authenticated Codex or Claude Code CLI to produce a text-only plan while keeping credentials, tools, approvals, execution, and verification inside their proper trust boundaries.",
@@ -219,6 +433,22 @@ def render_markdown(page: dict[str, object]) -> str:
             f"### {item['question']}\n\n{item['answer']}" for item in page["faq"]
         )
         faq = f"\n\n## Neural intent FAQ\n\n{faq_items}"
+    extra = ""
+    if page.get("speed"):
+        extra += f"\n\n## How fast it answers\n\n{SPEED_CONDITIONS}\n\n{answers.block_markdown(answers.table(SPEED_ROWS))}\n\n{answers.inline_markdown(answers.SPEED_NOTE)}"
+    if page.get("approval"):
+        item = page["approval"]
+        extra += f"\n\n## {item['title']}\n\n{item['intro']}\n\n{answers.block_markdown(answers.table(item['rows']))}\n\n{item['after']}"
+    if page.get("examples"):
+        extra += "\n\n## Worked examples\n\nThe sentences on the card are the ones v0.17.0 builds for these steps." + "".join(
+            f"\n\n### {item['title']}\n\nYou ask: \"{item['ask']}\"\n\n"
+            + ("Heliox shows:\n\n" + "\n".join(f"- {line}" for line in item["card"]) + "\n\n" if item["card"] else "")
+            + item["result"]
+            for item in page["examples"]
+        )
+    if page.get("details"):
+        extra += "".join(f"\n\n## {title}\n\n{text}" for title, text in page["details"])
+    related = re.sub(r'<a href="([^"]+)">(.*?)</a>', lambda m: f"[{m.group(2)}]({answers.twin(m.group(1))})", str(page["related"]))
     commands = ""
     if page.get("commands"):
         command_items = "\n".join(
@@ -234,7 +464,7 @@ Status: **{page['status']}**
 
 ## What Heliox does
 
-{bullets(page['does'])}{commands}
+{bullets(page['does'])}{extra}{commands}
 
 ## Typical flow
 
@@ -247,6 +477,10 @@ Status: **{page['status']}**
 ## Known limitations
 
 {page['limits']}{faq}
+
+## Related pages
+
+{related}
 
 ## Verify the implementation
 
@@ -264,6 +498,33 @@ def render_html(page: dict[str, object]) -> str:
     facts = "".join(f"<span>{esc(value)}</span>" for value in page["facts"])
     does = "".join(f"<li>{esc(value)}</li>" for value in page["does"])
     flow = "".join(f"<li>{esc(value)}</li>" for value in page["flow"])
+    extra_cards = ""
+    if page.get("speed"):
+        extra_cards += (
+            f'\n      <article class="card wide" id="response-time"><h2>How fast it answers</h2><p>{esc(SPEED_CONDITIONS)}</p>'
+            f'{answers.block_html(answers.table(SPEED_ROWS))}<p>{answers.inline_html(answers.SPEED_NOTE)}</p></article>'
+        )
+    if page.get("approval"):
+        item = page["approval"]
+        extra_cards += (
+            f'\n      <article class="card wide limit" id="approval"><div class="status">Read this first</div><h2>{esc(item["title"])}</h2>'
+            f'<p>{esc(item["intro"])}</p>{answers.block_html(answers.table(item["rows"]))}<p>{esc(item["after"])}</p></article>'
+        )
+    if page.get("examples"):
+        examples = "".join(
+            f'<h3>{esc(item["title"])}</h3><p>You ask: &ldquo;{esc(item["ask"])}&rdquo;</p>'
+            + ("<p>Heliox shows:</p><ul>" + "".join(f"<li><strong>{esc(line)}</strong></li>" for line in item["card"]) + "</ul>" if item["card"] else "")
+            + f'<p>{esc(item["result"])}</p>'
+            for item in page["examples"]
+        )
+        extra_cards += (
+            '\n      <article class="card wide" id="examples"><h2>Worked examples</h2>'
+            f"<p>The sentences on the card are the ones v0.17.0 builds for these steps.</p>{examples}</article>"
+        )
+    if page.get("details"):
+        extra_cards += "".join(
+            f'\n      <article class="card"><h2>{esc(title)}</h2><p>{esc(text)}</p></article>' for title, text in page["details"]
+        )
     commands_card = ""
     if page.get("commands"):
         command_items = "".join(
@@ -283,7 +544,14 @@ def render_html(page: dict[str, object]) -> str:
             "description": page["lede"],
             "url": f"{SITE}/{slug}.html",
             "isPartOf": {"@type": "WebSite", "name": "Heliox OS", "url": f"{SITE}/"},
-            "about": {"@type": "SoftwareApplication", "name": "Heliox OS", "operatingSystem": "Windows, macOS, Linux"},
+            "about": {"@type": "SoftwareApplication", "@id": f"{SITE}/#software", "name": "Heliox OS", "operatingSystem": "Windows, macOS, Linux"},
+            "breadcrumb": {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Heliox OS", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": page["eyebrow"], "item": f"{SITE}/{slug}.html"},
+                ],
+            },
         }
     structured_data: dict[str, object] = webpage
     faq_section = ""
@@ -344,7 +612,7 @@ def render_html(page: dict[str, object]) -> str:
 <body>
   <nav class="site-nav"><div class="shell nav-inner">
     <a class="brand" href="/"><span>HELIOX</span> OS</a>
-    <div class="nav-links"><a href="/capabilities.json">Capabilities</a><a href="/proof.md">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div>
+    <div class="nav-links"><a href="/download.html">Download</a><a href="/faq.html">FAQ</a><a href="/proof.html">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div>
   </div></nav>
   <main class="shell">
     <div class="breadcrumb"><a href="/">Heliox OS</a> / Use cases / {esc(page['eyebrow'])}</div>
@@ -355,14 +623,15 @@ def render_html(page: dict[str, object]) -> str:
       <div class="truth-strip">{facts}</div>
     </header>
     <section class="grid" aria-label="Capability details">
-      <article class="card wide"><div class="status">{esc(page['status'])}</div><h2>What Heliox does</h2><ul>{does}</ul></article>{commands_card}
+      <article class="card wide"><div class="status">{esc(page['status'])}</div><h2>What Heliox does</h2><ul>{does}</ul></article>{extra_cards}{commands_card}
       <article class="card"><h2>Typical flow</h2><ol class="steps">{flow}</ol></article>
       <article class="card"><h2>Safety boundary</h2><p>{esc(page['safety'])}</p></article>
       <article class="card wide limit"><div class="status">Known limits</div><h2>Where this can fail</h2><p>{esc(page['limits'])}</p></article>
+      <article class="card wide" id="related"><h2>Related pages</h2><p>{page['related']}</p></article>
     </section>
 {faq_section}    <section class="cta"><div><h2>Inspect the evidence</h2><p>Read generated coverage, measured latency, hardware boundaries, and known limitations.</p></div><a href="/proof.md">Open proof center</a></section>
   </main>
-  <footer><div class="shell footer-inner"><span>Heliox OS · MIT licensed</span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
+  <footer>{site_links.render()}<div class="shell footer-inner"><span>Heliox OS · MIT licensed</span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
 </body>
 </html>
 """

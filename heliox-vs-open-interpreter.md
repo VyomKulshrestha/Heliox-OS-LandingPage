@@ -20,6 +20,8 @@ Last fact-checked: **2026-12-23**. Product capabilities and availability change;
 
 For coding in a terminal or editor, a focused coding agent such as Open Interpreter is the closer fit. For everyday computer tasks from a desktop window, Heliox is. The original Python version of Open Interpreter now lives on as a community fork and is not what this page compares.
 
+See also [open-source computer use agents compared](https://www.helioxos.dev/open-source-computer-use-agents.html), [Heliox OS vs OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.html), [using a Codex or Claude subscription with Heliox](https://www.helioxos.dev/subscription-models.html) and [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.html).
+
 ## Sources
 
 - [Open Interpreter: current official README](https://github.com/openinterpreter/openinterpreter)

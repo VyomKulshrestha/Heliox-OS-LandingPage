@@ -27,6 +27,13 @@ export const MARKDOWN_ROUTES = new Map([
   ["/what-is-heliox-os.html", "/what-is-heliox-os.md"],
   ["/faq.html", "/faq.md"],
   ["/release-0-17.html", "/release-0-17.md"],
+  ["/ai-agent-approval-and-undo.html", "/ai-agent-approval-and-undo.md"],
+  ["/download.html", "/download.md"],
+  ["/local-ai-assistant.html", "/local-ai-assistant.md"],
+  ["/live-companion.html", "/live-companion.md"],
+  ["/open-source-computer-use-agents.html", "/open-source-computer-use-agents.md"],
+  ["/heliox-vs-openclaw.html", "/heliox-vs-openclaw.md"],
+  ["/claude-cowork-alternative.html", "/claude-cowork-alternative.md"],
 ]);
 
 const CLEAN_HTML_ROUTES = new Map([
@@ -40,6 +47,7 @@ const CLEAN_REDIRECTS = new Map([
   ["/docs", "/developers"],
   ["/api", "/developers#public-api"],
   ["/faq", "/faq.html"],
+  ["/download", "/download.html"],
 ]);
 
 const PUBLIC_FILES = new Set([

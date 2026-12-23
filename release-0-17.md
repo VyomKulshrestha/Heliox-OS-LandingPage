@@ -42,7 +42,7 @@ The card shows what you asked above the steps. Each step says in one plain sente
 
 ## Speak a request, click to approve it
 
-A spoken request may ask for anything a typed one may. A step that voice alone may not run raises a card, and only a click or a typed confirmation in the window approves it. Heliox reads the card's first step aloud and ends with "Press Approve on the screen to go ahead." A spoken "yes" approves nothing, and a spoken "no" denies.
+A spoken request may ask for anything a typed one may. A step that voice alone may not run raises a card, and you approve it in the window with a click or the keyboard. With camera gestures turned on, a thumbs-up in front of the visible card also works. Heliox reads the card's first step aloud and ends with "Press Approve on the screen to go ahead." A spoken "yes" approves nothing, and a spoken "no" denies.
 
 Steps that need administrator rights, create a system schedule, write somewhere the system runs by itself or reach a local network address stay refused for spoken requests.
 
@@ -87,6 +87,8 @@ What automated tests prove on each system:
 - macOS: the release job checks that the app and the disk images are built.
 
 ## Download and install
+
+File links, sizes and checksums are on the [download page](https://www.helioxos.dev/download.md).
 
 | System | Download | What the system shows, and what to do |
 | --- | --- | --- |

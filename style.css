@@ -3050,3 +3050,11 @@ body.scroll-world-active > main,
 body.scroll-world-active > footer {
     display: none !important;
 }
+
+/* The page list in every footer (scripts/site_links.py). */
+.site-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; width: min(1120px, calc(100% - 32px)); margin: 0 auto 28px; font-size: .88rem; line-height: 1.5; text-align: left; text-transform: none; letter-spacing: normal; }
+.site-links strong { display: block; margin-bottom: 8px; color: #dce6ef; }
+.site-links ul { margin: 0; padding: 0; list-style: none; }
+.site-links li { padding: 3px 0; }
+.site-links a { color: #a9b7c6; text-decoration: none; }
+.site-links a:hover, .site-links a:focus-visible { color: #ffffff; text-decoration: underline; }

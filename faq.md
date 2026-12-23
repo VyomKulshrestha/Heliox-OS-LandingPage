@@ -1,4 +1,4 @@
-# Heliox OS questions, answered
+# Questions about Heliox OS
 
 > Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. These answers describe v0.17.0.
 
@@ -16,7 +16,11 @@ More: [what Heliox OS is and is not](https://www.helioxos.dev/what-is-heliox-os.
 
 No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.
 
-## Is Heliox OS free? What does it cost?
+## Who is Heliox OS for?
+
+People who want everyday computer tasks done from a desktop app by typing or talking, and who want to see each step and be able to undo file changes. It suits people who are comfortable opening an installer that is not code-signed yet. It is not for medical use and is not certified assistive technology.
+
+## What does Heliox OS cost per month?
 
 Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer's memory, storage and electricity.
 
@@ -36,11 +40,11 @@ Partly. With a local model (Ollama or the built-in llama.cpp runner), planning r
 
 Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer.
 
-Downloads and first-open warnings: [v0.17.0 release page](https://www.helioxos.dev/release-0-17.html#install).
+Downloads and first-open warnings: [download page](https://www.helioxos.dev/download.md).
 
-## Why does Windows or macOS warn me when I open the installer?
+## Is the Heliox OS installer signed? Why does my system warn me?
 
-Because the installers are not code-signed or notarised yet. On Windows, choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.
+Because the installers are not code-signed or notarised yet. On Windows, SmartScreen shows "Windows protected your PC": choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.
 
 The installers are not code-signed or notarised yet. `SHA256SUMS.txt` and the build attestations on the release show that a file is the one the release workflow built; they are not a code signature. [How to check a download](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/RELEASE_SIGNING.md).
 
@@ -64,17 +68,23 @@ To keep everything on screen as text, turn off "Speak aloud" in Settings, Voice.
 
 ## Can a spoken "yes" approve a step in Heliox OS?
 
-No. A spoken request may ask for anything a typed one may, but a step that voice alone may not run raises a card that only a click or a typed confirmation in the window approves. A spoken "yes" approves nothing, and a spoken "no" denies. Administrator steps, system schedules, writes the system would run by itself and local network addresses stay refused for spoken requests.
+No. A spoken "yes" never approves anything, and a spoken "no" denies. A step that voice alone may not run raises a card in the window, and you approve it with a click or the keyboard. With camera gestures turned on, a thumbs-up can also approve a card that has been on screen for at least a second. Administrator steps, system schedules, writes the system would run by itself and local network addresses stay refused for spoken requests.
 
-## What does the Heliox live companion do?
+## What does the Heliox OS live companion read on my screen?
 
-It notices slips while you type or speak, such as a weekday that does not match its date, a wrong sum, a doubled word, a pasted API key or a risky command, and says so at your next pause. It is off until you turn it on. It never reads password fields, Heliox's own window or the apps on the "Apps Heliox never reads" list. Nothing it reads is logged, stored or sent.
+The text field you are typing in and what you say to Heliox, and only after you turn it on. It looks for slips such as a weekday that does not match its date, a wrong sum, a pasted API key or a risky command, and tells you at your next pause. It never reads password fields, Heliox's own window or the apps on the "Apps Heliox never reads" list. Nothing it reads is logged, stored or sent.
 
-The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say "be my live companion" to turn it on and "stop correcting me" to turn it off.
+The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say "be my live companion" to turn it on and "stop correcting me" to turn it off. More: [the live companion](https://www.helioxos.dev/live-companion.md).
+
+## What is new in the latest version of Heliox OS?
+
+Heliox OS v0.17.0 adds spoken conversation in real time, a live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do, a click in the window as the only approval for spoken requests, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, tighter limits on background jobs, a dark window, a "Speak aloud" switch and a first run that shows each download's size before it starts.
+
+Full list: [what is new in 0.17](https://www.helioxos.dev/release-0-17.md).
 
 ## Can Heliox OS undo what it did?
 
-It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone.
+It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and package changes can never be undone.
 
 Say "undo that" or press Undo on the finished task. Both open a preview, and the undo needs your click. It is worked out in code, never by a model, and is refused while a task runs. Copies stay on your computer and are pruned after 7 days by default.
 
@@ -155,6 +165,24 @@ It is a software feature, unrelated to heliox medical gas. [Evidence](https://ww
 The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.
 
 The full list is on the [v0.17.0 page](https://www.helioxos.dev/release-0-17.html#known-limits).
+
+## How do Heliox OS and OpenClaw differ?
+
+OpenClaw is an assistant you reach from chat apps and phones, and a far larger project. Heliox OS is a desktop app that shows a plan, asks for approval step by step and can undo recorded changes. OpenClaw's documentation says command approval is off by default on your own machine; Heliox asks for every shell command.
+
+Sources and date: [Heliox OS vs OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.md).
+
+## How do Heliox OS and Claude Cowork differ?
+
+Claude Cowork's computer use is part of Anthropic's paid plans on macOS and Windows and asks per app. Heliox OS is free and open source, also runs on Linux, works with models from several companies or a local one, and asks per step.
+
+Sources and date: [Claude Cowork alternative](https://www.helioxos.dev/claude-cowork-alternative.md).
+
+## What are the alternatives to Heliox OS?
+
+Open-source agents such as OpenClaw, Agent S, Cua and OpenAdapt, commercial products such as Claude Cowork and Microsoft Copilot, a terminal coding agent such as Open Interpreter, or a plain script. Each suits a different job.
+
+See [open-source computer use agents compared](https://www.helioxos.dev/open-source-computer-use-agents.md).
 
 ## How does Heliox OS compare with other tools?
 

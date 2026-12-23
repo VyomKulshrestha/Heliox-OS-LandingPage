@@ -220,7 +220,7 @@
                 ],
                 cta: {
                     primary: { label: 'Download v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
-                    secondary: { label: 'What each system shows', href: 'release-0-17.html#install' }
+                    secondary: { label: 'Files, warnings and checksums', href: 'download.html' }
                 }
             },
             {
@@ -244,7 +244,10 @@
                 footer: {
                     links: [
                         { label: 'About Heliox OS', href: 'what-is-heliox-os.html' },
+                        { label: 'Download', href: 'download.html' },
                         { label: 'FAQ', href: 'faq.html' },
+                        { label: 'Compare', href: 'open-source-computer-use-agents.html' },
+                        { label: 'Approval and undo', href: 'ai-agent-approval-and-undo.html' },
                         { label: 'Cost', href: 'cost.html' },
                         { label: 'Benchmarks', href: 'proof.html' },
                         { label: 'Documentation', href: 'https://github.com/VyomKulshrestha/Heliox-OS#readme' },

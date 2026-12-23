@@ -12,6 +12,12 @@ import json
 import re
 from pathlib import Path
 
+try:
+    import answer_pages_extra
+    import site_links
+except ModuleNotFoundError:  # imported as scripts.generate_answer_pages by the unit tests
+    from scripts import answer_pages_extra, site_links
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
 REPO = "https://github.com/VyomKulshrestha/Heliox-OS"
@@ -157,19 +163,19 @@ OFFLINE_ANSWER = (
 UNDO_ANSWER = (
     "It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The "
     "approval card marks each step \"Can undo\" or \"Can't undo\" before you approve. Undo leaves alone anything you "
-    "changed since and names anything it could not put back. Messages, web form submissions, shell commands and "
+    "changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and "
     "package changes can never be undone."
 )
 SPOKEN_ANSWER = (
-    "No. A spoken request may ask for anything a typed one may, but a step that voice alone may not run raises a card "
-    "that only a click or a typed confirmation in the window approves. A spoken \"yes\" approves nothing, and a spoken "
-    "\"no\" denies. Administrator steps, system schedules, writes the system would run by itself and local network "
+    "No. A spoken \"yes\" never approves anything, and a spoken \"no\" denies. A step that voice alone may not run raises "
+    "a card in the window, and you approve it with a click or the keyboard. With camera gestures turned on, a thumbs-up "
+    "can also approve a card that has been on screen for at least a second. Administrator steps, system schedules, writes the system would run by itself and local network "
     "addresses stay refused for spoken requests."
 )
 LIVE_ANSWER = (
-    "It notices slips while you type or speak, such as a weekday that does not match its date, a wrong sum, a doubled "
-    "word, a pasted API key or a risky command, and says so at your next pause. It is off until you turn it on. It "
-    "never reads password fields, Heliox's own window or the apps on the \"Apps Heliox never reads\" list. Nothing it "
+    "The text field you are typing in and what you say to Heliox, and only after you turn it on. It looks for slips such "
+    "as a weekday that does not match its date, a wrong sum, a pasted API key or a risky command, and tells you at your "
+    "next pause. It never reads password fields, Heliox's own window or the apps on the \"Apps Heliox never reads\" list. Nothing it "
     "reads is logged, stored or sent."
 )
 LATEST_ANSWER = (
@@ -211,20 +217,23 @@ FAQ_PAGE = {
     "slug": "faq",
     "crumb": "FAQ",
     "eyebrow": "Questions and answers",
-    "title": "Heliox OS questions, answered",
-    "meta_title": "Heliox OS FAQ | Cost, safety, offline use, undo, setup",
-    "meta_description": "Answers about Heliox OS: what it does, what it costs, whether it is safe, what works offline, which systems it runs on, how undo works and how to fix setup.",
+    "title": "Questions about Heliox OS",
+    "meta_title": "Heliox OS Questions and Answers | Cost, Safety, Offline",
+    "meta_description": "Direct answers about Heliox OS: price, supported systems, offline use, local models, approvals, undo, the unsigned installers, telemetry and current limits.",
     "lede": SENTENCE + " These answers describe v" + VERSION + ".",
     "strip": ["Free and MIT-licensed", "Windows, macOS, Linux", f"Updated {RELEASED_TEXT}"],
     "cards": [
         card("What is Heliox OS?", WHAT_IS, "More: [what Heliox OS is and is not](/what-is-heliox-os.html).", faq=True, wide=True, id="what"),
         card("Is Heliox OS the same product as Heliox IDE?", IDE_ANSWER, faq=True, id="heliox-ide"),
-        card("Is Heliox OS free? What does it cost?", COST_ANSWER, "More: [what costs money and what does not](/cost.html).", faq=True, id="cost"),
+        card("Who is Heliox OS for?",
+             "People who want everyday computer tasks done from a desktop app by typing or talking, and who want to see each step and be able to undo file changes. It suits people who are comfortable opening an installer that is not code-signed yet. It is not for medical use and is not certified assistive technology.",
+             faq=True, id="who-for"),
+        card("What does Heliox OS cost per month?", COST_ANSWER, "More: [what costs money and what does not](/cost.html).", faq=True, id="cost"),
         card("Is Heliox OS safe to use?", SAFE_ANSWER, "More: [approvals, reviewers, undo and what is refused](/whitepaper.html).", faq=True, id="safe"),
         card("Does Heliox OS work offline?", OFFLINE_ANSWER, faq=True, id="offline"),
-        card("Which operating systems does Heliox OS support?", SYSTEMS_ANSWER, "Downloads and first-open warnings: [v0.17.0 release page](/release-0-17.html#install).", faq=True, id="systems"),
-        card("Why does Windows or macOS warn me when I open the installer?",
-             "Because the installers are not code-signed or notarised yet. On Windows, choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.",
+        card("Which operating systems does Heliox OS support?", SYSTEMS_ANSWER, "Downloads and first-open warnings: [download page](/download.html).", faq=True, id="systems"),
+        card("Is the Heliox OS installer signed? Why does my system warn me?",
+             "Because the installers are not code-signed or notarised yet. On Windows, SmartScreen shows \"Windows protected your PC\": choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.",
              SIGNING, faq=True, id="installer-warning"),
         card("What does Heliox OS download on the first run?",
              "Nothing until you press \"Set up Heliox\". The screen lists each part with its size and source. The core takes about 450 MB on Windows, 430 MB on macOS and 530 MB on Linux once installed. A computer without Python 3.11 to 3.13 gets a private Python of about 110 to 160 MB, and the system's Python is left alone.",
@@ -236,8 +245,9 @@ FAQ_PAGE = {
              "Yes. It answers out loud and stops talking when you start. From your last word to the first sound of its answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn, measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model.",
              "To keep everything on screen as text, turn off \"Speak aloud\" in Settings, Voice. The per-voice table is on the [v0.17.0 page](/release-0-17.html#conversation).", faq=True, id="voice"),
         card("Can a spoken \"yes\" approve a step in Heliox OS?", SPOKEN_ANSWER, faq=True, id="spoken-approval"),
-        card("What does the Heliox live companion do?", LIVE_ANSWER,
-             "The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say \"be my live companion\" to turn it on and \"stop correcting me\" to turn it off.", faq=True, id="live-companion"),
+        card("What does the Heliox OS live companion read on my screen?", LIVE_ANSWER,
+             "The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say \"be my live companion\" to turn it on and \"stop correcting me\" to turn it off. More: [the live companion](/live-companion.html).", faq=True, id="live-companion"),
+        card("What is new in the latest version of Heliox OS?", NEW_ANSWER, "Full list: [what is new in 0.17](/release-0-17.html).", faq=True, wide=True, id="whats-new"),
         card("Can Heliox OS undo what it did?", UNDO_ANSWER,
              "Say \"undo that\" or press Undo on the finished task. Both open a preview, and the undo needs your click. It is worked out in code, never by a model, and is refused while a task runs. Copies stay on your computer and are pruned after 7 days by default.", faq=True, id="undo"),
         card("What is a signed task receipt?",
@@ -285,6 +295,15 @@ FAQ_PAGE = {
              "That has not been shown. It is an opt-in study that changes presentation only, such as larger targets or a confirmation step, and can never approve or run an action. Published results use simulated people.",
              "It is a software feature, unrelated to heliox medical gas. [Evidence](/proof.html#coadaptation).", faq=True, id="co-adaptation"),
         card("What are the known limits of Heliox OS?", LIMITS_ANSWER, "The full list is on the [v0.17.0 page](/release-0-17.html#known-limits).", faq=True, limit=True, wide=True, id="limits"),
+        card("How do Heliox OS and OpenClaw differ?",
+             "OpenClaw is an assistant you reach from chat apps and phones, and a far larger project. Heliox OS is a desktop app that shows a plan, asks for approval step by step and can undo recorded changes. OpenClaw's documentation says command approval is off by default on your own machine; Heliox asks for every shell command.",
+             "Sources and date: [Heliox OS vs OpenClaw](/heliox-vs-openclaw.html).", faq=True, id="vs-openclaw"),
+        card("How do Heliox OS and Claude Cowork differ?",
+             "Claude Cowork's computer use is part of Anthropic's paid plans on macOS and Windows and asks per app. Heliox OS is free and open source, also runs on Linux, works with models from several companies or a local one, and asks per step.",
+             "Sources and date: [Claude Cowork alternative](/claude-cowork-alternative.html).", faq=True, id="vs-cowork"),
+        card("What are the alternatives to Heliox OS?",
+             "Open-source agents such as OpenClaw, Agent S, Cua and OpenAdapt, commercial products such as Claude Cowork and Microsoft Copilot, a terminal coding agent such as Open Interpreter, or a plain script. Each suits a different job.",
+             "See [open-source computer use agents compared](/open-source-computer-use-agents.html).", faq=True, id="alternatives"),
         card("How does Heliox OS compare with other tools?",
              "It depends on the job. The comparison pages say what each tool documents, link to the source and say when another tool or a plain script is the better choice.",
              ["[Heliox OS and Copilot on Windows](/heliox-vs-windows-copilot.html)", "[Heliox OS and Open Interpreter](/heliox-vs-open-interpreter.html)", "[Heliox OS and scripts, macros or RPA](/heliox-vs-traditional-automation.html)"], faq=True, wide=True, id="compare"),
@@ -319,7 +338,7 @@ RELEASE_PAGE = {
              "The card shows what you asked above the steps. Each step says in one plain sentence what it will do, how much it touches and whether it can be undone. Three reviewers answer side by side in one strip: Clear, Flagged, Stopped or Did not run, with the reason. When a reviewer stopped the plan, Deny is the highlighted button.",
              id="approval-cards"),
         card("Speak a request, click to approve it",
-             "A spoken request may ask for anything a typed one may. A step that voice alone may not run raises a card, and only a click or a typed confirmation in the window approves it. Heliox reads the card's first step aloud and ends with \"Press Approve on the screen to go ahead.\" A spoken \"yes\" approves nothing, and a spoken \"no\" denies.",
+             "A spoken request may ask for anything a typed one may. A step that voice alone may not run raises a card, and you approve it in the window with a click or the keyboard. With camera gestures turned on, a thumbs-up in front of the visible card also works. Heliox reads the card's first step aloud and ends with \"Press Approve on the screen to go ahead.\" A spoken \"yes\" approves nothing, and a spoken \"no\" denies.",
              "Steps that need administrator rights, create a system schedule, write somewhere the system runs by itself or reach a local network address stay refused for spoken requests.",
              id="spoken-requests"),
         card("Checks after actions, and an undo that says what it left",
@@ -347,7 +366,7 @@ RELEASE_PAGE = {
              ["Linux: the .deb and the AppImage, each on a fresh Ubuntu 24.04, show the setup screen, set Heliox up and start its daemon. The .deb and .rpm install with only their declared dependencies on fresh Ubuntu 24.04 and 22.04 and Fedora 45.",
               "Windows: the installer installs silently, the environment is set up, the installed app starts its daemon and its page reaches it, and uninstalling removes the program. The setup button itself is not pressed in CI.",
               "macOS: the release job checks that the app and the disk images are built."], wide=True, id="first-run"),
-        card("Download and install", table(INSTALL_ROWS), SIGNING, f"[All files for v{VERSION}]({DOWNLOADS}).", wide=True, id="install"),
+        card("Download and install", "File links, sizes and checksums are on the [download page](/download.html).", table(INSTALL_ROWS), SIGNING, f"[All files for v{VERSION}]({DOWNLOADS}).", wide=True, id="install"),
         card("Upgrading from 0.16",
              ["When the app finds the 0.16.0 daemon it offers \"Update Heliox\". \"See what changes\" lists every package that will change, with its download size, and changes nothing. If the update fails, the previous version is put back.",
               "Schedules, recordings and triggers made with 0.16 keep running. A trigger whose stored steps you never approved on a card runs with the narrowest scope, and Heliox tells you once how to bring it back.",
@@ -440,9 +459,17 @@ COST_PAGE = {
     ],
 }
 
-PAGES = [FAQ_PAGE, RELEASE_PAGE, IDENTITY_PAGE, COST_PAGE]
 
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+
+def all_pages() -> list[dict]:
+    import sys
+
+    return [FAQ_PAGE, RELEASE_PAGE, IDENTITY_PAGE, COST_PAGE, *answer_pages_extra.build(sys.modules[__name__])]
+
+
+PAGES = all_pages()
 
 
 def twin(url: str) -> str:
@@ -509,18 +536,45 @@ def structured_data(page) -> dict:
     url = canonical(page)
     graph = [
         {
-            "@type": "WebPage",
+            "@type": page.get("type", "WebPage"),
             "@id": f"{url}#page",
             "url": url,
             "name": page["title"],
+            "headline": page["title"],
             "description": page["meta_description"],
             "dateModified": page.get("updated", RELEASED),
             "inLanguage": "en",
             "isPartOf": {"@id": f"{SITE}/#website"},
-            "mainEntity": {"@id": f"{SITE}/#software"},
+            "about": {"@id": f"{SITE}/#software"},
+            "breadcrumb": {"@id": f"{url}#breadcrumb"},
         },
         SOFTWARE | page.get("software", {}),
+        {
+            "@type": "BreadcrumbList",
+            "@id": f"{url}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Heliox OS", "item": f"{SITE}/"},
+                {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url},
+            ],
+        },
     ]
+    if page.get("item_list"):
+        graph.append(
+            {
+                "@type": "ItemList",
+                "@id": f"{url}#list",
+                "itemListOrder": "https://schema.org/ItemListUnordered",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": position,
+                        "item": {"@type": "SoftwareApplication", "name": name, "url": link, "operatingSystem": systems,
+                                 "license": licence, "applicationCategory": "UtilitiesApplication"},
+                    }
+                    for position, (name, link, systems, licence) in enumerate(page["item_list"], 1)
+                ],
+            }
+        )
     questions = [item for item in page["cards"] if item["faq"]]
     if questions:
         graph.append(
@@ -592,7 +646,7 @@ def render_html(page) -> str:
   </script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Primary navigation"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/release-0-17.html">Release 0.17</a><a href="/faq.html">FAQ</a><a href="/cost.html">Cost</a><a href="/proof.html">Evidence</a><a href="{REPO}">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
+  <nav class="site-nav" aria-label="Primary navigation"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/download.html">Download</a><a href="/release-0-17.html">Release 0.17</a><a href="/faq.html">FAQ</a><a href="/cost.html">Cost</a><a href="/proof.html">Evidence</a><a href="{REPO}">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
   <main class="shell">
     <div class="breadcrumb"><a href="/">Heliox OS</a> / {esc(page['crumb'])}</div>
     <header class="hero">
@@ -604,9 +658,9 @@ def render_html(page) -> str:
 {note}{figure}    <section class="grid">
 {chr(10).join(cards)}
     </section>
-    <section class="cta"><div><h2>Download Heliox OS {VERSION}</h2><p>Free for Windows, macOS and Linux. The installers are not code-signed yet.</p></div><a href="{DOWNLOADS}">Get the installers</a></section>
+    <section class="cta"><div><h2>Download Heliox OS {VERSION}</h2><p>Free for Windows, macOS and Linux. The installers are not code-signed yet.</p></div><a href="/download.html">Get the installers</a></section>
   </main>
-  <footer><div class="shell footer-inner"><span>Heliox OS · MIT licensed · Updated <time datetime="{updated}">{RELEASED_TEXT}</time></span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
+  <footer>{site_links.render()}<div class="shell footer-inner"><span>Heliox OS · MIT licensed · Updated <time datetime="{updated}">{RELEASED_TEXT}</time></span><span><a href="/{slug}.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
 </body>
 </html>
 """

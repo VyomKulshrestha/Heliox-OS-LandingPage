@@ -26,6 +26,10 @@ A subscription is model access, not action authority. Heliox does not import pro
 
 Availability, eligible plans, models, latency, and quotas are provider-owned. The published benchmark covers one Codex CLI account and three fixed planning-only prompts; it does not establish Claude behavior, action execution, or unlimited use.
 
+## Related pages
+
+Compare the choices on the [cost page](https://www.helioxos.dev/cost.md), or [run a local model](https://www.helioxos.dev/local-ai-assistant.md) instead. If you came from Anthropic's app, see [the Claude Cowork comparison](https://www.helioxos.dev/claude-cowork-alternative.md). [Download Heliox OS](https://www.helioxos.dev/download.md) to set it up.
+
 ## Verify the implementation
 
 - [Machine-readable capability catalog](https://www.helioxos.dev/capabilities.json)

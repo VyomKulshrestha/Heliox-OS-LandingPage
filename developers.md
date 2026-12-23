@@ -51,9 +51,13 @@ The six public tools search Heliox documentation, list capabilities, inspect one
 
 ## Local development and CLI boundary
 
-The source package declares `pilot-daemon`, `pilot-neurod`, and `heliox-mcp` console commands after a source installation from the repository. The public website does not claim an npm, PyPI, or Homebrew distribution that has not been published. Local daemon RPC and local MCP remain governed by the desktop application's identity, permission, confirmation, and audit boundaries; the public metadata API is not a remote-control bridge.
+The Python daemon is on PyPI as [`pilot-daemon`](https://pypi.org/project/pilot-daemon/), version 0.17.0 on 23 December 2026. It installs the `pilot-daemon`, `pilot-neurod` and `heliox-mcp` commands and the receipt checker. The desktop app installs its own copy, so you need this only for development or to check a receipt on another computer. There is no npm package, and the winget, Homebrew and AUR templates in the repository have not been submitted. Local daemon RPC and local MCP remain governed by the desktop application's identity, permission, confirmation, and audit boundaries; the public metadata API is not a remote-control bridge.
 
 ```bash
+python -m pip install pilot-daemon
+python -m pilot.workflows.task_receipts verify receipt.json
+
+# or from source
 python -m pip install "git+https://github.com/VyomKulshrestha/Heliox-OS.git#subdirectory=daemon"
 heliox-mcp --help
 pilot-daemon --help

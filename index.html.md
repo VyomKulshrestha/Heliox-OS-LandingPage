@@ -1,4 +1,4 @@
-# Heliox OS
+# An open-source AI agent that controls your computer and shows you the plan first
 
 > Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards.
 
@@ -14,6 +14,7 @@ Name disambiguation: Heliox OS is the desktop-agent project at `helioxos.dev` an
 - Source: https://github.com/VyomKulshrestha/Heliox-OS
 - Downloads: https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0
 - Systems: Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel), Linux x86_64
+- Installed size of the core: about 450 MB on Windows, 430 MB on macOS, 530 MB on Linux
 - Python: 3.11 to 3.13 if the computer has it; otherwise setup downloads a private copy
 - Primary hardware-development platform: Windows 10/11
 - CI coverage: Windows, macOS, and Linux; physical camera, microphone, desktop-permission, gaze, gesture, and neural behavior still requires device-specific validation
@@ -37,7 +38,7 @@ Name disambiguation: Heliox OS is the desktop-agent project at `helioxos.dev` an
 - Talk in real time. Heliox answers out loud and stops talking when you start. "Speak aloud" in Settings turns the voice off and keeps everything as text.
 - Live companion, off until you turn it on. It notices slips while you type or speak and says so at your next pause. It never reads password fields, Heliox's own window or the apps on the "Apps Heliox never reads" list, which starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access.
 - Plain approval cards. What you asked, then one sentence per step, with the reviewers' answers in one strip.
-- Speak a request, click to approve it. Only a click or a typed confirmation in the window approves. A spoken "yes" approves nothing; a spoken "no" denies.
+- Speak a request, approve it in the window. A spoken "yes" approves nothing; a spoken "no" denies.
 - Undo that names anything it could not put back.
 - Background jobs may do only what whoever started them could do directly. Shell commands and writes into start-up places ask every time.
 - A dark window, and a first run that installs nothing until you press "Set up Heliox".
@@ -86,6 +87,10 @@ The repository includes a software pipeline for BrainFlow synthetic data, record
 
 ## Plain-language use cases
 
+- [How to make an AI agent ask before it acts](https://www.helioxos.dev/ai-agent-approval-and-undo.md)
+- [Download Heliox OS](https://www.helioxos.dev/download.md)
+- [A local AI assistant for your computer](https://www.helioxos.dev/local-ai-assistant.md)
+- [Live companion](https://www.helioxos.dev/live-companion.md)
 - [Voice-controlled desktop automation](https://www.helioxos.dev/voice-control.md)
 - [Browser and application control](https://www.helioxos.dev/browser-app-control.md)
 - [Accessibility and hands-free operation](https://www.helioxos.dev/accessibility-hands-free.md)
@@ -115,6 +120,9 @@ Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your
 
 ## Honest comparisons
 
+- [Open-source computer use agents compared](https://www.helioxos.dev/open-source-computer-use-agents.md)
+- [Heliox OS vs OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.md)
+- [Claude Cowork alternative](https://www.helioxos.dev/claude-cowork-alternative.md)
 - [Heliox OS vs Copilot on Windows](https://www.helioxos.dev/heliox-vs-windows-copilot.md)
 - [Heliox OS vs Open Interpreter](https://www.helioxos.dev/heliox-vs-open-interpreter.md)
 - [Heliox OS vs scripts, macros, and RPA](https://www.helioxos.dev/heliox-vs-traditional-automation.md)

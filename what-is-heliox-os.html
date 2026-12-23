@@ -28,14 +28,18 @@
       "@id": "https://www.helioxos.dev/what-is-heliox-os.html#page",
       "url": "https://www.helioxos.dev/what-is-heliox-os.html",
       "name": "What is Heliox OS?",
+      "headline": "What is Heliox OS?",
       "description": "Heliox OS is a free desktop agent: say what you want done, see the plan, approve risky steps and undo changes. Not Heliox IDE, a gas mixture or a kernel.",
       "dateModified": "2026-12-23",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.helioxos.dev/#website"
       },
-      "mainEntity": {
+      "about": {
         "@id": "https://www.helioxos.dev/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://www.helioxos.dev/what-is-heliox-os.html#breadcrumb"
       }
     },
     {
@@ -66,6 +70,24 @@
       "sameAs": "https://github.com/VyomKulshrestha/Heliox-OS",
       "description": "Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards.",
       "disambiguatingDescription": "Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.helioxos.dev/what-is-heliox-os.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Heliox OS",
+          "item": "https://www.helioxos.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What it is",
+          "item": "https://www.helioxos.dev/what-is-heliox-os.html"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -124,7 +146,7 @@
           "name": "Can Heliox OS undo what it did?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step \"Can undo\" or \"Can't undo\" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone."
+            "text": "It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step \"Can undo\" or \"Can't undo\" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and package changes can never be undone."
           }
         },
         {
@@ -174,7 +196,7 @@
   </script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Primary navigation"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/release-0-17.html">Release 0.17</a><a href="/faq.html">FAQ</a><a href="/cost.html">Cost</a><a href="/proof.html">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
+  <nav class="site-nav" aria-label="Primary navigation"><div class="shell nav-inner"><a class="brand" href="/"><span>HELIOX</span> OS</a><div class="nav-links"><a href="/download.html">Download</a><a href="/release-0-17.html">Release 0.17</a><a href="/faq.html">FAQ</a><a href="/cost.html">Cost</a><a href="/proof.html">Evidence</a><a href="https://github.com/VyomKulshrestha/Heliox-OS">GitHub</a><a class="sponsor" href="https://github.com/sponsors/VyomKulshrestha">Sponsor</a></div></div></nav>
   <main class="shell">
     <div class="breadcrumb"><a href="/">Heliox OS</a> / What it is</div>
     <header class="hero">
@@ -191,7 +213,7 @@
       <article class="card" id="cost"><h2>What does Heliox OS cost?</h2><p>Heliox OS is free and MIT-licensed, with no Heliox subscription. If you use your own model key, the provider bills you at its own price and Heliox adds nothing. A local model has no per-request charge and uses your computer&#x27;s memory, storage and electricity.</p><p><a href="/cost.html">Cost in detail</a>.</p></article>
       <article class="card" id="safe"><h2>Is Heliox OS safe?</h2><p>Heliox shows the plan before anything runs, and risky steps wait for you to press Approve. Up to three reviewers can look at a plan and stop it or ask for your approval; none can remove an approval a step needs. No software that acts on your computer is free of risk, so read the approval card, keep backups and do not run Heliox as administrator or root for ordinary work.</p><p><a href="/whitepaper.html">How plans are checked, and what is refused</a>.</p></article>
       <article class="card" id="offline"><h2>Does Heliox OS work offline?</h2><p>Partly. With a local model (Ollama or the built-in llama.cpp runner), planning runs on your computer, and speech recognition and Heliox&#x27;s own voices run there too. You need a network to download Heliox, its parts and the models, and for anything that is online by nature: cloud models, web pages, mail and other integrations.</p></article>
-      <article class="card" id="undo"><h2>Can Heliox OS undo what it did?</h2><p>It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step &quot;Can undo&quot; or &quot;Can&#x27;t undo&quot; before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Messages, web form submissions, shell commands and package changes can never be undone.</p></article>
+      <article class="card" id="undo"><h2>Can Heliox OS undo what it did?</h2><p>It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step &quot;Can undo&quot; or &quot;Can&#x27;t undo&quot; before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and package changes can never be undone.</p></article>
       <article class="card wide" id="latest-release"><h2>What is the latest published Heliox OS installer version?</h2><p>As checked on 23 December 2026, the latest published Heliox OS installer release is v0.17.0, published on 23 December 2026. The release is Conversation, the Live Companion and Plain Approval Cards. The GitHub release page is the authority for installer downloads.</p><ul><li><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0">Heliox OS v0.17.0 release and installers</a></li><li><a href="/release-0-17.html">What is new in 0.17</a></li><li><a href="/releases.json">Machine-readable release history</a></li></ul></article>
       <article class="card wide" id="whats-new"><h2>What is new in Heliox OS v0.17.0?</h2><p>Heliox OS v0.17.0 adds spoken conversation in real time, a live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do, a click in the window as the only approval for spoken requests, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, tighter limits on background jobs, a dark window, a &quot;Speak aloud&quot; switch and a first run that shows each download&#x27;s size before it starts.</p><p><a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md">Release notes</a>.</p></article>
       <article class="card wide" id="latest-benchmarks"><h2>What measured guarded-task latency does Heliox OS publish?</h2><p>The 26 October 2026 software benchmark measured 25.234 ms median, 26.930 ms p95, and 27.992 ms p99 across 100 ready-daemon CPU-status requests with zero model calls on Windows and Python 3.13.13. This is a local software-path measurement, not full-task, provider, browser, voice, camera, or human latency. It was taken with v0.16.0 and does not establish a performance improvement.</p><ul><li><a href="/proof.html">Benchmark methodology and limitations</a></li><li><a href="/benchmarks.json">Raw 26 October 2026 benchmark results</a></li></ul></article>
@@ -200,8 +222,8 @@
       <article class="card" id="identifiers"><h2>Names and addresses</h2><ul><li>Name: Heliox OS</li><li>Website: <a href="https://www.helioxos.dev/">www.helioxos.dev</a></li><li>Source: <a href="https://github.com/VyomKulshrestha/Heliox-OS">VyomKulshrestha/Heliox-OS</a></li><li>Current release: 0.17.0, 23 December 2026</li><li>License: MIT</li></ul></article>
       <article class="card" id="read-next"><h2>Read next</h2><ul><li><a href="/faq.html">Frequently asked questions</a></li><li><a href="/proof.html">Evidence and limitations</a></li><li><a href="/capabilities.json">Capability catalog</a></li><li><a href="/releases.json">Release metadata</a></li></ul></article>
     </section>
-    <section class="cta"><div><h2>Download Heliox OS 0.17.0</h2><p>Free for Windows, macOS and Linux. The installers are not code-signed yet.</p></div><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0">Get the installers</a></section>
+    <section class="cta"><div><h2>Download Heliox OS 0.17.0</h2><p>Free for Windows, macOS and Linux. The installers are not code-signed yet.</p></div><a href="/download.html">Get the installers</a></section>
   </main>
-  <footer><div class="shell footer-inner"><span>Heliox OS · MIT licensed · Updated <time datetime="2026-12-23">23 December 2026</time></span><span><a href="/what-is-heliox-os.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
+  <footer><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-17.html">What is new in 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end --><div class="shell footer-inner"><span>Heliox OS · MIT licensed · Updated <time datetime="2026-12-23">23 December 2026</time></span><span><a href="/what-is-heliox-os.md">Markdown version</a> · <a href="/llms.txt">Agent index</a></span></div></footer>
 </body>
 </html>

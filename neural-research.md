@@ -41,6 +41,10 @@ The public implementation covers synthetic signal ingestion, recorded EEG replay
 
 No. Neural input can only propose a bounded intent. Independent non-neural arming, Heliox policy checks, and any required user approval remain mandatory.
 
+## Related pages
+
+For inputs you can use today, see [voice control](https://www.helioxos.dev/voice-control.md), [gestures and gaze](https://www.helioxos.dev/gesture-gaze-control.md) and [hands-free control](https://www.helioxos.dev/accessibility-hands-free.md). The [evidence page](https://www.helioxos.dev/proof.md) lists what is and is not proven.
+
 ## Verify the implementation
 
 - [Machine-readable capability catalog](https://www.helioxos.dev/capabilities.json)

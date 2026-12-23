@@ -1,6 +1,6 @@
 # Control your computer by voice
 
-> Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app. It answers out loud and stops talking when you start, and only a click or a typed confirmation in the window approves a step.
+> Heliox can turn opt-in voice input into the same typed, permission-checked action flow used by the desktop app. It answers out loud and stops talking when you start, and approval happens in the window, never by a spoken "yes".
 
 Status: **Implemented; hardware-dependent**
 
@@ -10,11 +10,22 @@ Status: **Implemented; hardware-dependent**
 - Routes the command through Heliox's declared action registry and specialist agents.
 - Keeps listening after a completed command when continuous mode remains enabled.
 - Answers out loud as a conversation, in sentences written to be heard, and stops talking when you start.
-- Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that only a click or a typed confirmation approves.
+- Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that you approve in the window, with a click or the keyboard, or with a thumbs-up when camera gestures are on.
 - Turns its own speech off with "Speak aloud" (Settings, Voice): everything stays on screen as text and no local voice is loaded.
-- From your last word to the first sound of the answer took 1.48 to 1.59 s with Pocket TTS on the processor (slowest turn 2.00 to 4.33 s), 1.53 to 1.60 s with Kokoro on a graphics card (2.14 to 2.69 s) and 2.10 s with Kokoro on the processor (3.94 s). These are medians measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.
 - Runs Pocket or Kokoro inference in a bounded worker process that is reused for a short speech burst, then exits so heavy model libraries are not retained by the control daemon.
 - Handles built-in commands such as undo, reminders, timers, notes, focus, to-dos, watchers, habits, and quick answers right away, in code and without planning.
+
+## How fast it answers
+
+Time from your last word to the first sound of the answer. Measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.
+
+| Voice | Median | Slowest turn |
+| --- | --- | --- |
+| Pocket TTS on the processor, streaming | 1.48 to 1.59 s | 2.00 to 4.33 s |
+| Kokoro on a graphics card | 1.53 to 1.60 s | 2.14 to 2.69 s |
+| Kokoro on the processor | 2.10 s | 3.94 s |
+
+Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, which was 0.72 to 1.12 s across those runs. A person's own voice in a real room with the speakers on has not been measured. [How it was measured](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md#3-measured).
 
 ## Built-in voice commands
 
@@ -52,6 +63,10 @@ Voice is an input channel, not extra authority. A spoken request cannot elevate 
 ## Known limitations
 
 Recognition quality and response time depend on the microphone, room, platform speech service, selected model, and requested action. Neural voice cold-start time depends on the host; the worker temporarily uses model memory while active. The published response times come from synthetic questions with silent playback; a person's own voice in a real room with the speakers on has not been measured. Physical capture and audible output must be tested on each device.
+
+## Related pages
+
+For what a spoken yes can and cannot do when your hands are busy, read [hands-free computer control](https://www.helioxos.dev/accessibility-hands-free.md). To keep your words on your own computer, see [running a local model](https://www.helioxos.dev/local-ai-assistant.md). The [live companion](https://www.helioxos.dev/live-companion.md) uses the same microphone to catch slips, and [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md) explains the card.
 
 ## Verify the implementation
 

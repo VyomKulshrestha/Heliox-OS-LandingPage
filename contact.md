@@ -4,8 +4,7 @@ Heliox OS is an MIT-licensed open-source desktop-agent project maintained by Vyo
 
 ## Product questions and community support
 
-- [GitHub Discussions](https://github.com/VyomKulshrestha/Heliox-OS/discussions) for installation questions, product feedback, proposals, and public technical discussion.
-- [GitHub issues](https://github.com/VyomKulshrestha/Heliox-OS/issues) for reproducible defects and scoped feature requests. Search existing issues before opening a duplicate.
+- [GitHub issues](https://github.com/VyomKulshrestha/Heliox-OS/issues) for installation questions, product feedback, proposals, reproducible defects and feature requests. The [questions and answers](https://www.helioxos.dev/faq.md) and the [download page](https://www.helioxos.dev/download.md) cover installer warnings and setup problems. Search existing issues before opening a duplicate.
 - [Discord community](https://discord.gg/EcEtkBfXU) for informal community conversation. Do not post credentials, private logs, personal files, or vulnerability details.
 
 ## Security and privacy

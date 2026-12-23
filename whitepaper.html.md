@@ -25,7 +25,7 @@ A reviewer can stop a plan or ask for your approval. None can remove an approval
 ## What always asks, and what is refused
 
 - Asks every time: shell commands, scripts, code outside the isolating container, and any write into a place the system runs by itself, such as start-up folders, the task scheduler, shell profiles and LaunchAgents.
-- Spoken requests: a spoken "yes" approves nothing and a spoken "no" denies. Only a click or a typed confirmation in the window approves. Administrator steps, system schedules and local network addresses stay refused for spoken requests.
+- Spoken requests: a spoken "yes" approves nothing and a spoken "no" denies. You approve in the window, with a click or the keyboard, or with a thumbs-up in front of a visible card when camera gestures are on. Administrator steps, system schedules and local network addresses stay refused for spoken requests.
 - Background jobs and triggers may do only what whoever started or made them could do directly.
 - A password or token inside a web address is taken out and the request stops. A local network address is reached only when you asked for it, and the card names it.
 - Every task that ran actions leaves a signed receipt you can check.
@@ -53,3 +53,5 @@ Heliox is security-sensitive automation software, not a formally verified securi
 ## Reporting
 
 Report vulnerabilities privately at https://github.com/VyomKulshrestha/Heliox-OS/security/advisories/new. Do not disclose an unpatched vulnerability in a public issue.
+
+Related pages: [approval and undo in detail](https://www.helioxos.dev/ai-agent-approval-and-undo.md), [what a background job may do](https://www.helioxos.dev/autonomous-workflows.md), [why the installer shows a warning](https://www.helioxos.dev/download.md) and [what stays on your computer](https://www.helioxos.dev/privacy.html.md).

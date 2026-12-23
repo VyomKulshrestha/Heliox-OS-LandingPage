@@ -1,32 +1,69 @@
-# More ways to operate a computer.
+# Hands-free computer control, and where it still needs hands
 
-> Voice, gesture, gaze-region signals, keyboard shortcuts, and ordinary text can be combined so a user is not forced into a single input method.
+> You can ask Heliox OS for things by voice and move around with gestures. Risky steps then stop at a card that your voice cannot approve. Read this page before you rely on it.
 
-Status: **Research-grade accessibility support**
+Status: **Works with limits; not certified**
 
 ## What Heliox does
 
-- Supports voice commands for common desktop and browser workflows.
-- Provides opt-in gesture cursor control and coarse gaze-region input.
-- Preserves keyboard, pointer, and in-app stop controls when sensor features are enabled.
-- Allows features to coexist without one sensor silently disabling another.
-- Offers an opt-in, consented selection study inside Heliox's own window. Assistance co-adaptation can suggest larger targets, a confirm step, or a clarifying question within the person's explicit preferences.
-- Keeps study results labelled as simulated users only until the human study reports; the assistance changes presentation and cannot approve or execute actions.
+- Takes a spoken request for anything you could type, and answers out loud.
+- Runs steps that need no approval straight away, such as reading files, checking the system, reminders, timers and quick answers.
+- Lets you deny a card, stop a task or correct it by voice.
+- Moves the pointer with your index finger and clicks with a pinch, if you turn on gesture cursor control. An open palm leaves that mode.
+- Reads a coarse gaze region as a hint. Gaze cannot approve or start anything by itself.
+- Keeps the keyboard, the pointer and the Stop button working whichever input you use.
+
+## How do I approve a risky step without hands?
+
+You cannot do it by voice. In v0.17.0 a card can be answered in these ways:
+
+| Way | Approve | Deny | Conditions |
+| --- | --- | --- | --- |
+| Voice | No. A spoken "yes" approves nothing; Heliox points you to the card. | Yes. Say "no" or "deny". | Works for any pending card. |
+| Pointer | Yes | Yes | Click Approve or Deny in the window. |
+| Keyboard | Yes | Yes | Move to the button with Tab and press Enter or Space. Escape denies. |
+| Camera gesture | Yes: thumbs-up, or an open palm pushed toward the camera | Yes: thumbs-down, or a palm pulled back | Gestures must be turned on. To approve, the card must have been on screen in the Command tab for at least one second, and your hand must leave the camera's view and come back after the card appears. Only the ticked steps are approved. |
+
+A gesture answers a card raised by a spoken request in the same way as any other card. It needs a working camera and a hand you can raise and shape. Its accuracy has not been established across people, cameras and lighting. If you cannot use a pointer, a keyboard or those hand shapes, Heliox OS cannot be your whole solution: tasks with a risky step will stop at the card. Some requests are refused by voice outright: administrator steps, system schedules, writes the system would run by itself, and local network addresses.
+
+## Worked examples
+
+The sentences on the card are the ones v0.17.0 builds for these steps.
+
+### All by voice
+
+You ask: "What did I download today?"
+
+Heliox lists the files out loud. Nothing changes on the computer, so there is no card.
+
+### Stops at a card
+
+You ask: "Delete the drafts folder in launch."
+
+Heliox shows:
+
+- Delete the folder drafts in launch (14 files, 2.3 GB).
+
+Heliox reads the step aloud and ends with "Press Approve on the screen to go ahead." Saying "no" denies it. Saying "yes" does nothing.
 
 ## Typical flow
 
-1. Choose only the input modes that help.
-2. Calibrate device-dependent gesture or gaze behavior.
-3. Keep a non-sensor stop method available.
-4. Review results in the visible activity history.
+1. Turn on only the inputs that help you.
+2. Try a request that changes nothing first.
+3. Practise answering a card with the way you will really use.
+4. Keep a second way to stop: the keyboard, the pointer or another person.
 
 ## Safety boundary
 
-Camera and microphone features are off until enabled, and their signals do not grant action authority. Emergency stop and approval controls remain separate from learned signals.
+Camera and microphone features are off until you turn them on. Voice, gesture and gaze never raise what Heliox is allowed to do. An open palm or the word "stop" stops a task.
 
 ## Known limitations
 
-Heliox is not certified assistive technology and should not be the only control path for safety-critical use. Individual accessibility needs and hardware accuracy require human evaluation.
+Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker.
+
+## Related pages
+
+Next: [what you can say to Heliox](https://www.helioxos.dev/voice-control.md), [how gestures and gaze work](https://www.helioxos.dev/gesture-gaze-control.md), [what the approval card shows](https://www.helioxos.dev/ai-agent-approval-and-undo.md) and [what is refused](https://www.helioxos.dev/whitepaper.html.md). The [selection study](https://www.helioxos.dev/proof.html#coadaptation) has results from simulated people only.
 
 ## Verify the implementation
 

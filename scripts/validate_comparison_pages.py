@@ -15,8 +15,8 @@ def main() -> int:
         "index.html.md": (ROOT / "index.html.md").read_text(encoding="utf-8"),
         "sitemap.xml": (ROOT / "sitemap.xml").read_text(encoding="utf-8"),
     }
-    if len(PAGES) != 3:
-        errors.append("comparison registry must contain three pages")
+    if len(PAGES) != 4:
+        errors.append("comparison registry must contain four pages")
 
     for page in PAGES:
         slug = str(page["slug"])
@@ -41,7 +41,7 @@ def main() -> int:
                 errors.append(f"{name} does not discover {expected}")
 
     copilot = (ROOT / "heliox-vs-windows-copilot.md").read_text(encoding="utf-8")
-    if "getting-started page" not in copilot or "Windows Settings option" not in copilot:
+    if "Copilot Cowork" not in copilot or "Windows Settings" not in copilot:
         errors.append("Copilot comparison lost the feature-specific scope boundary")
     interpreter = (ROOT / "heliox-vs-open-interpreter.md").read_text(encoding="utf-8")
     if "current official repository" not in interpreter or "Apache-2.0" not in interpreter:

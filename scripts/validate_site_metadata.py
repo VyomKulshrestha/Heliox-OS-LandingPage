@@ -12,8 +12,10 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 try:
+    import site_links
     from generate_answer_pages import VERSION as ANSWER_VERSION, validate as validate_answer_pages
 except ModuleNotFoundError:  # imported as scripts.validate_site_metadata by the unit tests
+    from scripts import site_links
     from scripts.generate_answer_pages import VERSION as ANSWER_VERSION, validate as validate_answer_pages
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -369,7 +371,8 @@ def main() -> None:
         "application/problem+json",
         "120 requests per 60 seconds",
         "2025-11-25",
-        "does not claim a registry distribution",
+        "https://pypi.org/project/pilot-daemon/",
+        "There is no npm package",
         "#subdirectory=daemon",
     )
     for contract in required_developer_contracts:
@@ -454,6 +457,13 @@ def main() -> None:
         )
         for node in entries
     }
+    linked = set(site_links.paths())
+    for url in urls:
+        if urlsplit(url).path not in linked:
+            raise SystemExit(f"sitemap page is missing from the footer list: {url}")
+    for page in sorted(ROOT.glob("*.html")):
+        if page.read_text(encoding="utf-8").count(site_links.render()) != 1:
+            raise SystemExit(f"footer page list is missing or stale: {page.name} (run scripts/site_links.py)")
     titles = set()
     for url, modified in last_modified.items():
         parsed = urlsplit(url)

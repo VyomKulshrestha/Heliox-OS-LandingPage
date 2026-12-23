@@ -12,6 +12,48 @@ Status: **Implemented with bounded autonomy**
 - Limits a background job to what whoever started it could do directly. A trigger's stored steps obey whoever made the trigger, when it is made and at every fire.
 - Uses narration, proactive suggestions, and learned risk as advisory companion signals.
 
+## Worked examples
+
+The sentences on the card are the ones v0.17.0 builds for these steps.
+
+### Tell me when a file changes
+
+You ask: "Watch report.docx and tell me when it changes."
+
+Telling you something needs no approval, so there is no card. Heliox says it once each time the file changes.
+
+### Run a build when a file changes
+
+You ask: "When report.docx changes, run npm run build."
+
+Heliox shows:
+
+- Watch report.docx and run the command "npm run build" when it changes, without asking you each time.
+
+The card adds: "A step of this trigger is one Heliox always asks about; approving the trigger approves it for every fire." Read that line twice before you approve.
+
+### A nightly command
+
+You ask: "Every night at 2, add done to ran.log."
+
+Heliox shows:
+
+- Schedule nightly to add "done" to ran.log (0 2 * * *), without asking you each time.
+
+A system schedule always asks, and the card warns: "The system will run this command by itself on its schedule, outside Heliox, until the task is removed." A spoken request cannot create one.
+
+## What a job may do alone
+
+A background job may do only what whoever started it could do directly. By itself it may not run shell commands or scripts, write into start-up places, or read the screen, the clipboard or environment variables.
+
+## Jobs and restarts
+
+A job can be paused, resumed and cancelled. After a restart, an interrupted job does not carry on by itself; you decide.
+
+## Watching without acting
+
+"Tell me when Chrome closes" starts a watcher. It only looks, tells you once and gives up after a day.
+
 ## Typical flow
 
 1. State an outcome and relevant constraints.
@@ -26,6 +68,10 @@ Autonomy is bounded by source policy, credentials, permission tiers, approvals, 
 ## Known limitations
 
 Not every task can recover cleanly, and not every external effect is reversible. Model quality, provider latency, application support, and missing context can still cause a plan to fail.
+
+## Related pages
+
+Compare this with [scripts, macros and RPA](https://www.helioxos.dev/heliox-vs-traditional-automation.md) for work that never varies. See [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md) for the card, [what is refused](https://www.helioxos.dev/whitepaper.html.md) for the limits, and [browser and app control](https://www.helioxos.dev/browser-app-control.md) for the steps a job can take.
 
 ## Verify the implementation
 

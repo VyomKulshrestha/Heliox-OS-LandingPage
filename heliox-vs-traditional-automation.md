@@ -20,6 +20,8 @@ Last fact-checked: **2026-12-23**. Product capabilities and availability change;
 
 Use deterministic automation for stable high-volume procedures. Use Heliox for variable tasks that benefit from planning, explanation, and human interruption. You can also ask Heliox to run a script you already trust; shell commands and scripts ask every time.
 
+See also [background jobs and triggers in Heliox](https://www.helioxos.dev/autonomous-workflows.html), [browser and app control](https://www.helioxos.dev/browser-app-control.html), [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.html) and [other open-source agents](https://www.helioxos.dev/open-source-computer-use-agents.html).
+
 ## Sources
 
 - [Heliox capability catalog](https://www.helioxos.dev/capabilities.json)
