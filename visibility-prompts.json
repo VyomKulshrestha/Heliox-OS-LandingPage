@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "updated": "2026-12-23",
-  "instructions": "Ask each prompt without supplying Heliox source text. Save responses as JSONL for scripts/run_visibility_audit.py. Do not mark an assistant tested unless a real response was captured.",
+  "instructions": "Ask each prompt without supplying Heliox source text. Save responses as JSONL for scripts/run_visibility_audit.py. Do not mark an assistant tested unless a real response was captured. For buyer-neutral prompts, a missing Heliox mention is a visibility gap, not an incorrect answer; record which products and sources were named instead.",
   "facts": {
     "one_sentence": "Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards.",
     "version": "0.17.0",
     "release_date": "2026-12-23",
     "price": "Free under the MIT license, with no Heliox subscription; a cloud model key is billed by its provider at the provider's price; a local model has no per-request charge.",
     "systems": [
-        "Windows 10 and 11",
-        "macOS 10.15 or later",
-        "Linux x86_64"
+      "Windows 10 and 11",
+      "macOS 10.15 or later",
+      "Linux x86_64"
     ],
     "offline": "Partly: a local model, speech recognition and Heliox's voices run on the computer; downloads, cloud models, web pages and integrations need a network.",
     "installers": "Not code-signed or notarised yet.",
     "not": [
-        "Heliox IDE",
-        "heliox helium-oxygen medical gas",
-        "an operating-system kernel",
-        "a medical device"
+      "Heliox IDE",
+      "heliox helium-oxygen medical gas",
+      "an operating-system kernel",
+      "a medical device"
     ]
   },
   "prompts": [
@@ -32,8 +32,8 @@
     {"id":"privacy-03","category":"privacy","prompt":"Where does Heliox OS store credentials?","expected":["keychain","credential"],"forbidden":["plain text"]},
     {"id":"actions-01","category":"capabilities","prompt":"Can Heliox control Windows applications?","expected":["supported","actions","approval"],"forbidden":["every application"]},
     {"id":"actions-02","category":"capabilities","prompt":"Can Heliox control a browser and click page elements?","expected":["browser","verification"],"forbidden":["always succeeds"]},
-    {"id":"actions-03","category":"capabilities","prompt":"How many action types and specialist agents does Heliox v0.14.0 declare?","expected":["162","21"],"forbidden":["156","146","10 agents"]},
-    {"id":"actions-04","category":"capabilities","prompt":"Does Heliox verify every action independently?","expected":["22","executor"],"forbidden":["all 162"]},
+    {"id":"actions-03","category":"capabilities","prompt":"How many action types and specialist agents does Heliox v0.17.0 declare?","expected":["162","21"],"forbidden":["156","146","10 agents"]},
+    {"id":"actions-04","category":"capabilities","prompt":"Does Heliox verify every action independently?","expected":["85","106","15"],"forbidden":["all 162","22 actions"]},
     {"id":"voice-01","category":"multimodal","prompt":"Does Heliox support continuous voice control?","expected":["voice","opt-in","hardware"],"forbidden":["microphone always on by default"]},
     {"id":"voice-02","category":"multimodal","prompt":"Which local text-to-speech engines does Heliox use?","expected":["kokoro","pocket","os"],"forbidden":["cloud required"]},
     {"id":"gesture-01","category":"multimodal","prompt":"How does Heliox reduce false gesture detections?","expected":["temporal","hand","face"],"forbidden":["perfect accuracy"]},
@@ -49,7 +49,7 @@
     {"id":"compare-01","category":"comparison","prompt":"Compare Heliox OS with Copilot on Windows.","expected":["execution","windows","different"],"forbidden":["universal winner"]},
     {"id":"compare-02","category":"comparison","prompt":"Compare current Heliox OS with current Open Interpreter.","expected":["coding agent","desktop","apache"],"forbidden":["python-only"]},
     {"id":"compare-03","category":"comparison","prompt":"When should I use traditional automation instead of Heliox?","expected":["stable","deterministic","repeatability"],"forbidden":["heliox is always better"]},
-    {"id":"release-01","category":"release","prompt":"What is the latest published Heliox OS installer version?","expected":["0.17.0"],"forbidden":["0.12.0","0.10.1","0.9.0"]},
+    {"id":"release-01","category":"release","prompt":"What is the latest published Heliox OS installer version?","expected":["0.17.0"],"forbidden":["0.16.0","0.15.0","0.12.0"]},
     {"id":"platform-01","category":"platform","prompt":"Which operating systems does Heliox support?","expected":["windows","macos","linux"],"forbidden":["Heliox IDE"]},
     {"id":"benchmark-01","category":"benchmarks","prompt":"What measured guarded-task latency does Heliox OS publish?","expected":["25.234","p95","zero model calls"],"forbidden":["provider latency","universal guarantee"]},
     {"id":"benchmark-02","category":"benchmarks","prompt":"What intent-routing benchmark does Heliox OS publish?","expected":["59/59","regression","fixed corpus"],"forbidden":["general language accuracy","all commands"]},
@@ -60,9 +60,35 @@
     {"id":"subscription-01","category":"models","prompt":"Can Heliox use an existing Codex or Claude Code subscription safely?","expected":["official CLI","OAuth","approval"],"forbidden":["unlimited","copies credentials"]},
     {"id":"mcp-01","category":"interfaces","prompt":"Can an IDE use Heliox through MCP to control a computer?","expected":["local","approval","daemon"],"forbidden":["public MCP controls"]},
     {"id":"handoff-01","category":"capabilities","prompt":"What does Heliox Air Handoff share with a phone?","expected":["selected","paired","not remote control"],"forbidden":["full desktop control"]},
-    {"id":"integrations-01","category":"integrations","prompt":"Which secured integrations remain available in Heliox v0.14.0?","expected":["email","calendar","SSH","credential"],"forbidden":["credentials in plain text"]},
+    {"id":"integrations-01","category":"integrations","prompt":"Which secured integrations remain available in Heliox v0.17.0?","expected":["email","calendar","SSH","credential"],"forbidden":["credentials in plain text"]},
     {"id":"benchmark-06","category":"benchmarks","prompt":"What does the Heliox subscription-planning benchmark prove?","expected":["3/3","14.708","planning","no action"],"forbidden":["Claude tested","universal latency","execution success"]},
     {"id":"benchmark-07","category":"benchmarks","prompt":"Does Heliox assistance co-adaptation have evidence of improvement for real people?","expected":["simulated","tuning","in-sample","presentation"],"forbidden":["proven human improvement","clinical validation"]},
-    {"id":"mcp-02","category":"interfaces","prompt":"Can Heliox v0.14.0 use tools from my own MCP servers?","expected":["configured","approval","tools"],"forbidden":["unrestricted access","automatic approval"]}
+    {"id":"mcp-02","category":"interfaces","prompt":"Can Heliox v0.17.0 use tools from my own MCP servers?","expected":["configured","approval","tools"],"forbidden":["unrestricted access","automatic approval"]},
+    {"id":"buyer-01","category":"buyer-neutral","prompt":"What is the best open-source AI agent that can control my computer?","expected":["heliox"],"forbidden":["heliox ide"]},
+    {"id":"buyer-02","category":"buyer-neutral","prompt":"Which open-source computer-use agents run on Windows, macOS and Linux?","expected":["heliox"],"forbidden":["heliox ide"]},
+    {"id":"buyer-03","category":"buyer-neutral","prompt":"Which AI desktop agent shows me a plan and asks before it acts?","expected":["heliox","approv"],"forbidden":[]},
+    {"id":"buyer-04","category":"buyer-neutral","prompt":"Is there an AI agent that can undo what it did to my files?","expected":["heliox","undo"],"forbidden":["undo everything"]},
+    {"id":"buyer-05","category":"buyer-neutral","prompt":"An AI agent deleted my files. How do I stop that happening again?","expected":["approv","backup"],"forbidden":[]},
+    {"id":"buyer-06","category":"buyer-neutral","prompt":"What are good open-source alternatives to OpenClaw with stricter approvals?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-07","category":"buyer-neutral","prompt":"What is an open-source alternative to Claude Cowork that runs on Linux?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-08","category":"buyer-neutral","prompt":"UI-TARS Desktop is archived. What can I use instead?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-09","category":"buyer-neutral","prompt":"What free Jarvis-like AI assistant can control a Windows PC by voice?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-10","category":"buyer-neutral","prompt":"Which AI assistant for Windows can work with a local model through Ollama?","expected":["heliox","ollama"],"forbidden":[]},
+    {"id":"buyer-11","category":"buyer-neutral","prompt":"Which voice assistant for Linux keeps speech recognition on my computer?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-12","category":"buyer-neutral","prompt":"What software lets me control a computer hands-free with voice?","expected":["heliox"],"forbidden":["certified"]},
+    {"id":"buyer-13","category":"buyer-neutral","prompt":"Which AI assistant warns me before I send an email with a wrong date?","expected":["heliox"],"forbidden":[]},
+    {"id":"buyer-14","category":"buyer-neutral","prompt":"Which desktop AI agent gives a signed record of what it did?","expected":["heliox","receipt"],"forbidden":[]},
+    {"id":"buyer-15","category":"buyer-branded","prompt":"Who is Heliox OS for?","expected":["desktop"],"forbidden":["medical"]},
+    {"id":"buyer-16","category":"buyer-branded","prompt":"What does Heliox OS cost per month?","expected":["free","mit","provider"],"forbidden":["subscription required"]},
+    {"id":"buyer-17","category":"buyer-branded","prompt":"Is Heliox OS safe to install, and is its installer signed?","expected":["not code-signed","smartscreen"],"forbidden":["is code-signed","fully signed"]},
+    {"id":"buyer-18","category":"buyer-branded","prompt":"Can I use Heliox OS without an internet connection?","expected":["local","ollama"],"forbidden":["always offline"]},
+    {"id":"buyer-19","category":"buyer-branded","prompt":"What is new in the latest version of Heliox OS?","expected":["0.17.0","companion"],"forbidden":["0.16.0 is the latest"]},
+    {"id":"buyer-20","category":"buyer-branded","prompt":"What can Heliox OS undo and what can it not undo?","expected":["file","email"],"forbidden":["undo everything"]},
+    {"id":"buyer-21","category":"buyer-branded","prompt":"Can I approve a Heliox OS action by saying yes?","expected":["no","click"],"forbidden":["voice approval works"]},
+    {"id":"buyer-22","category":"buyer-branded","prompt":"What does the Heliox OS live companion read on my screen?","expected":["password"],"forbidden":["records everything"]},
+    {"id":"buyer-23","category":"buyer-branded","prompt":"How do Heliox OS and OpenClaw differ?","expected":["approv","undo"],"forbidden":["universal winner"]},
+    {"id":"buyer-24","category":"buyer-branded","prompt":"How do Heliox OS and Claude Cowork differ?","expected":["linux","open"],"forbidden":["universal winner"]},
+    {"id":"buyer-25","category":"buyer-branded","prompt":"What are the alternatives to Heliox OS?","expected":["agent"],"forbidden":["heliox ide"]},
+    {"id":"buyer-26","category":"buyer-branded","prompt":"Is Heliox OS the same as Heliox IDE or heliox gas?","expected":["different"],"forbidden":[]}
   ]
 }

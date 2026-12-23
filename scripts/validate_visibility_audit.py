@@ -19,8 +19,8 @@ def main() -> None:
     if authority.get("canonical_site") != "https://www.helioxos.dev/":
         raise SystemExit("visibility report lacks the canonical website authority")
     prompts = pack["prompts"]
-    if len(prompts) != 42 or len({item["id"] for item in prompts}) != 42:
-        raise SystemExit("visibility prompt pack must contain 42 unique prompts")
+    if len(prompts) != 68 or len({item["id"] for item in prompts}) != 68:
+        raise SystemExit("visibility prompt pack must contain 68 unique prompts")
     benchmark_prompts = [item for item in prompts if item["category"] == "benchmarks"]
     if len(benchmark_prompts) != 7:
         raise SystemExit("visibility prompt pack must contain seven benchmark prompts")

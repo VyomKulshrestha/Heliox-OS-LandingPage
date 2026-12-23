@@ -6,7 +6,7 @@
     "canonical_site": "https://www.helioxos.dev/",
     "note": "Assistant evaluations below are dated observations, not current product facts. Resolve conflicts against releases.json, capabilities.json, and proof.md."
   },
-  "prompt_count": 42,
+  "prompt_count": 68,
   "source_readiness": {
     "passed": true,
     "checks": [
