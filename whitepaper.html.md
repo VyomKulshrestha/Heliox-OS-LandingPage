@@ -1,6 +1,6 @@
 # Is Heliox OS safe?
 
-Version 1.2, 23 December 2026, for Heliox OS v0.17.0.
+Version 1.3, 25 December 2026, for Heliox OS v0.18.0.
 
 Heliox can change files, run code and control applications, so it shows the plan before anything runs and risky steps wait for you to press Approve. No software that acts on your computer is free of risk: read the approval card, keep backups, and do not run Heliox as administrator or root for ordinary work.
 
@@ -12,7 +12,7 @@ Each step gets a permission tier and a risk score in code. Three reviewers can t
 - a safety reviewer reads the plans the risk score marks as dangerous;
 - an optional local model, Gnomon, can ask for one more check.
 
-A reviewer can stop a plan or ask for your approval. None can remove an approval a step needs. The approval card says in one sentence what each step will do and marks it "Can undo" or "Can't undo".
+A reviewer can stop a plan or ask for your approval. None can remove an approval a step needs. The approval card says in one sentence what each step will do and marks it "Can undo" or "Can't undo". A step that cannot be done, such as one on a protected folder, is named on the card with the reason. Only the other steps run, and the receipt counts the ones left out as not done.
 
 ## Execution controls
 
@@ -27,10 +27,17 @@ A reviewer can stop a plan or ask for your approval. None can remove an approval
 - Asks every time: shell commands, scripts, code outside the isolating container, and any write into a place the system runs by itself, such as start-up folders, the task scheduler, shell profiles and LaunchAgents.
 - Spoken requests: a spoken "yes" approves nothing and a spoken "no" denies. You approve in the window, with a click or the keyboard, or with a thumbs-up in front of a visible card when camera gestures are on. Administrator steps, system schedules and local network addresses stay refused for spoken requests.
 - Background jobs and triggers may do only what whoever started or made them could do directly.
+- System schedules: a scheduled command is one program with its arguments, obeys the commands you blocked in Settings and is refused when it asks for administrator rights. A task Heliox does not recognise as its own is never replaced.
 - A password or token inside a web address is taken out and the request stops. A local network address is reached only when you asked for it, and the card names it.
 - Every task that ran actions leaves a signed receipt you can check.
 
-The rules are published in [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md).
+The rules are published in [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
+
+## What Heliox may read by itself
+
+You choose: "Every app except these", "Only these apps" or "None for now". A new install reads no app by itself before you answer. The choice is checked on every read, every change is recorded and shown in Settings, Your data, and a change that lets Heliox read more waits for your approval in the window. Password fields, password managers and what is in Heliox's own window are never read.
+
+Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place. Details: [privacy policy](https://www.helioxos.dev/privacy.html.md).
 
 ## Credential storage
 

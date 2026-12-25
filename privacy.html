@@ -105,7 +105,7 @@
             <div class="absolute -top-32 -right-32 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] pointer-events-none"></div>
             
             <h1 class="text-5xl md:text-6xl font-headline font-bold text-white mb-4 tracking-tight drop-shadow-lg relative z-10">Privacy Policy</h1>
-            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Effective Date: December 23, 2026</p>
+            <p class="text-primary font-mono text-sm tracking-widest uppercase mb-12 relative z-10 opacity-80 border-b border-white/10 pb-6">Effective Date: December 25, 2026</p>
             
             <div class="space-y-10 text-on-surface-variant text-lg leading-relaxed font-light relative z-10">
                 <section class="space-y-4">
@@ -122,30 +122,51 @@
                     <h2 class="text-2xl font-headline font-bold text-secondary">3. Hybrid Cloud Mode (Optional)</h2>
                     <p>Users can configure external model providers such as Anthropic Claude, OpenAI, Google Gemini, OpenRouter, or Meta. OpenRouter can route a request to the exact catalog model ID the user selects, including current DeepSeek IDs. Heliox can also invoke an officially authenticated Codex or Claude Code CLI as a text-only planning helper without reading or copying provider OAuth files. Prompt context still reaches the selected provider under its account, retention, quota, and privacy terms. When an external provider is selected:</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
-                        <li>Prompts and the context needed for the requested task are sent directly from the device to that provider. Depending on the feature, context can include user instructions, extracted screen text, screenshots, files, or action results.</li>
+                        <li>Prompts and the context needed for the requested task are sent directly from the device to that provider. Depending on the feature, context can include user instructions, the name and title of the window in front, extracted screen text, screenshots, files, or action results.</li>
                         <li>Heliox OS acts purely as a local interface client.</li>
                         <li>We do not intercept, store, log, or proxy your prompts or the responses through any central Heliox servers.</li>
                         <li>The provider's own privacy, retention, account, and billing terms apply.</li>
                     </ul>
                 </section>
                 
+                <section class="space-y-4" id="which-apps">
+                    <h2 class="text-2xl font-headline font-bold text-primary">4. Which Apps Heliox May Read by Itself</h2>
+                    <p>Setup asks "Which apps may Heliox read?" with nothing preselected. Settings, Live companion changes the answer.</p>
+                    <ul class="list-disc pl-6 space-y-2 text-white/70">
+                        <li>"Every app except these": Heliox may read any app in front, except the ones you list. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access.</li>
+                        <li>"Only these apps": Heliox reads nothing from an app that is not on your list.</li>
+                        <li>"None for now": Heliox reads no app by itself.</li>
+                    </ul>
+                    <p>On a new install Heliox reads no app by itself before you answer: not the name or title of the window in front, not the screen and not the clipboard. An install updated from an earlier version keeps "Every app except these", with the list it had.</p>
+                    <p>Reading means that Heliox looks by itself, every few seconds, at the name and title of the window in front. It also compares a small picture of the screen with the one before, to see that something changed; that picture is not saved or sent. The live companion, clipboard history and supervision are off until you turn them on. They also read the text in the field you are typing in, what you copy, or the text on the screen.</p>
+                    <p>Where it goes: once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place. The names of the last few apps in front go with it, as far as your choice allows them.</p>
+                    <ul class="list-disc pl-6 space-y-2 text-white/70">
+                        <li>Never read, whatever you answer: password fields, password managers and what is in Heliox's own window. Heliox also reads nothing from an app it cannot name.</li>
+                        <li>The choice is checked on every read. It holds for the live companion, screen awareness, the activity timeline, clipboard history, supervision, app reminders, focus heads-ups and what the model is told about the app in front.</li>
+                        <li>Every change is written to a record on your computer, shown in Settings, Your data, where you can export or clear it. A change that lets Heliox read more waits for your approval in the window.</li>
+                        <li>Choosing to read less deletes nothing. Names recorded earlier stay until you clear "Activity timeline" and "Apps and windows Heliox noted" in Your data.</li>
+                        <li>Heliox still does what you ask. "Close this window" and "what app am I in?" work after any answer, because it looks once, for that request alone. A step you ask for in an app is not governed by the choice, and a screenshot or screen reading you ask for shows whatever is on the screen.</li>
+                    </ul>
+                </section>
+
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">4. Telemetry and Analytics</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">5. Telemetry and Analytics</h2>
                     <p>The current release contains no first-party analytics or automatic crash-reporting service. Local logs and audit databases are created so users can inspect execution and diagnose failures; they remain on the device unless the user exports or shares them. Operating systems, model providers, integrations, package registries, and downloaded dependencies can have separate logging or telemetry policies outside Heliox's control.</p>
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">5. Credentials, Sensors, and Local Records</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">6. Credentials, Sensors, and Local Records</h2>
                     <p>API credentials are stored through the operating system credential service: Windows Credential Manager, macOS Keychain, or a Secret Service-compatible keyring on Linux. Heliox fails closed when secure credential storage is unavailable. Camera, microphone, gaze, gesture, screen-supervision, and neural-research features are opt-in and can create local runtime state or consented recordings as described by their controls. Users should review those controls before enabling an always-on sensor.</p>
                 </section>
                 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">6. Undo Copies, Task Receipts, and Your Day</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">7. Undo Copies, Task Receipts, and Your Day</h2>
                     <p>Since v0.15.0, Heliox keeps the following personal stores on the user's computer. None of them is sent to a Heliox server, and no model reads the activity timeline, task receipts, or undo history to answer questions about your day.</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
                         <li>Undo copies: before Heliox writes, moves, copies or deletes a file, replaces the clipboard, sets an environment variable, or changes the volume or brightness, it keeps what it needs to reverse that change. Copies are pruned after 7 days by default and when they pass 2048 MB. Clipboard text and earlier environment-variable values are kept in memory only and are gone after a restart.</li>
                         <li>Task receipts: an Ed25519-signed, hash-chained record of each task that ran actions. Parameters and outputs are stored only as SHA-256 hashes. The signing key is kept in the operating-system credential store, or in Heliox's private configuration folder where no credential store exists.</li>
-                        <li>Activity timeline (off by default): which app and window title were in front, and when. It never stores pixels or screen text, and it skips password managers and private or incognito windows. Data is deleted after 7 days by default. The daily brief and usage nudges, also off by default, read from it.</li>
+                        <li>Activity timeline (off by default): which app and window title were in front, and when, only for apps you let Heliox read. It never stores pixels or screen text, and it skips password managers and private or incognito windows. Data is deleted after 7 days by default. The daily brief and usage nudges, also off by default, read from it.</li>
+                        <li>Apps Heliox noted: the names of apps, without window titles, that suggestions are based on. "Apps and windows Heliox noted" in Your data clears them.</li>
                         <li>Notes, reminders, voice shortcuts, saved app setups (app names only, without window titles or file names), usage nudges, and quiet hours.</li>
                     </ul>
                     <p>Undo copies, receipts, and the timeline live in folders that Heliox actions may not read or change. Settings → Your data shows each store with its size and a Clear button, and &quot;forget my activity from the last hour&quot; removes that stretch of the timeline. Backups go to the Downloads folder and never include settings, the daemon token, API keys, the receipt signing key, or undo copies; the timeline is included only when the user ticks it.</p>
@@ -153,7 +174,7 @@
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">7. To-dos, Habits, Clipboard History, and Generated Passwords</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">8. To-dos, Habits, Clipboard History, and Generated Passwords</h2>
                     <p>Since v0.16.0, Heliox also keeps the following stores on the user's computer. None of them is sent to a Heliox server. Each appears in Settings → Your data with its size and a Clear button, and each is included in backups.</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
                         <li>To-do list: the things on your list, done or not.</li>
@@ -163,29 +184,30 @@
                         <li>App reminders: reminders that wait for an app or site to come to the front. Heliox compares the front app name and window title with the waiting reminders every ten seconds and records nothing.</li>
                         <li>Focus distractions: the apps or sites you asked to hear about during focus. The window in front is compared with that list and then forgotten; nothing is blocked or recorded.</li>
                     </ul>
-                    <p>Clipboard history is off by default. When turned on, it keeps the last 25 pieces of text you copied for up to eight hours, in memory only: it is never written to disk or included in a backup, and a restart or turning it off forgets it. Nothing is kept while a password manager or a private browsing window is in front, and text that looks like a password, API key, token, private key or card number is never kept, saved as a snippet or read aloud. On Windows, Heliox opens the clipboard only after the system reports a change.</p>
+                    <p>Clipboard history is off by default. When turned on, it keeps the last 25 pieces of text you copied for up to eight hours, in memory only: it is never written to disk or included in a backup, and a restart or turning it off forgets it. Nothing is kept while a password manager, a private browsing window or an app you do not let Heliox read is in front, and text that looks like a password, API key, token, private key or card number is never kept, saved as a snippet or read aloud. On Windows, Heliox opens the clipboard only after the system reports a change.</p>
                     <p>A generated password goes to the clipboard and nowhere else. It is not spoken, shown in the reply or chat, written to disk or kept in clipboard history.</p>
                     <p>Watchers, the computer health check, the file finder and focus heads-ups only read. Watchers look at process, battery, processor and Downloads-folder state, live in memory and give up after a day. The file finder reads folder listings and file dates in your own folders, skips the inside of code repositories and opens nothing.</p>
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">8. The Live Companion</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">9. The Live Companion</h2>
                     <p>The live companion is off until you turn it on. When on, it checks the text field you are typing in and what you say to Heliox, and shows a card when it notices a slip.</p>
                     <ul class="list-disc pl-6 space-y-2 text-white/70">
-                        <li>Password fields, Heliox's own window and the apps on the "Apps Heliox never reads" list are never read. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings.</li>
-                        <li>What it reads is not logged, stored or sent. A notification carries only the short piece of text it is about, with keys shortened.</li>
+                        <li>It reads only in the apps your choice covers, and never password fields, password managers or Heliox's own window.</li>
+                        <li>What it reads is not logged, stored or sent. The name and title of the window in front are separate and go with your requests, as described above. A notification carries only the short piece of text it is about, with keys shortened.</li>
+                        <li>With a model on this computer, the end of the field you are typing in can go to it with a question you ask Heliox. A cloud model gets only the app's name, unless you set <code>share_screen_text</code> to "on" in the settings file.</li>
                         <li>It keeps two things, both listed in Settings, Your data with a Clear button: a count of helpful and unwelcome corrections, and how long you pause while typing. Neither contains text.</li>
-                        <li>Reading the screen for errors is a separate setting, off by default.</li>
+                        <li>Reading the screen for errors is a separate setting, off by default. On Windows and macOS it covers only the window in front. On Linux with X11 it reads the screen only while every window on it is one Heliox may read, and not at all with "Only these apps". On Wayland the screen is not read.</li>
                     </ul>
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">9. Open Source Verifiability</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">10. Open Source Verifiability</h2>
                     <p>Because the core engine is open-source, you do not have to trust our words blindly. You can independently verify our data routing and privacy claims by reviewing the underlying Python code and execution nodes directly at our <a href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank" class="text-primary hover:text-white transition-colors underline decoration-primary/50 underline-offset-4">GitHub Repository</a>.</p>
                 </section>
 
                 <section class="space-y-4">
-                    <h2 class="text-2xl font-headline font-bold text-white">10. Contact Information</h2>
+                    <h2 class="text-2xl font-headline font-bold text-white">11. Contact Information</h2>
                     <p>For privacy-related inquiries, open-source feedback, or to discuss our cryptographic protocols, please reach out via email: <button onclick="navigator.clipboard.writeText('vyomkulshrestha2004@gmail.com'); const t = this; const o = t.innerText; t.innerText = 'Copied!'; setTimeout(() => t.innerText = o, 2000);" class="text-secondary hover:text-white transition-colors underline decoration-secondary/50 font-mono">vyo***@gmail.com</button>.</p>
                 </section>
             </div>
@@ -193,7 +215,7 @@
     </main>
     
     <!-- Footer -->
-    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20 mt-auto"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-17.html">What is new in 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
+    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20 mt-auto"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-18.html">What is new in 0.18</a></li><li><a href="/release-0-17.html">Release 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
         <div class="flex flex-col justify-center items-center px-12 max-w-7xl mx-auto gap-4">
             <div class="text-lg font-black text-[#00e1ff] font-['Space_Grotesk'] tracking-widest">
                 HELIOX OS
