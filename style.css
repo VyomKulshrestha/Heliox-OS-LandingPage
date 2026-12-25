@@ -926,7 +926,9 @@ main, footer { position: relative; z-index: 1; }
     letter-spacing: 0.22em;
 }
 
-.heliox-scroll-fallback__copy h2 {
+.heliox-scroll-fallback__copy .heliox-scroll-fallback__title {
+    max-width: none;
+    color: inherit;
     margin: 1.25rem 0;
     font: 600 clamp(2.6rem, 5vw, 4.8rem)/1 'Space Grotesk', sans-serif;
     letter-spacing: -0.045em;

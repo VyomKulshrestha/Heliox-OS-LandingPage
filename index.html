@@ -93,6 +93,7 @@
             "A choice of which apps Heliox may read by itself, with nothing read on a new install before the choice",
             "One question when a request fits several files, folders or triggers",
             "What a task has spent on model calls, and a limit per task",
+            "Local MCP server from the published package with uvx pilot-daemon mcp",
             "Independent checks after 85 of the 106 actions that change something",
             "Undo that names anything it could not put back",
             "Natural-language desktop automation",
@@ -196,7 +197,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=account_tree,arrow_back,arrow_right_alt,auto_awesome,back_hand,bolt,brightness_6,calculate,calendar_month,checklist,cloud,close,code,computer,content_paste,data_object,desktop_windows,devices,dns,download,extension,fact_check,favorite,fingerprint,folder,forward_to_inbox,front_hand,history,home,hub,info,inventory_2,key,labs,language,laptop,laptop_mac,laptop_windows,mail,manage_search,memory,menu,merge,mic,model_training,monitor_heart,monitoring,music_note,neurology,new_releases,notifications,open_in_new,play_circle,power_settings_new,psychology,receipt_long,record_voice_over,repeat,rss_feed,schedule,science,screenshot_monitor,search,settings,shield,speed,stop_circle,terminal,trending_up,undo,verified,visibility,volume_up,wb_sunny,web_asset,wifi&amp;display=block" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" /><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1&amp;icon_names=account_tree,arrow_back,arrow_right_alt,auto_awesome,back_hand,bolt,brightness_6,calculate,calendar_month,checklist,cloud,close,code,computer,content_paste,data_object,desktop_windows,devices,dns,download,extension,fact_check,favorite,fingerprint,folder,forward_to_inbox,front_hand,history,home,hub,info,inventory_2,key,labs,language,laptop,laptop_mac,laptop_windows,mail,manage_search,memory,menu,merge,mic,model_training,monitor_heart,monitoring,music_note,neurology,new_releases,notifications,open_in_new,play_circle,power_settings_new,psychology,receipt_long,record_voice_over,repeat,rss_feed,schedule,science,screenshot_monitor,search,settings,shield,speed,stop_circle,terminal,trending_up,undo,verified,visibility,volume_up,wb_sunny,web_asset,wifi&amp;display=block" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="style.css?v=28" />
+    <link rel="stylesheet" href="style.css?v=29" />
 </head>
 
 <body class="font-body text-on-background selection:bg-primary-container selection:text-on-primary-container">
@@ -209,7 +210,7 @@
         <div class="heliox-nav__inner">
             <a class="heliox-brand" href="#scroll-world" aria-label="Heliox OS home">
                 <span class="heliox-brand__mark" aria-hidden="true">
-                    <img src="logo.png" alt="Heliox OS logo" width="597" height="598" />
+                    <img src="assets/logo-nav.webp" alt="Heliox OS logo" width="96" height="96" />
                 </span>
                 <span class="heliox-brand__wordmark">
                     <strong>HELIOX OS</strong>
@@ -316,7 +317,7 @@
             <div class="heliox-scroll-fallback__shade"></div>
             <div class="heliox-scroll-fallback__copy">
                 <span>v0.18.0 / OPEN-SOURCE DESKTOP AGENT</span>
-                <h2>Tell Heliox what you want done on your computer.</h2>
+                <p class="heliox-scroll-fallback__title">Tell Heliox what you want done on your computer.</p>
                 <p>It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake. Free for Windows, macOS and Linux.</p>
             </div>
         </div>
@@ -387,7 +388,7 @@
         <section id="features" class="space-y-12">
             <div class="text-center space-y-4">
                 <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Type, talk or point</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto">Every way of asking goes through the same plan, checks and approvals.</p>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">Every way of asking goes through the same plan, checks and approvals. With the <a href="live-companion.html">live companion</a> on, Heliox points out a slip such as a wrong weekday or a pasted key before you send it.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1 -->
@@ -457,7 +458,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🧠</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Proactive Suggestions</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Proactive Suggestions</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Pattern-matches the apps you let Heliox read and surfaces visible, optional help before you ask. Accept/dismiss feedback tunes each pattern's timing and priority, and temporarily suppresses repeatedly rejected suggestions.</p>
                     </div>
@@ -465,7 +466,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🤝</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Interactive Execution Companion</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Interactive Execution Companion</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Independently reviews proposed plans, can warn, revise, or stop work that drifts from the request, accepts typed or spoken corrections while a task is running, and offers grounded next ideas after verified results.</p>
                     </div>
@@ -473,7 +474,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">⚡</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Background jobs</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Background jobs</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Longer tasks keep running while you do something else, and stop when you say so. They may not run shell commands or write to start-up places on their own.</p>
                     </div>
@@ -481,7 +482,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">👁️</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Live companion</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Live companion</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Off until you turn it on. It notices a wrong weekday, a wrong sum, a pasted key or a risky command and says so at your next pause. It reads only in the apps you allow, and never password fields or password managers.</p>
                     </div>
@@ -489,7 +490,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🎤</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Continuous Voice Listener</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Continuous Voice Listener</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Say "Hey Heliox" once and keep talking. Start speaking and Heliox stops mid-sentence to listen.</p>
                     </div>
@@ -497,7 +498,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🤚</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">30+ Hand Gestures & Air Drawing</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">30+ Hand Gestures & Air Drawing</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Static poses (Palm, Pinch) and motion gestures (Two-Finger Swipe) with kinematic smoothing. Opt-in 3D hand-geometry filtering via MediaPipe HandLandmarker and coarse gaze-tracking fusion; this is separate from the learned-risk world model.</p>
                     </div>
@@ -505,7 +506,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🖱️</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Gesture Cursor Control</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Gesture Cursor Control</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Point to move the real cursor, pinch to click. Opt in through Settings. Open palm always exits instantly. Off by default for safety.</p>
                     </div>
@@ -513,7 +514,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🎯</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Calibration</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Calibration</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">On-device continual-learning loop personalizes pinch/thumb thresholds and wake-word matching from implicit signals. The changes are bounded and can be reset.</p>
                     </div>
@@ -521,7 +522,7 @@
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
                         <div class="flex items-center gap-3">
                             <span class="text-lg">🌀</span>
-                            <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Arc Reactor UI & Ambient HUD</h4>
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Arc Reactor UI & Ambient HUD</h3>
                         </div>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Animated, immersive Tauri overlays responding contextually to system actions with real-time visual feedback and status indicators.</p>
                     </div>
@@ -547,7 +548,7 @@
                         <div class="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">monitor_heart</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-primary transition-colors">Cognitive HUD</h4>
+                        <h3 class="font-bold text-white group-hover:text-primary transition-colors">Cognitive HUD</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">Real-time attention/stress/load estimates mapped onto the Svelte UI.</p>
                 </div>
@@ -557,7 +558,7 @@
                         <div class="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-secondary transition-colors">Dynamic TTS Pacing</h4>
+                        <h3 class="font-bold text-white group-hover:text-secondary transition-colors">Dynamic TTS Pacing</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">JARVIS automatically slows voice generation during high cognitive-load tasks.</p>
                 </div>
@@ -567,7 +568,7 @@
                         <div class="w-8 h-8 rounded-lg bg-red-500/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-red-400 text-[18px]" style="font-variation-settings: 'FILL' 1;">shield</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-red-400 transition-colors">Stress-Aware Gate</h4>
+                        <h3 class="font-bold text-white group-hover:text-red-400 transition-colors">Stress-Aware Gate</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">High-risk actions evaluate cognitive stress first. If distracted, a 10-second auditory confirmation gate holds.</p>
                 </div>
@@ -577,7 +578,7 @@
                         <div class="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">fingerprint</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-primary transition-colors">Persona Fingerprint</h4>
+                        <h3 class="font-bold text-white group-hover:text-primary transition-colors">Persona Fingerprint</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">Subconscious background loop learns cognitive engagement patterns and encodes them to <code class="text-primary/70">persona.md</code>.</p>
                 </div>
@@ -587,7 +588,7 @@
                         <div class="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">notifications</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-secondary transition-colors">Smart Notifications</h4>
+                        <h3 class="font-bold text-white group-hover:text-secondary transition-colors">Smart Notifications</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">Notification pipeline buffers trivial alerts until a low-load resting state is detected.</p>
                 </div>
@@ -597,7 +598,7 @@
                         <div class="w-8 h-8 rounded-lg bg-tertiary/15 flex items-center justify-center">
                             <span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">speed</span>
                         </div>
-                        <h4 class="font-bold text-white group-hover:text-tertiary transition-colors">Bounded Confidence</h4>
+                        <h3 class="font-bold text-white group-hover:text-tertiary transition-colors">Bounded Confidence</h3>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">Attention and stress estimates report capped confidence from recent signal diversity. Heuristics may add caution but never grant authority.</p>
                 </div>
@@ -607,7 +608,7 @@
                         <div class="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center cog-pulse">
                             <span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
                         </div>
-                        <h4 class="font-bold text-white">JARVIS Intent Classifier</h4>
+                        <h3 class="font-bold text-white">JARVIS Intent Classifier</h3>
                         <span class="text-[10px] text-primary/60 uppercase font-label tracking-widest ml-auto">Fully Integrated</span>
                     </div>
                     <p class="text-sm text-on-surface-variant leading-relaxed">Native intent fusion classifying spoken commands against current workload intensity for context-aware execution routing.</p>
@@ -627,37 +628,37 @@
             <div class="grid grid-cols-1 md:grid-cols-7 gap-3">
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">01</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Gateway Hub</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Gateway Hub</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">LLM evaluates persistent memory context before reasoning</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-secondary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-secondary text-secondary flex items-center justify-center text-xs font-bold font-headline mx-auto">02</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Planner</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Planner</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">Converts natural language into structured multi-step action plan</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">03</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Orchestrator</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Orchestrator</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">Routes each action to 21 specialists across 20 source-scoped roles</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-secondary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-secondary text-secondary flex items-center justify-center text-xs font-bold font-headline mx-auto">04</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Specialists</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Specialists</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">21 domain specialists execute through reviewed OS, browser, and integration adapters</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">05</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Verifier</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Verifier</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">Checks the result independently after 85 of the 106 actions that change something</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-secondary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-secondary text-secondary flex items-center justify-center text-xs font-bold font-headline mx-auto">06</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Reflector</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-secondary transition-colors">Reflector</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">Self-improvement engine learns from successes and failures</p>
                 </div>
                 <div class="glass-panel ghost-border p-4 rounded-xl text-center space-y-2 hover:border-primary/40 transition-all group">
                     <div class="w-8 h-8 rounded-full border border-primary text-primary flex items-center justify-center text-xs font-bold font-headline mx-auto">07</div>
-                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Security</h4>
+                    <h3 class="text-sm font-bold text-white group-hover:text-primary transition-colors">Security</h3>
                     <p class="text-[10px] text-on-surface-variant leading-snug">Five permission tiers, approval cards and per-task undo</p>
                 </div>
             </div>
@@ -1008,7 +1009,7 @@
                             <span class="material-symbols-outlined text-blue-400 text-xl">cloud</span>
                         </div>
                         <div>
-                            <h4 class="font-bold text-white text-sm">weather</h4>
+                            <h3 class="font-bold text-white text-sm">weather</h3>
                             <span class="text-[10px] text-on-surface-variant uppercase font-label tracking-wider">Marketplace</span>
                         </div>
                     </div>
@@ -1020,7 +1021,7 @@
                             <span class="material-symbols-outlined text-green-400 text-xl">music_note</span>
                         </div>
                         <div>
-                            <h4 class="font-bold text-white text-sm">spotify-control</h4>
+                            <h3 class="font-bold text-white text-sm">spotify-control</h3>
                             <span class="text-[10px] text-on-surface-variant uppercase font-label tracking-wider">Marketplace</span>
                         </div>
                     </div>
@@ -1032,7 +1033,7 @@
                             <span class="material-symbols-outlined text-orange-400 text-xl">home</span>
                         </div>
                         <div>
-                            <h4 class="font-bold text-white text-sm">home-assistant</h4>
+                            <h3 class="font-bold text-white text-sm">home-assistant</h3>
                             <span class="text-[10px] text-on-surface-variant uppercase font-label tracking-wider">Marketplace</span>
                         </div>
                     </div>
@@ -1043,7 +1044,7 @@
                 <div class="flex items-start gap-4">
                     <span class="material-symbols-outlined text-primary text-2xl mt-1" style="font-variation-settings: 'FILL' 1;">verified</span>
                     <div class="space-y-2">
-                        <h4 class="font-bold text-white">Ed25519 Signature Verification</h4>
+                        <h3 class="font-bold text-white">Ed25519 Signature Verification</h3>
                         <p class="text-sm text-on-surface-variant leading-relaxed">Every plugin is signed. Unsigned, untrusted, or tampered packages are rejected before their manifest or code is loaded. Planner-triggered plugin actions route through the normal permission system.</p>
                     </div>
                 </div>
@@ -1081,70 +1082,70 @@
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">shield</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Five-Tier Permission System</h4>
+                            <h3 class="text-sm font-bold text-white">Five-Tier Permission System</h3>
                             <p class="text-xs text-on-surface-variant mt-1">From read-only to root. System changes and destructive steps wait for approval, and you can untick single steps.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">science</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Simulation Sandbox</h4>
+                            <h3 class="text-sm font-bold text-white">Simulation Sandbox</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Pre-execution impact reports for dangerous commands with risk assessment and reversibility tracking.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">psychology</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">LLM Safety Critic</h4>
+                            <h3 class="text-sm font-bold text-white">LLM Safety Critic</h3>
                             <p class="text-xs text-on-surface-variant mt-1">A second model reviews plans marked dangerous and answers on the approval card: Clear, Flagged or Stopped.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">model_training</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Learned Risk World Model</h4>
+                            <h3 class="text-sm font-bold text-white">Learned Risk World Model</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Bundled MLP predicts action impact from training samples. Can interrupt but never remove rule-based warnings.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">history</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Snapshot Rollback</h4>
+                            <h3 class="text-sm font-bold text-white">Snapshot Rollback</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Btrfs/Timeshift on Linux, Windows Restore Points. If backend unavailable, destructive action doesn't run.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">undo</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Per-Task Undo</h4>
+                            <h3 class="text-sm font-bold text-white">Per-Task Undo</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Restores only what Heliox recorded, re-checks each item first and leaves anything you changed since alone. It names what it could not put back. Computed in code, never by a model, and every undo needs your click.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Signed Task Receipts</h4>
+                            <h3 class="text-sm font-bold text-white">Signed Task Receipts</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Ed25519-signed, hash-chained record of each task that ran actions. Check an exported receipt anywhere with <code class="text-primary/60">python -m pilot.workflows.task_receipts verify</code>.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">record_voice_over</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Pocket TTS (Open-Source Voice)</h4>
+                            <h3 class="text-sm font-bold text-white">Pocket TTS (Open-Source Voice)</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Free, CPU-only local speech model with no API key and no cost. Falls back to platform TTS if not installed.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Mid-Flight Cancellation</h4>
+                            <h3 class="text-sm font-bold text-white">Mid-Flight Cancellation</h3>
                             <p class="text-xs text-on-surface-variant mt-1">Stop button genuinely kills in-flight subprocess (<code class="text-primary/60">proc.kill()</code>) instead of only stopping the next action.</p>
                         </div>
                     </div>
                     <div class="security-feature">
                         <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" style="font-variation-settings: 'FILL' 1;">key</span>
                         <div>
-                            <h4 class="text-sm font-bold text-white">Encrypted Key Storage</h4>
+                            <h3 class="text-sm font-bold text-white">Encrypted Key Storage</h3>
                             <p class="text-xs text-on-surface-variant mt-1">API keys stored via platform keyring (GNOME Keyring / Windows Credential Manager). Never logged or included in plans.</p>
                         </div>
                     </div>
@@ -1219,11 +1220,11 @@
             <div class="max-w-4xl space-y-4">
                 <p class="text-primary font-mono text-xs tracking-[0.22em] uppercase">Measured software evidence · 26 October 2026</p>
                 <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Benchmarks with boundaries.</h2>
-                <a href="https://olud.ai/tool/vyomkulshrestha-heliox-os.html" target="_blank" rel="noopener noreferrer"
+                <a href="https://olud.ai/project/vyomkulshrestha-heliox-os.html" target="_blank" rel="noopener noreferrer"
                     class="inline-flex w-fit rounded transition-transform hover:scale-105"
                     aria-label="View the Heliox OS listing on olud.ai">
                     <img src="https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os"
-                        alt="" width="202" height="20" loading="lazy" decoding="async" hidden
+                        alt="Heliox OS on olud.ai" width="202" height="20" loading="lazy" decoding="async" hidden
                         onload="this.hidden=false; this.nextElementSibling.hidden=true;"
                         onerror="this.hidden=true;" />
                     <span class="olud-badge-fallback">OLUD listing &middot; badge unavailable</span>
@@ -1618,7 +1619,7 @@
     </dialog>
 
     <!-- Footer -->
-    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-18.html">What is new in 0.18</a></li><li><a href="/release-0-17.html">Release 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
+    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-18.html">What is new in 0.18</a></li><li><a href="/release-0-17.html">Release 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/mcp-server-control-computer.html">MCP server</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/choose-which-apps-ai-can-read.html">Which apps it may read</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
         <div class="flex flex-col md:flex-row justify-between items-center px-8 md:px-12 max-w-7xl mx-auto gap-8">
             <div class="text-lg font-black text-[#00e1ff] font-headline tracking-widest">
                 HELIOX OS
