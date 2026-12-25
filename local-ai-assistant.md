@@ -2,23 +2,30 @@
 
 > Heliox OS is a Jarvis-style assistant you can type or talk to. With a model running on your own computer, your words, the conversation and your profile stay there. This page says what that covers and where it stops.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
 ## What stays on my computer?
 
-With a model on this computer, your words, the earlier turns of the conversation, your profile and the plan all stay on it. Speech recognition and Heliox's own voices also run on your computer.
+With a model on this computer, your words, the earlier turns of the conversation, your profile and the plan all stay on it. If you also set a cloud provider, a request the local model does not answer goes there. Speech recognition and Heliox's own voices always run on your computer.
 
 | Part | Model on this computer | Cloud model |
 | --- | --- | --- |
 | What you type or say | Stays | Sent to the provider you chose |
 | Earlier turns of the conversation | Stay | Sent |
 | Your profile | Stays | Your name and answer style go with each turn, and other lines when they bear on your words. You can turn this off. |
+| The name and title of the window in front | Stay | Sent with your request, once you have let Heliox read that app |
 | Speech recognition and Heliox's voices | On this computer | On this computer |
 | Logs, receipts and undo copies | On this computer | On this computer |
 
-Source: [what leaves the machine](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md).
+Source: [what leaves the machine](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/INTERACTION_MODEL.md).
+
+## Which apps may Heliox read by itself?
+
+You choose. Setup asks "Which apps may Heliox read?" with nothing preselected: "Every app except these", "Only these apps" or "None for now". On a new install Heliox reads no app by itself before you answer. Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place.
+
+After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. More: [privacy policy](https://www.helioxos.dev/privacy.html.md).
 
 ## Does an Ollama server on another machine count as local?
 

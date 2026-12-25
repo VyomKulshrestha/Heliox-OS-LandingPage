@@ -13,6 +13,9 @@ Status: **Implemented; hardware-dependent**
 - Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that you approve in the window, with a click or the keyboard, or with a thumbs-up when camera gestures are on.
 - Turns its own speech off with "Speak aloud" (Settings, Voice): everything stays on screen as text and no local voice is loaded.
 - Runs Pocket or Kokoro inference in a bounded worker process that is reused for a short speech burst, then exits so heavy model libraries are not retained by the control daemon.
+- Asks one question when your request fits several files, folders or triggers. You can say the answer, such as "the April one". It chooses and never approves a step.
+- Runs speech recognition in a process of its own. A crash there costs one sentence and does not end Heliox; after a second stop within a day it stays off, Heliox says so, and typing still works.
+- Speaks through WASAPI on Windows and goes on through the older MME interface when a device fails. Settings, Voice, "Sound output" lets you choose.
 - Handles built-in commands such as undo, reminders, timers, notes, focus, to-dos, watchers, habits, and quick answers right away, in code and without planning.
 
 ## How fast it answers
@@ -25,11 +28,11 @@ Time from your last word to the first sound of the answer. Measured on 24 Novemb
 | Kokoro on a graphics card | 1.53 to 1.60 s | 2.14 to 2.69 s |
 | Kokoro on the processor | 2.10 s | 3.94 s |
 
-Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, which was 0.72 to 1.12 s across those runs. A person's own voice in a real room with the speakers on has not been measured. [How it was measured](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md#3-measured).
+Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, which was 0.72 to 1.12 s across those runs. A person's own voice in a real room with the speakers on has not been measured. [How it was measured](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/INTERACTION_MODEL.md#3-measured).
 
 ## Built-in voice commands
 
-These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 added the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say "what can I say?" to open the command palette with every built-in command. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; the snapshot was taken with v0.16.0 and measures the control path, not speech recognition or voice latency.
+These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 added the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say "what can I say?" to open the command palette with every built-in command. App reminders, focus heads-ups, the activity timeline and clipboard history work only for apps you let Heliox read. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; the snapshot was taken with v0.16.0 and measures the control path, not speech recognition or voice latency.
 
 - Start and end the day: "good morning", "what's my day look like", "good night". The date, today's reminders, your list, habit streaks to keep, and a nearly full drive or low battery; at night, focus time, finished to-dos, and tomorrow's first reminder.
 - Undo: "undo that", "undo the last two tasks". Opens the undo preview; every undo still needs your click.

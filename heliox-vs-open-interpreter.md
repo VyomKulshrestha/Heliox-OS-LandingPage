@@ -8,7 +8,7 @@ Last fact-checked: **2026-12-23**. Product capabilities and availability change;
 
 | Criterion | Heliox OS | Open Interpreter |
 | --- | --- | --- |
-| Primary role | Desktop and browser tasks through 162 declared kinds of action (v0.17.0). 85 of the 106 actions that change something have an independent check afterwards; 15 more are checked when a plan declares a check and 6 rely on the executor result. | A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility. |
+| Primary role | Desktop and browser tasks through 162 declared kinds of action (v0.18.0). 85 of the 106 actions that change something have an independent check afterwards; 15 more are checked when a plan declares a check and 6 rely on the executor result. | A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility. |
 | Execution shape | A plan of typed steps, each with a permission tier. The approval card says what each step will do and whether it can be undone. Model-written code runs in an isolating container or asks first. | Commands inside native sandboxing plus MCP, skills, hooks, permissions, and computer-use QA tools. |
 | Interaction modes | A desktop window: text, spoken conversation, opt-in hand gestures and gaze, and an opt-in live companion. | A terminal interface, plus ACP-compatible editors. The README also describes a QA skill that operates web and native apps. |
 | Extensibility | Catch packs, skills, plugins from a reviewed marketplace, and tools from MCP servers you configure. | Shared AGENTS.md, .agents/skills, MCP, ACP, Codex exec protocol, and selectable harnesses. |

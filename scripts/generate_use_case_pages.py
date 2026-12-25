@@ -16,6 +16,7 @@ except ModuleNotFoundError:  # imported as a package by the unit tests
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
 SPEED_ROWS, SPEED_CONDITIONS = answers.SPEED_ROWS, answers.SPEED_CONDITIONS
+VERSION = answers.VERSION
 
 PAGES = [
     {
@@ -36,9 +37,12 @@ PAGES = [
             "Lets a spoken request ask for anything a typed one may. A step that voice alone may not run raises a card that you approve in the window, with a click or the keyboard, or with a thumbs-up when camera gestures are on.",
             "Turns its own speech off with \"Speak aloud\" (Settings, Voice): everything stays on screen as text and no local voice is loaded.",
             "Runs Pocket or Kokoro inference in a bounded worker process that is reused for a short speech burst, then exits so heavy model libraries are not retained by the control daemon.",
+            "Asks one question when your request fits several files, folders or triggers. You can say the answer, such as \"the April one\". It chooses and never approves a step.",
+            "Runs speech recognition in a process of its own. A crash there costs one sentence and does not end Heliox; after a second stop within a day it stays off, Heliox says so, and typing still works.",
+            "Speaks through WASAPI on Windows and goes on through the older MME interface when a device fails. Settings, Voice, \"Sound output\" lets you choose.",
             "Handles built-in commands such as undo, reminders, timers, notes, focus, to-dos, watchers, habits, and quick answers right away, in code and without planning.",
         ],
-        "commands_intro": "These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 added the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say \"what can I say?\" to open the command palette with every built-in command. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; the snapshot was taken with v0.16.0 and measures the control path, not speech recognition or voice latency.",
+        "commands_intro": "These work by voice or in chat as written. Undo, reminders, notes, focus, setups, and routines arrived in v0.15.0; v0.16.0 added the to-do list, watchers, repeating and app reminders, good morning and good night, habits, quick answers, file and computer questions, clipboard history, and snippets. Press Ctrl+K or say \"what can I say?\" to open the command palette with every built-in command. App reminders, focus heads-ups, the activity timeline and clipboard history work only for apps you let Heliox read. In the 26 October 2026 benchmark all 91 palette examples were handled in code with zero model calls and zero actions executed; the snapshot was taken with v0.16.0 and measures the control path, not speech recognition or voice latency.",
         "commands": [
             ("Start and end the day", ["good morning", "what's my day look like", "good night"], "The date, today's reminders, your list, habit streaks to keep, and a nearly full drive or low battery; at night, focus time, finished to-dos, and tomorrow's first reminder."),
             ("Undo", ["undo that", "undo the last two tasks"], "Opens the undo preview; every undo still needs your click."),
@@ -128,7 +132,7 @@ PAGES = [
         "slug": "accessibility-hands-free",
         "approval": {
             "title": "How do I approve a risky step without hands?",
-            "intro": "You cannot do it by voice. In v0.17.0 a card can be answered in these ways:",
+            "intro": f"You cannot do it by voice. In v{VERSION} a card can be answered in these ways:",
             "rows": [
                 [
                     "Way",
@@ -190,13 +194,14 @@ PAGES = [
             "Takes a spoken request for anything you could type, and answers out loud.",
             "Runs steps that need no approval straight away, such as reading files, checking the system, reminders, timers and quick answers.",
             "Lets you deny a card, stop a task or correct it by voice.",
+            "Lets you say which file you mean when a request fits several. That answer never approves a step.",
             "Moves the pointer with your index finger and clicks with a pinch, if you turn on gesture cursor control. An open palm leaves that mode.",
             "Reads a coarse gaze region as a hint. Gaze cannot approve or start anything by itself.",
             "Keeps the keyboard, the pointer and the Stop button working whichever input you use."
         ],
         "flow": ["Turn on only the inputs that help you.", "Try a request that changes nothing first.", "Practise answering a card with the way you will really use.", "Keep a second way to stop: the keyboard, the pointer or another person."],
         "safety": "Camera and microphone features are off until you turn them on. Voice, gesture and gaze never raise what Heliox is allowed to do. An open palm or the word \"stop\" stops a task.",
-        "limits": "Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker.",
+        "limits": "Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker. If it stops twice within a day it stays off until you press \"Try again\", so keep a second way to ask.",
         "status": "Works with limits; not certified",
     },
     {
@@ -269,18 +274,26 @@ PAGES = [
                 "result": "The card adds: \"A step of this trigger is one Heliox always asks about; approving the trigger approves it for every fire.\" Read that line twice before you approve."
             },
             {
-                "title": "A nightly command",
-                "ask": "Every night at 2, add done to ran.log.",
+                "title": "A daily command",
+                "ask": "Every day at 9, run backup.cmd --full.",
                 "card": [
-                    "Schedule nightly to add \"done\" to ran.log (0 2 * * *), without asking you each time."
+                    "Every day at 9:00, run backup.cmd --full, without asking you each time."
                 ],
-                "result": "A system schedule always asks, and the card warns: \"The system will run this command by itself on its schedule, outside Heliox, until the task is removed.\" A spoken request cannot create one."
+                "result": "A system schedule always asks, and the card warns: \"The system will run this command by itself on its schedule, in this computer's local time, outside Heliox, until the task is removed.\" A spoken request cannot create one."
             }
         ],
         "details": [
             [
                 "What a job may do alone",
                 "A background job may do only what whoever started it could do directly. By itself it may not run shell commands or scripts, write into start-up places, or read the screen, the clipboard or environment variables."
+            ],
+            [
+                "System schedules",
+                "A schedule means the same on Windows, macOS and Linux: once, every so many minutes or hours, every day, chosen weekdays or one day of the month. One the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file."
+            ],
+            [
+                "When a job is unsure or reaches a cost limit",
+                "Nobody is there to ask, so a job whose request fits several files stops before its first change and tells you why. A job that reaches the cost limit you set stops and says so."
             ],
             [
                 "Jobs and restarts",
@@ -419,7 +432,7 @@ PAGES = [
         ],
         "safety": "A subscription is model access, not action authority. Heliox does not import provider credentials, rejects provider tool activity, and never lets a model approve or execute its own proposal.",
         "limits": "Availability, eligible plans, models, latency, and quotas are provider-owned. The published benchmark covers one Codex CLI account and three fixed planning-only prompts; it does not establish Claude behavior, action execution, or unlimited use.",
-        "status": "Available in v0.17.0; provider-dependent",
+        "status": f"Available in v{VERSION}; provider-dependent",
     },
 ]
 
@@ -440,7 +453,7 @@ def render_markdown(page: dict[str, object]) -> str:
         item = page["approval"]
         extra += f"\n\n## {item['title']}\n\n{item['intro']}\n\n{answers.block_markdown(answers.table(item['rows']))}\n\n{item['after']}"
     if page.get("examples"):
-        extra += "\n\n## Worked examples\n\nThe sentences on the card are the ones v0.17.0 builds for these steps." + "".join(
+        extra += f"\n\n## Worked examples\n\nThe sentences on the card are the ones v{VERSION} builds for these steps." + "".join(
             f"\n\n### {item['title']}\n\nYou ask: \"{item['ask']}\"\n\n"
             + ("Heliox shows:\n\n" + "\n".join(f"- {line}" for line in item["card"]) + "\n\n" if item["card"] else "")
             + item["result"]
@@ -519,7 +532,7 @@ def render_html(page: dict[str, object]) -> str:
         )
         extra_cards += (
             '\n      <article class="card wide" id="examples"><h2>Worked examples</h2>'
-            f"<p>The sentences on the card are the ones v0.17.0 builds for these steps.</p>{examples}</article>"
+            f"<p>The sentences on the card are the ones v{VERSION} builds for these steps.</p>{examples}</article>"
         )
     if page.get("details"):
         extra_cards += "".join(

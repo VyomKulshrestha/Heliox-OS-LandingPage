@@ -26,6 +26,7 @@ export const MARKDOWN_ROUTES = new Map([
   ["/proof.html", "/proof.md"],
   ["/what-is-heliox-os.html", "/what-is-heliox-os.md"],
   ["/faq.html", "/faq.md"],
+  ["/release-0-18.html", "/release-0-18.md"],
   ["/release-0-17.html", "/release-0-17.md"],
   ["/ai-agent-approval-and-undo.html", "/ai-agent-approval-and-undo.md"],
   ["/download.html", "/download.md"],

@@ -1,8 +1,8 @@
 # Questions about Heliox OS
 
-> Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. These answers describe v0.17.0.
+> Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. These answers describe v0.18.0.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
@@ -46,13 +46,13 @@ Downloads and first-open warnings: [download page](https://www.helioxos.dev/down
 
 Because the installers are not code-signed or notarised yet. On Windows, SmartScreen shows "Windows protected your PC": choose More info, then Run anyway; with Smart App Control on, Windows 11 blocks the app. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.
 
-The installers are not code-signed or notarised yet. `SHA256SUMS.txt` and the build attestations on the release show that a file is the one the release workflow built; they are not a code signature. [How to check a download](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/RELEASE_SIGNING.md).
+The installers are not code-signed or notarised yet. `SHA256SUMS.txt` and the build attestations on the release show that a file is the one the release workflow built; they are not a code signature. [How to check a download](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/RELEASE_SIGNING.md).
 
 ## What does Heliox OS download on the first run?
 
 Nothing until you press "Set up Heliox". The screen lists each part with its size and source. The core takes about 450 MB on Windows, 430 MB on macOS and 530 MB on Linux once installed. A computer without Python 3.11 to 3.13 gets a private Python of about 110 to 160 MB, and the system's Python is left alone.
 
-Details per system: [FIRST_RUN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/FIRST_RUN.md).
+Details per system: [FIRST_RUN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/FIRST_RUN.md).
 
 ## Which AI models can Heliox OS use?
 
@@ -64,7 +64,7 @@ Heliox does not copy provider login files, and a subscription's quota and terms 
 
 Yes. It answers out loud and stops talking when you start. From your last word to the first sound of its answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn, measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model.
 
-To keep everything on screen as text, turn off "Speak aloud" in Settings, Voice. The per-voice table is on the [v0.17.0 page](https://www.helioxos.dev/release-0-17.html#conversation).
+To keep everything on screen as text, turn off "Speak aloud" in Settings, Voice. The per-voice table is on the [voice page](https://www.helioxos.dev/voice-control.html#response-time).
 
 ## Can a spoken "yes" approve a step in Heliox OS?
 
@@ -72,15 +72,35 @@ No. A spoken "yes" never approves anything, and a spoken "no" denies. A step tha
 
 ## What does the Heliox OS live companion read on my screen?
 
-The text field you are typing in and what you say to Heliox, and only after you turn it on. It looks for slips such as a weekday that does not match its date, a wrong sum, a pasted API key or a risky command, and tells you at your next pause. It never reads password fields, Heliox's own window or the apps on the "Apps Heliox never reads" list. Nothing it reads is logged, stored or sent.
+The text field you are typing in and what you say to Heliox, only after you turn it on and only in the apps you let Heliox read. It looks for slips such as a weekday that does not match its date, a wrong sum, a pasted API key or a risky command, and tells you at your next pause. It never reads password fields, password managers or Heliox's own window. What it reads is not logged, stored or sent. The name and title of the window in front are separate: they go with your requests to the model you chose, a cloud model included.
 
-The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access, and you can edit it in Settings. Say "be my live companion" to turn it on and "stop correcting me" to turn it off. More: [the live companion](https://www.helioxos.dev/live-companion.md).
+Say "be my live companion" to turn it on and "stop correcting me" to turn it off. More: [the live companion](https://www.helioxos.dev/live-companion.md).
+
+## Which apps can Heliox OS read by itself, and where does that go?
+
+You choose. Setup asks "Which apps may Heliox read?" with nothing preselected: "Every app except these", "Only these apps" or "None for now". On a new install Heliox reads no app by itself before you answer. Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place.
+
+After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. Every change of the choice is shown in Settings, Your data.
+
+Heliox still does what you ask. "Close this window" and "what app am I in?" work after any answer, because it looks once, for that request alone. A step you ask for in an app is not governed by the choice. You can change the choice in Settings, Live companion. More: [privacy policy](https://www.helioxos.dev/privacy.html.md).
+
+## What does Heliox OS do when my request fits several files?
+
+It asks one question and waits. When two to four files, folders or triggers fit equally well and a wrong pick would change something, Heliox asks which one you mean and does nothing until you answer. Your answer chooses a file and never approves a step.
+
+When nothing fits, the reply says what was looked for and where. A background job does not ask; it stops before its first change and tells you why. "Ask when unsure" in Settings, Security turns the question off.
+
+## Can I see what a Heliox OS task has cost and set a limit?
+
+Yes. The plan and approval cards show what the request has spent on model calls so far. With a cloud provider you can set a limit in dollars for one task or for every task, and at the limit the task pauses before its next model call until you answer in the window.
+
+A range appears once 5 earlier tasks like it have finished. More: [cost](https://www.helioxos.dev/cost.html#task-cost).
 
 ## What is new in the latest version of Heliox OS?
 
-Heliox OS v0.17.0 adds spoken conversation in real time, a live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do, a click in the window as the only approval for spoken requests, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, tighter limits on background jobs, a dark window, a "Speak aloud" switch and a first run that shows each download's size before it starts.
+Heliox OS v0.18.0 lets you choose which apps Heliox may read by itself, and a new install reads none before you choose. It asks one question when a request fits several files, folders or triggers, shows what a task has spent on model calls, and takes a limit per task. A dropped document that cannot be read says why, a crash in speech recognition no longer ends Heliox, speech on Windows goes through WASAPI, the screen is looked at less when nothing happens, system schedules work the same way on all three systems, and the approval card names a step that cannot be done.
 
-Full list: [what is new in 0.17](https://www.helioxos.dev/release-0-17.md).
+Full list: [what is new in 0.18](https://www.helioxos.dev/release-0-18.md).
 
 ## Can Heliox OS undo what it did?
 
@@ -98,7 +118,7 @@ Check one with `python -m pilot.workflows.task_receipts verify receipt.json`. Wh
 
 Only what whoever started it could do directly. A trigger's stored steps obey whoever made the trigger, both when it is made and every time it fires. Shell commands and scripts ask every time in ordinary use, and background jobs may not run them by themselves.
 
-The full rules: [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md).
+The full rules: [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
 
 ## Does Heliox OS collect telemetry, and where are my keys stored?
 
@@ -108,9 +128,9 @@ A cloud model or integration you configure receives the context its task needs, 
 
 ## Does Heliox OS record what I do on my computer?
 
-Only if you turn on the activity timeline, which is off by default. It records which app and window title were in front and when, never pixels or screen text, and skips password managers and private windows. It is deleted after 7 days by default.
+A history of your apps is kept only if you turn on the activity timeline, which is off by default. It records which app and window title were in front and when, only for apps you let Heliox read, never pixels or screen text, and skips password managers and private windows. It is deleted after 7 days by default.
 
-Clipboard history is also off by default and stays in memory only. Settings, Your data lists every store with its size and a Clear button.
+Separately, Heliox notes the names of apps, without window titles, for its suggestions. "Apps and windows Heliox noted" in Your data clears them. Clipboard history is also off by default and stays in memory only. Settings, Your data lists every store with its size and a Clear button.
 
 ## Can my phone run tasks on my computer through Heliox OS?
 
@@ -128,11 +148,11 @@ Not as a validated product. In software it works with synthetic and recorded EEG
 
 More: [neural research and its limits](https://www.helioxos.dev/neural-research.md).
 
-## How do I update from Heliox OS 0.16 to 0.17?
+## How do I update from Heliox OS 0.17 to 0.18?
 
-Install v0.17.0 for your system. When the app finds the 0.16.0 daemon it offers "Update Heliox", and "See what changes" lists every package that will change with its download size. The update is all or nothing: if it fails, the previous version is put back. Schedules, recordings and triggers made with 0.16 keep running.
+Install v0.18.0 for your system. When the app finds the 0.17.0 daemon it offers "Update Heliox", and "See what changes" lists every package that will change. If the update fails, the previous version is put back. Heliox goes on reading what it read before: "Every app except these", with the list you had.
 
-The window is now dark unless you chose light before. A trigger whose steps you never approved on a card runs with the narrowest scope, and Heliox tells you once how to bring it back. On macOS, Microphone, Accessibility and Screen Recording permissions may need to be turned off and on again. [All upgrade notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md).
+You can change that choice in Settings, Live companion. Scheduled tasks made earlier keep running. On macOS, Microphone, Accessibility and Screen Recording permissions may need to be turned off and on again. [All upgrade notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/releases/v0.18.0.md).
 
 ## Heliox OS stays offline or does not connect. What should I check?
 
@@ -145,6 +165,16 @@ Enter it again in Settings and confirm that the operating system's credential st
 ## The microphone or camera does not work in Heliox OS. What should I check?
 
 Give Heliox the operating-system permission, select the right device, and close other applications that are using it.
+
+## Heliox OS says speech recognition stopped working. What should I do?
+
+Press "Try again"; typing still works meanwhile. Speech recognition runs in a process of its own, so a crash there does not end Heliox. It is started again once, and a second stop within a day leaves it off.
+
+After a stop while it used the graphics card, recognition runs on the processor for 7 days.
+
+## Why can't Heliox OS read the document I dropped?
+
+The sentence above the message field names the file and the reason: a type it does not read, a password, damage, no text, too large or too slow to read. It reads Word documents (.docx), PDFs and plain text files, with up to 500,000 bytes of text.
 
 ## Heliox OS cannot find an installed application. What should I do?
 
@@ -164,7 +194,7 @@ It is a software feature, unrelated to heliox medical gas. [Evidence](https://ww
 
 The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.
 
-The full list is on the [v0.17.0 page](https://www.helioxos.dev/release-0-17.html#known-limits).
+The full list is on the [v0.18.0 page](https://www.helioxos.dev/release-0-18.html#known-limits).
 
 ## How do Heliox OS and OpenClaw differ?
 

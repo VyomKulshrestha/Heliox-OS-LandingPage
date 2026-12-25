@@ -1,8 +1,10 @@
-# What is new in Heliox OS 0.17
+# What was new in Heliox OS 0.17
 
 > Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. Version 0.17.0 lets you talk with it in real time and makes each approval card say what a step will do.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.17.0.
+
+This page describes v0.17.0. The current release is v0.18.0: [what is new in 0.18](https://www.helioxos.dev/release-0-18.md).
 
 ![Heliox OS approval card in dark mode. The strip shows Safety review: Flagged, World model: Stopped, Gnomon: Clear. Below it, step one copies a folder of 12,480 files and is marked Can undo; step two deletes a folder and is marked Can't undo. Deny is highlighted beside Approve & Execute.](https://www.helioxos.dev/assets/v0.17/approval-card.webp)
 
@@ -22,7 +24,7 @@ Time from your last word to the first sound of the answer. Measured on 24 Novemb
 | Kokoro on a graphics card | 1.53 to 1.60 s | 2.14 to 2.69 s |
 | Kokoro on the processor | 2.10 s | 3.94 s |
 
-Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, which was 0.72 to 1.12 s across those runs. A person's own voice in a real room with the speakers on has not been measured. [How it was measured](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md#3-measured).
+Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, which was 0.72 to 1.12 s across those runs. A person's own voice in a real room with the speakers on has not been measured. [How it was measured](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/INTERACTION_MODEL.md#3-measured).
 
 ## The live companion speaks up before you send a mistake
 
@@ -86,19 +88,11 @@ What automated tests prove on each system:
 - Windows: the installer installs silently, the environment is set up, the installed app starts its daemon and its page reaches it, and uninstalling removes the program. The setup button itself is not pressed in CI.
 - macOS: the release job checks that the app and the disk images are built.
 
-## Download and install
+## Current release and downloads
 
-File links, sizes and checksums are on the [download page](https://www.helioxos.dev/download.md).
+[What is new in 0.18](https://www.helioxos.dev/release-0-18.md) and the [download page](https://www.helioxos.dev/download.md) have the current installers.
 
-| System | Download | What the system shows, and what to do |
-| --- | --- | --- |
-| Windows 10 and 11 | `Heliox-OS_0.17.0_x64-setup.exe` (recommended) or the `.msi` | SmartScreen shows "Windows protected your PC": choose More info, then Run anyway. The install prompt says "Publisher: Unknown". Windows 11 with Smart App Control on blocks the app. |
-| macOS 10.15 or later | `Heliox-OS_0.17.0_aarch64.dmg` (Apple Silicon) or `Heliox-OS_0.17.0_x64.dmg` (Intel) | Drag Heliox-OS to Applications. On macOS 15 and later the first open says Apple could not verify the app: open System Settings, Privacy & Security, and press Open Anyway. |
-| Linux (x86_64) | `Heliox-OS_0.17.0_amd64.deb`, `Heliox-OS-0.17.0-1.x86_64.rpm` or `Heliox-OS_0.17.0_amd64.AppImage` | `sudo apt install ./Heliox-OS_0.17.0_amd64.deb`, or `sudo dnf install ./Heliox-OS-0.17.0-1.x86_64.rpm`, or make the AppImage executable and run it. These files are not signed. |
-
-The installers are not code-signed or notarised yet. `SHA256SUMS.txt` and the build attestations on the release show that a file is the one the release workflow built; they are not a code signature. [How to check a download](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/RELEASE_SIGNING.md).
-
-[All files for v0.17.0](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0).
+[All files for v0.17.0](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0) stay on GitHub.
 
 ## Upgrading from 0.16
 
@@ -112,7 +106,7 @@ The installers are not code-signed or notarised yet. `SHA256SUMS.txt` and the bu
 ## Known limits
 
 - The installers are not code-signed or notarised yet, so Windows and macOS warn before the first open.
-- Not built yet: a cost estimate shown before a task runs, one clarifying question in the middle of a run instead of guessing, a consent record and an "only these apps" mode for the live companion, and faster speech output on Windows. The order is in the [roadmap](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/ROADMAP.md).
+- Not built in this version: a cost estimate shown before a task runs, one clarifying question in the middle of a run instead of guessing, a consent record and an "only these apps" mode for the live companion, and faster speech output on Windows. The order is in the [roadmap](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/ROADMAP.md).
 - The published response times come from synthetic questions with silent playback. A person's own voice in a real room with the speakers on has not been measured.
 - Automated tests do not prove the camera, microphone, speakers, EEG or human accuracy. The app's own setup screen is driven in CI only on Linux; on Windows and macOS it has not been run end to end through its window.
 - 6 of the 106 actions that change something rely on the executor's result without an independent check.

@@ -2,7 +2,7 @@
 
 > Heliox publishes this page. Both products carry out tasks on your own computer. Claude Cowork's computer use is part of Anthropic's paid Claude plans on macOS and Windows. Heliox OS is a free, open-source app that also runs on Linux and works with the model you choose.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
@@ -10,14 +10,14 @@ Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It
 
 The Claude column comes from one article, [Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork), read on 23 December 2026. "Not mentioned" means that article does not say, not that the feature is missing.
 
-| Question | Heliox OS v0.17.0 | Claude Cowork computer use |
+| Question | Heliox OS v0.18.0 | Claude Cowork computer use |
 | --- | --- | --- |
 | Systems | Windows 10 and 11, macOS 10.15 or later, Linux x86_64 | macOS and Windows, in the Claude Desktop app. Linux is not mentioned in this article. |
 | Who can use it | Anyone; no account with Heliox | Pro, Max and Ultra plans. In beta on Team and Enterprise plans once an owner turns it on. |
 | Price | The software is free. A model provider may charge you. | Needs one of those plans. This article gives no prices. |
 | Models | Your own key for OpenAI, Gemini, Claude, OpenRouter or Meta; an existing Codex or Claude subscription through the official command-line tool; or a local model | Claude |
 | Asking first | Per step. Risky steps wait for you, and the card says what each step will do. | Per app. Claude asks before it uses each app; an approval ends after 2 hours without use or 24 hours at most. Claude is also trained to check with you about actions your request does not clearly cover. |
-| Apps it will not control | None by name. Each step follows its permission tier instead. | Some apps are off limits by default. Browsers and many trading apps can be seen but not clicked. You can block more apps. |
+| Apps it will not control | None by name. Each step follows its permission tier instead. Which apps it may read by itself is your choice, and a new install reads none before you choose. | Some apps are off limits by default. Browsers and many trading apps can be seen but not clicked. You can block more apps. |
 | Undo | Recorded file, clipboard, environment-variable, volume and brightness changes. Never emails, web forms or shell commands. | Not mentioned in this article. It says Cowork's deletion protection does not cover computer use. |
 | Working in the background | Background jobs, limited to what whoever started them could do directly. | On macOS 15 or later, works in background windows without taking your pointer. |
 | Source code | [Public, MIT license](https://github.com/VyomKulshrestha/Heliox-OS) | Not mentioned in this article |
@@ -52,4 +52,4 @@ Details: [using an existing AI subscription](https://www.helioxos.dev/subscripti
 
 Heliox is a small project: 70 GitHub stars on 23 December 2026. Its installers are not code-signed yet, so Windows and macOS warn when you open them, and Windows 11 with Smart App Control on blocks the app.
 
-See [what each system shows](https://www.helioxos.dev/download.md), [what Heliox can and cannot undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md) and [the known limits](https://www.helioxos.dev/release-0-17.html#known-limits).
+See [what each system shows](https://www.helioxos.dev/download.md), [what Heliox can and cannot undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md) and [the known limits](https://www.helioxos.dev/release-0-18.html#known-limits).

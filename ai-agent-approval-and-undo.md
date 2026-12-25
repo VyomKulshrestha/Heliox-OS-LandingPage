@@ -2,7 +2,7 @@
 
 > An agent that can delete files should show you the step first, wait for your answer, and tell you which changes can be put back. The first part of this page works for any agent. The second says exactly what Heliox OS does.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
@@ -29,12 +29,14 @@ The ones for steps you could not take back: deleting, overwriting, running comma
 
 It shows your request, then one sentence per step built in code from what the step will really do, each marked "Can undo" or "Can't undo". You can untick single steps and run the rest.
 
-Sentences v0.17.0 builds for real steps:
+Sentences v0.18.0 builds for real steps:
 
 - "Delete the folder drafts in launch (14 files, 2.3 GB)."
 - "Replace report.docx in Documents (it exists; 48 KB)."
 - "Close Notepad (unsaved work would be lost)."
 - "Run this command: git clean -fdx. I can't tell in advance what it changes."
+
+The card also shows what the request has spent on model calls so far, and names any step that cannot be done, with the reason. Only the other steps run, and the receipt counts the ones left out as not done.
 
 Up to three reviewers answer on the same card: Clear, Flagged, Stopped or Did not run. If one stopped the plan, Deny is the highlighted button.
 
@@ -48,7 +50,13 @@ Shell commands, scripts and code outside its isolating container ask every time,
 
 Creating, writing, copying and moving files in your own folders does not ask by default. Those are the changes undo is there for. Deleting always asks.
 
-System changes and destructive steps wait for approval too. The rules are in [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md), and the permission of every action is in [capabilities.json](https://www.helioxos.dev/capabilities.json).
+System changes and destructive steps wait for approval too. The rules are in [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md), and the permission of every action is in [capabilities.json](https://www.helioxos.dev/capabilities.json).
+
+## What if my request fits more than one file?
+
+An agent should ask, because a guess can change the wrong file. When two to four files, folders or triggers fit equally well and a wrong pick would change something, Heliox OS asks which one you mean and does nothing until you answer.
+
+For example: "Which report do you mean, report-march.docx or report-april.docx?" Your answer chooses and never approves; the plan still gets its card.
 
 ## What can Heliox OS undo, and what can it not undo?
 
@@ -63,7 +71,7 @@ It can put back files it wrote, moved, copied or deleted, the clipboard, environ
 | Asking first | Undo shows what it will put back and waits for your approval. It names anything it could not put back. |
 | Who decides | Undo is worked out in code from what Heliox recorded, never by a model. |
 
-The limits are defaults you can change. Source: [per-task undo](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md).
+The limits are defaults you can change. Source: [per-task undo](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
 
 ## How do I check afterwards what an agent did?
 

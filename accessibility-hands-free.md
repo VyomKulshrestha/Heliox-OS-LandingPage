@@ -9,13 +9,14 @@ Status: **Works with limits; not certified**
 - Takes a spoken request for anything you could type, and answers out loud.
 - Runs steps that need no approval straight away, such as reading files, checking the system, reminders, timers and quick answers.
 - Lets you deny a card, stop a task or correct it by voice.
+- Lets you say which file you mean when a request fits several. That answer never approves a step.
 - Moves the pointer with your index finger and clicks with a pinch, if you turn on gesture cursor control. An open palm leaves that mode.
 - Reads a coarse gaze region as a hint. Gaze cannot approve or start anything by itself.
 - Keeps the keyboard, the pointer and the Stop button working whichever input you use.
 
 ## How do I approve a risky step without hands?
 
-You cannot do it by voice. In v0.17.0 a card can be answered in these ways:
+You cannot do it by voice. In v0.18.0 a card can be answered in these ways:
 
 | Way | Approve | Deny | Conditions |
 | --- | --- | --- | --- |
@@ -28,7 +29,7 @@ A gesture answers a card raised by a spoken request in the same way as any other
 
 ## Worked examples
 
-The sentences on the card are the ones v0.17.0 builds for these steps.
+The sentences on the card are the ones v0.18.0 builds for these steps.
 
 ### All by voice
 
@@ -59,7 +60,7 @@ Camera and microphone features are off until you turn them on. Voice, gesture an
 
 ## Known limitations
 
-Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker.
+Heliox OS is not certified assistive technology and has not been tested with people who depend on it. Do not make it your only way to use a computer, and do not use it where a mistake could hurt someone. Speech recognition depends on the microphone, the room and the speaker. If it stops twice within a day it stays off until you press "Try again", so keep a second way to ask.
 
 ## Related pages
 

@@ -2,7 +2,7 @@
 
 > Heliox publishes this page, and Heliox OS is the smallest project on it. The table says what each project's own README or documentation said on 23 December 2026. It gives no scores.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
@@ -32,7 +32,7 @@ Agent S, OpenClaw, OpenAdapt and Heliox OS each document some form of approval. 
 | Cua | Not mentioned for the driver in the README | Not mentioned in the README | [README](https://github.com/trycua/cua#readme) |
 | Agent S | Yes: "This Mac" works with approvals for actions; a sandbox runs tools in a Linux virtual machine | Not mentioned in the README | [README](https://github.com/simular-ai/Agent-S#readme) |
 | OpenAdapt | Uncertain writes pause for a person to review | Not mentioned in the README; it signs a receipt for each write | [README](https://github.com/OpenAdaptAI/OpenAdapt#readme) |
-| Heliox OS | Yes, per step, with one sentence saying what each step will do | Recorded file, clipboard, environment-variable, volume and brightness changes; never emails, web forms or commands | [README](https://github.com/VyomKulshrestha/Heliox-OS#readme), [v0.17.0 notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md) |
+| Heliox OS | Yes, per step, with one sentence saying what each step will do | Recorded file, clipboard, environment-variable, volume and brightness changes; never emails, web forms or commands | [README](https://github.com/VyomKulshrestha/Heliox-OS#readme), [v0.18.0 notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/releases/v0.18.0.md) |
 
 ## UI-TARS Desktop is archived. What can I use instead?
 

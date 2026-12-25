@@ -14,7 +14,8 @@ except ModuleNotFoundError:  # imported as a package by the unit tests
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.helioxos.dev"
-VERIFIED = "2026-12-23"
+VERIFIED = "2026-12-23"  # when the other products' pages were read
+UPDATED = {"heliox-vs-open-interpreter": "2026-12-25", "heliox-vs-openclaw": "2026-12-25"}  # Heliox column changed since
 
 PAGES = [
     {
@@ -67,6 +68,7 @@ PAGES = [
             ("Where you talk to it", "Its own window, by typing or by voice. A paired phone can send a request that waits for Run on the computer.", "Discord, iMessage, Slack, Teams, Telegram, WhatsApp and more than 20 others, plus apps for macOS, iOS, Android, Windows and Linux."),
             ("Asking before a command", "Shell commands, scripts and unisolated code ask every time, whatever the settings say.", "Set by policy. On gateway and node hosts, exec security defaults to full and ask defaults to off. Modes named ask, auto, allowlist and deny are available, and the documentation recommends auto for coding agents."),
             ("Isolation", "Code a model writes runs without a card only in an isolating container; otherwise it asks or is refused.", "Tools run on the host for the main session unless you configure sandboxing, which is off by default."),
+            ("What it reads by itself", "You choose: every app except your list, only the apps on your list, or none for now. A new install reads none before you choose.", "Not checked."),
             ("Undo", "Recorded file, clipboard, environment-variable, volume and brightness changes. Emails, web forms and shell commands can never be undone.", "Not mentioned in the pages read. The approvals page notes that an approved command can still change files."),
             ("Record of what ran", "A signed receipt for every task that ran actions.", "Not checked."),
             ("Models", "Your own key, an existing Codex or Claude subscription, or a local model.", "Hosted and local models, and agent harnesses such as Claude and Codex, as plugins."),
@@ -90,7 +92,7 @@ PAGES = [
             ("OpenClaw: exec approvals", "https://docs.openclaw.ai/tools/exec-approvals"),
             ("OpenClaw: permission modes", "https://docs.openclaw.ai/tools/permission-modes"),
             ("OpenClaw: sandboxing", "https://docs.openclaw.ai/gateway/sandboxing"),
-            ("Heliox security design", "https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md"),
+            ("Heliox security design", "https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
         ],
     },
@@ -102,7 +104,7 @@ PAGES = [
         "meta_title": "Heliox OS vs Open Interpreter | Honest agent comparison",
         "meta_description": "Open Interpreter is a terminal coding agent for low-cost models. Heliox OS is a desktop app that shows a plan, asks before risky steps and can undo changes.",
         "rows": [
-            ("Primary role", "Desktop and browser tasks through 162 declared kinds of action (v0.17.0). 85 of the 106 actions that change something have an independent check afterwards; 15 more are checked when a plan declares a check and 6 rely on the executor result.", "A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility."),
+            ("Primary role", "Desktop and browser tasks through 162 declared kinds of action (v0.18.0). 85 of the 106 actions that change something have an independent check afterwards; 15 more are checked when a plan declares a check and 6 rely on the executor result.", "A coding agent optimized for low-cost models, harness switching, exec, tools, and editor/client compatibility."),
             ("Execution shape", "A plan of typed steps, each with a permission tier. The approval card says what each step will do and whether it can be undone. Model-written code runs in an isolating container or asks first.", "Commands inside native sandboxing plus MCP, skills, hooks, permissions, and computer-use QA tools."),
             ("Interaction modes", "A desktop window: text, spoken conversation, opt-in hand gestures and gaze, and an opt-in live companion.", "A terminal interface, plus ACP-compatible editors. The README also describes a QA skill that operates web and native apps."),
             ("Extensibility", "Catch packs, skills, plugins from a reviewed marketplace, and tools from MCP servers you configure.", "Shared AGENTS.md, .agents/skills, MCP, ACP, Codex exec protocol, and selectable harnesses."),
@@ -203,7 +205,7 @@ def render_html(page: dict[str, object]) -> str:
             "@type": "WebPage",
             "name": page["title"],
             "description": page["lede"],
-            "dateModified": VERIFIED,
+            "dateModified": UPDATED.get(str(page["slug"]), VERIFIED),
             "url": f"{SITE}/{slug}.html",
             "isPartOf": {"@type": "WebSite", "name": "Heliox OS", "url": f"{SITE}/"},
             "about": {"@id": f"{SITE}/#software"},

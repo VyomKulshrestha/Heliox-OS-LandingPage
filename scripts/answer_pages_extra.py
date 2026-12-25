@@ -7,6 +7,29 @@ from __future__ import annotations
 
 CHECKED = "23 December 2026"
 
+# Installer sizes as the release page lists them, by file ending. Empty until the files are published; the Files table
+# then has no Size column. Fill in, for example, {"x64-setup.exe": "37 MB", ...} and run generate_answer_pages.py.
+SIZES: dict[str, str] = {}
+
+
+FILES = [
+    ("Windows 10 and 11 (recommended)", "_x64-setup.exe"),
+    ("Windows 10 and 11 (.msi)", "_x64_en-US.msi"),
+    ("macOS 10.15 or later, Apple Silicon", "_aarch64.dmg"),
+    ("macOS 10.15 or later, Intel", "_x64.dmg"),
+    ("Ubuntu and Debian, x86_64", "_amd64.deb"),
+    ("Fedora, x86_64", "-1.x86_64.rpm"),
+    ("Other Linux, x86_64", "_amd64.AppImage"),
+]
+
+
+def file_rows(g) -> list[tuple]:
+    rows = [("System", "File", "Size")]
+    for system, ending in FILES:
+        name = f"Heliox-OS{'-' if ending.endswith('.rpm') else '_'}{g.VERSION}{ending}"
+        rows.append((system, f"[{name}]({g.REPO}/releases/download/v{g.VERSION}/{name})", SIZES.get(ending.lstrip("_"), "")))
+    return rows if SIZES else [row[:2] for row in rows]
+
 
 def build(g) -> list[dict]:
     """``g`` is the generate_answer_pages module, so both files share one set of facts."""
@@ -41,11 +64,12 @@ def build(g) -> list[dict]:
                  faq=True, id="which-approvals"),
             card("What does a Heliox OS approval card say?",
                  "It shows your request, then one sentence per step built in code from what the step will really do, each marked \"Can undo\" or \"Can't undo\". You can untick single steps and run the rest.",
-                 "Sentences v0.17.0 builds for real steps:",
+                 f"Sentences v{g.VERSION} builds for real steps:",
                  ["\"Delete the folder drafts in launch (14 files, 2.3 GB).\"",
                   "\"Replace report.docx in Documents (it exists; 48 KB).\"",
                   "\"Close Notepad (unsaved work would be lost).\"",
                   "\"Run this command: git clean -fdx. I can't tell in advance what it changes.\""],
+                 "The card also shows what the request has spent on model calls so far, and names any step that cannot be done, with the reason. Only the other steps run, and the receipt counts the ones left out as not done.",
                  "Up to three reviewers answer on the same card: Clear, Flagged, Stopped or Did not run. If one stopped the plan, Deny is the highlighted button.",
                  g.APPROVAL_IMAGE, faq=True, wide=True, id="heliox-card"),
             card("Which steps does Heliox OS always ask about?",
@@ -53,6 +77,10 @@ def build(g) -> list[dict]:
                  "Creating, writing, copying and moving files in your own folders does not ask by default. Those are the changes undo is there for. Deleting always asks.",
                  f"System changes and destructive steps wait for approval too. The rules are in [SECURITY_DESIGN.md]({DOCS}/docs/SECURITY_DESIGN.md), and the permission of every action is in [capabilities.json](/capabilities.json).",
                  faq=True, wide=True, id="always-asks"),
+            card("What if my request fits more than one file?",
+                 "An agent should ask, because a guess can change the wrong file. When two to four files, folders or triggers fit equally well and a wrong pick would change something, Heliox OS asks which one you mean and does nothing until you answer.",
+                 "For example: \"Which report do you mean, report-march.docx or report-april.docx?\" Your answer chooses and never approves; the plan still gets its card.",
+                 faq=True, wide=True, id="which-one"),
             card("What can Heliox OS undo, and what can it not undo?",
                  "It can put back files it wrote, moved, copied or deleted, the clipboard, environment variables, volume and brightness. It can never undo emails, web form submissions, remote commands, tool calls to MCP servers, shell commands, package changes or other system changes.",
                  table([
@@ -95,13 +123,13 @@ def build(g) -> list[dict]:
             card("Side by side",
                  f"The Claude column comes from one article, [Let Claude use your computer in Cowork]({cowork_url}), read on {CHECKED}. \"Not mentioned\" means that article does not say, not that the feature is missing.",
                  table([
-                     ("Question", "Heliox OS v0.17.0", "Claude Cowork computer use"),
+                     ("Question", f"Heliox OS v{g.VERSION}", "Claude Cowork computer use"),
                      ("Systems", "Windows 10 and 11, macOS 10.15 or later, Linux x86_64", "macOS and Windows, in the Claude Desktop app. Linux is not mentioned in this article."),
                      ("Who can use it", "Anyone; no account with Heliox", "Pro, Max and Ultra plans. In beta on Team and Enterprise plans once an owner turns it on."),
                      ("Price", "The software is free. A model provider may charge you.", "Needs one of those plans. This article gives no prices."),
                      ("Models", "Your own key for OpenAI, Gemini, Claude, OpenRouter or Meta; an existing Codex or Claude subscription through the official command-line tool; or a local model", "Claude"),
                      ("Asking first", "Per step. Risky steps wait for you, and the card says what each step will do.", "Per app. Claude asks before it uses each app; an approval ends after 2 hours without use or 24 hours at most. Claude is also trained to check with you about actions your request does not clearly cover."),
-                     ("Apps it will not control", "None by name. Each step follows its permission tier instead.", "Some apps are off limits by default. Browsers and many trading apps can be seen but not clicked. You can block more apps."),
+                     ("Apps it will not control", "None by name. Each step follows its permission tier instead. Which apps it may read by itself is your choice, and a new install reads none before you choose.", "Some apps are off limits by default. Browsers and many trading apps can be seen but not clicked. You can block more apps."),
                      ("Undo", "Recorded file, clipboard, environment-variable, volume and brightness changes. Never emails, web forms or shell commands.", "Not mentioned in this article. It says Cowork's deletion protection does not cover computer use."),
                      ("Working in the background", "Background jobs, limited to what whoever started them could do directly.", "On macOS 15 or later, works in background windows without taking your pointer."),
                      ("Source code", f"[Public, MIT license]({REPO})", "Not mentioned in this article"),
@@ -124,7 +152,7 @@ def build(g) -> list[dict]:
                   "You want to read or change the source code."], wide=True, id="heliox-better"),
             card("What to know before you switch",
                  "Heliox is a small project: 70 GitHub stars on 23 December 2026. Its installers are not code-signed yet, so Windows and macOS warn when you open them, and Windows 11 with Smart App Control on blocks the app.",
-                 "See [what each system shows](/download.html), [what Heliox can and cannot undo](/ai-agent-approval-and-undo.html) and [the known limits](/release-0-17.html#known-limits).",
+                 "See [what each system shows](/download.html), [what Heliox can and cannot undo](/ai-agent-approval-and-undo.html) and [the known limits](/release-0-18.html#known-limits).",
                  status="Limits", limit=True, wide=True, id="limits"),
         ],
     }
@@ -143,7 +171,7 @@ def build(g) -> list[dict]:
         ("OpenAdapt", "OpenAdaptAI/OpenAdapt", "1,947", "MIT", "Install steps for macOS and Linux; Python package",
          "Records a task and turns it into a repeatable program, or wraps an agent with checks", "Uncertain writes pause for a person to review", "Not mentioned in the README; it signs a receipt for each write", "Active", []),
         ("Heliox OS", "VyomKulshrestha/Heliox-OS", "70", "MIT", "Windows 10 and 11, macOS 10.15 or later, Linux x86_64",
-         "A desktop app you type or talk to; it shows a plan and carries it out", "Yes, per step, with one sentence saying what each step will do", "Recorded file, clipboard, environment-variable, volume and brightness changes; never emails, web forms or commands", "Active", [("v0.17.0 notes", g.NOTES)]),
+         "A desktop app you type or talk to; it shows a plan and carries it out", "Yes, per step, with one sentence saying what each step will do", "Recorded file, clipboard, environment-variable, volume and brightness changes; never emails, web forms or commands", "Active", [(f"v{g.VERSION} notes", g.NOTES)]),
     ]
     overview = {
         "slug": "open-source-computer-use-agents",
@@ -195,21 +223,12 @@ def build(g) -> list[dict]:
         "crumb": "Download",
         "eyebrow": f"Download · version {g.VERSION}",
         "title": "Download Heliox OS",
-        "meta_title": "Download Heliox OS 0.17.0 for Windows, macOS and Linux",
-        "meta_description": "Install Heliox OS 0.17.0 on Windows, macOS or Linux: files, first-run download sizes, the unsigned-installer warnings you will see, and file checksums.",
-        "lede": f"Heliox OS {g.VERSION} is free. The installers are about 40 MB (the AppImage is 118 MB), and they are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.",
+        "meta_title": f"Download Heliox OS {g.VERSION} for Windows, macOS and Linux",
+        "meta_description": f"Install Heliox OS {g.VERSION} on Windows, macOS or Linux: files, first-run download sizes, the unsigned-installer warnings you will see, and file checksums.",
+        "lede": f"Heliox OS {g.VERSION} is free. The installers are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.",
         "strip": [f"Released {g.RELEASED_TEXT}", "Free, MIT-licensed", "Not code-signed yet"],
         "cards": [
-            card("Files", table([
-                ("System", "File", "Size"),
-                ("Windows 10 and 11 (recommended)", f"[Heliox-OS_{g.VERSION}_x64-setup.exe]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_x64-setup.exe)", "37 MB"),
-                ("Windows 10 and 11 (.msi)", f"[Heliox-OS_{g.VERSION}_x64_en-US.msi]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_x64_en-US.msi)", "38 MB"),
-                ("macOS 10.15 or later, Apple Silicon", f"[Heliox-OS_{g.VERSION}_aarch64.dmg]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_aarch64.dmg)", "39 MB"),
-                ("macOS 10.15 or later, Intel", f"[Heliox-OS_{g.VERSION}_x64.dmg]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_x64.dmg)", "39 MB"),
-                ("Ubuntu and Debian, x86_64", f"[Heliox-OS_{g.VERSION}_amd64.deb]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_amd64.deb)", "40 MB"),
-                ("Fedora, x86_64", f"[Heliox-OS-{g.VERSION}-1.x86_64.rpm]({REPO}/releases/download/v{g.VERSION}/Heliox-OS-{g.VERSION}-1.x86_64.rpm)", "40 MB"),
-                ("Other Linux, x86_64", f"[Heliox-OS_{g.VERSION}_amd64.AppImage]({REPO}/releases/download/v{g.VERSION}/Heliox-OS_{g.VERSION}_amd64.AppImage)", "118 MB"),
-            ]), f"All files, the notes and older versions are on the [GitHub release page]({DOWNLOADS}).", wide=True, id="files"),
+            card("Files", table(file_rows(g)), f"All files, the notes and older versions are on the [GitHub release page]({DOWNLOADS}).", wide=True, id="files"),
             card("Why does Windows say \"Windows protected your PC\"?",
                  "Because the installer is not code-signed yet. Choose More info, then Run anyway. The install prompt will say \"Publisher: Unknown\". If Smart App Control is on, Windows 11 blocks the app.",
                  faq=True, id="windows"),
@@ -228,11 +247,11 @@ def build(g) -> list[dict]:
                  f"More: [RELEASE_SIGNING.md]({DOCS}/docs/RELEASE_SIGNING.md).", faq=True, wide=True, id="checksums"),
             card("What does the first run download?",
                  "Nothing until you press \"Set up Heliox\". The screen then lists each part with its size and source. The core takes about 450 MB on Windows, 430 MB on macOS and 530 MB on Linux once installed. Without Python 3.11 to 3.13, setup also fetches a private Python of about 110 to 160 MB.",
-                 "Voice, screen reading, browser automation and a built-in model runner are optional parts you can tick or leave out.",
+                 "Voice, screen reading, browser automation and a built-in model runner are optional parts you can tick or leave out. Setup then asks which apps Heliox may read by itself; it reads none before you choose.",
                  faq=True, wide=True, id="first-run"),
             card("What do I need after installing?",
                  "A model. Add your own key, sign in with an existing Codex or Claude subscription, or use a local model through Ollama. Heliox itself has no account.",
-                 "See [what a model costs](/cost.html), [running it with a local model](/local-ai-assistant.html) and [what is new in 0.17](/release-0-17.html). If something does not start, the [questions page](/faq.html#daemon-offline) lists the first checks.",
+                 "See [what a model costs](/cost.html), [running it with a local model](/local-ai-assistant.html) and [what is new in 0.18](/release-0-18.html). If something does not start, the [questions page](/faq.html#daemon-offline) lists the first checks.",
                  faq=True, wide=True, id="after"),
         ],
     }
@@ -248,15 +267,17 @@ def build(g) -> list[dict]:
         "strip": ["Ollama or llama.cpp", "Speech recognition on your computer", "Free, MIT-licensed"],
         "cards": [
             card("What stays on my computer?",
-                 "With a model on this computer, your words, the earlier turns of the conversation, your profile and the plan all stay on it. Speech recognition and Heliox's own voices also run on your computer.",
+                 "With a model on this computer, your words, the earlier turns of the conversation, your profile and the plan all stay on it. If you also set a cloud provider, a request the local model does not answer goes there. Speech recognition and Heliox's own voices always run on your computer.",
                  table([
                      ("Part", "Model on this computer", "Cloud model"),
                      ("What you type or say", "Stays", "Sent to the provider you chose"),
                      ("Earlier turns of the conversation", "Stay", "Sent"),
                      ("Your profile", "Stays", "Your name and answer style go with each turn, and other lines when they bear on your words. You can turn this off."),
+                     ("The name and title of the window in front", "Stay", "Sent with your request, once you have let Heliox read that app"),
                      ("Speech recognition and Heliox's voices", "On this computer", "On this computer"),
                      ("Logs, receipts and undo copies", "On this computer", "On this computer"),
                  ]), f"Source: [what leaves the machine]({DOCS}/docs/INTERACTION_MODEL.md).", faq=True, wide=True, id="stays-local"),
+            card("Which apps may Heliox read by itself?", g.APPS_ANSWER, g.NEVER_READ + " More: [privacy policy](/privacy.html).", faq=True, wide=True, id="which-apps"),
             card("Does an Ollama server on another machine count as local?",
                  "No. Heliox treats a model as local only when the request cannot leave this computer. An Ollama server at another address, even on your home network, is handled like a cloud model, and Settings tells you so.",
                  faq=True, id="remote-ollama"),
@@ -291,7 +312,7 @@ def build(g) -> list[dict]:
         "meta_title": "Live AI Companion That Catches Mistakes | Heliox OS",
         "meta_description": "Heliox OS can notice a wrong weekday, a bad sum, a pasted key or a risky command as you type and say so at your next pause. What it reads, what it skips.",
         "lede": "Turn it on, and Heliox watches the text you are writing for a short list of slips. It waits until you pause, then tells you. It cannot edit your text or press send.",
-        "strip": ["Off until you turn it on", "Checks run in code", "You can edit the list of skipped apps"],
+        "strip": ["Off until you turn it on", "Checks run in code", "You choose which apps it may read"],
         "cards": [
             card("What does the Heliox live companion notice?",
                  "Specific slips it can prove, each with the evidence: a weekday that does not match its date, a date that cannot exist, a wrong sum, a doubled word, a pasted API key or password, and a risky command before you press Enter.",
@@ -302,12 +323,26 @@ def build(g) -> list[dict]:
                   "a promise with a deadline, for which it offers a reminder"],
                  "The rules are narrow on purpose. It misses plenty, and a slip it has no rule for goes unmentioned.", faq=True, wide=True, id="notices"),
             card("What does it read on my screen, and what does it skip?",
-                 "It reads the text field you are typing in and what you say to Heliox. It never reads password fields, Heliox's own window or the apps on your \"Apps Heliox never reads\" list. Reading the screen for errors is a separate setting that is off by default.",
-                 "The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access. You can edit it in Settings. Web pages, chat transcripts and labels are not treated as your writing.",
+                 "It reads the text field you are typing in, in the apps you let Heliox read, and what you say to Heliox. It never reads password fields, password managers or Heliox's own window, and it reads nothing from an app it cannot name.",
+                 g.SCREEN_READING,
+                 "Web pages, chat transcripts and labels are not treated as your writing.",
                  faq=True, wide=True, id="reads"),
+            card("How do I choose which apps it may read?",
+                 "Setup asks \"Which apps may Heliox read?\" with nothing preselected, and Settings, Live companion changes the answer. On a new install Heliox reads no app by itself before you choose.",
+                 table([
+                     ("Answer", "What it means"),
+                     ("Every app except these", "Heliox may read any app in front, except the ones you list. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access."),
+                     ("Only these apps", "Heliox reads nothing from an app that is not on your list. An empty list means it reads nothing."),
+                     ("None for now", "Heliox reads no app by itself, so the companion has nothing to read."),
+                 ]),
+                 "The same choice covers screen awareness, the activity timeline, clipboard history, supervision and what the model is told about the app in front. Every change is written down and shown in Settings, Your data. A change that lets Heliox read more waits for your approval in the window, also when you asked for it by voice.",
+                 "If you update from 0.17, Heliox keeps \"Every app except these\" with the list you had.",
+                 faq=True, wide=True, id="which-apps"),
             card("Where does what it reads go?",
-                 "Nowhere. It is not logged, stored or sent. A card quotes only the short piece it is about, with keys shortened. Heliox keeps two small records you can clear: counts of helpful and unwelcome corrections, and how long you pause while typing.",
-                 "More: [privacy policy](/privacy.html).", faq=True, id="data"),
+                 "What the companion reads is not logged, stored or sent. A card quotes only the short piece it is about, with keys shortened. Heliox keeps two small records you can clear: counts of helpful and unwelcome corrections, and how long you pause while typing.",
+                 "The name and title of the window in front are separate. " + g.WINDOW_NAME,
+                 'With a model on this computer, the end of the field you are typing in can go to it with a question you ask Heliox. A cloud model gets only the app\'s name, unless you set `share_screen_text` to "on" in the settings file.',
+                 "More: [privacy policy](/privacy.html).", faq=True, wide=True, id="data"),
             card("When does it speak up?",
                  "At a pause, not while you are typing or talking. It learns how long you usually stop in the middle of a sentence. A risky command or an exposed key is raised at the first short pause.",
                  faq=True, id="timing"),
@@ -316,7 +351,7 @@ def build(g) -> list[dict]:
                  f"The three misses are one spoken slip, missed once per simulated typist. Method and raw results: [Live Bench]({DOCS}/docs/LIVE_BENCH.md).",
                  faq=True, status="Scripted and simulated", limit=True, wide=True, id="bench"),
             card("How do I turn it on and off?",
-                 "Say \"be my live companion\" or use the switch in Settings, Live companion. Say \"stop correcting me\" to turn it off.",
+                 "Say \"be my live companion\" or use the switch in Settings, Live companion. Say \"stop correcting me\" to turn it off. If you have not chosen which apps Heliox may read, it asks then.",
                  faq=True, id="turn-on"),
             card("Can I teach it a new slip?",
                  "Yes. A catch pack is a small JSON file of patterns with messages. It cannot run code, and each rule must catch its own examples and leave its look-alikes alone before Heliox uses it.",
@@ -324,9 +359,9 @@ def build(g) -> list[dict]:
             card("What it does not do",
                  ["It does not check spelling or grammar in general.", "It does not judge tone or whether a statement is true.",
                   "Some apps do not let Heliox read their text fields. It stays quiet there.",
-                  "It cannot be limited to a list of allowed apps yet. That is on the roadmap."], status="Limits", limit=True, wide=True, id="limits"),
+                  "It does not read the screen on Linux with Wayland, or on Linux at all with \"Only these apps\"."], status="Limits", limit=True, wide=True, id="limits"),
             card("Related pages",
-                 "[Local AI assistant](/local-ai-assistant.html) explains what stays on your computer. [Voice control](/voice-control.html) covers talking to Heliox. [Approval and undo](/ai-agent-approval-and-undo.html) covers what happens when you ask it to act. [What is new in 0.17](/release-0-17.html) lists the rest of the release.",
+                 "[Local AI assistant](/local-ai-assistant.html) explains what stays on your computer. [Voice control](/voice-control.html) covers talking to Heliox. [Approval and undo](/ai-agent-approval-and-undo.html) covers what happens when you ask it to act. [What is new in 0.18](/release-0-18.html) lists the rest of the release.",
                  wide=True, id="related"),
         ],
     }

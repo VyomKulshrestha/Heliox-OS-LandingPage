@@ -2,7 +2,7 @@
 
 > Nothing. Heliox OS is free, MIT-licensed open-source software. What can cost money is the AI model you choose to connect, and that bill comes from the model's provider.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
 Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It is a separate project from Heliox IDE and is unrelated to heliox helium-oxygen medical gas.
 
@@ -35,7 +35,18 @@ That is your provider's price, and it depends on the model and on how much you u
 - [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
 - [OpenRouter model catalog](https://openrouter.ai/models)
 
-Settings has a monthly budget and a per-task limit. An estimate shown before a task runs is not built yet; it is first on the [roadmap](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/ROADMAP.md).
+Settings has a monthly budget, and you can set a limit for one task.
+
+## Can I see what a task has cost, and stop it at a limit?
+
+Yes. The plan and approval cards show what the request has spent on model calls so far. With a cloud provider you can set a limit in dollars for one task or for every task. At the limit the task pauses before its next model call and goes on only when you answer in the window.
+
+The card reads, for example, "Spent so far: $0.035. No estimate yet." Once 5 earlier tasks with the same models and the same number of steps that call a model have finished, it adds the range those cost. The result shows the measured cost, and "What did that task cost?" gives the same figures.
+
+- The limit for every task is "Ask before a task costs more than (USD)" in Settings. It is off until you set it.
+- A background job stops at the limit and says so.
+- A local model has no charge to show, and a subscription counts against its own limits. For a model without a known price the card gives tokens.
+- The line covers model calls only.
 
 ## How do I use Heliox OS without paying anyone?
 

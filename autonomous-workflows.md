@@ -14,7 +14,7 @@ Status: **Implemented with bounded autonomy**
 
 ## Worked examples
 
-The sentences on the card are the ones v0.17.0 builds for these steps.
+The sentences on the card are the ones v0.18.0 builds for these steps.
 
 ### Tell me when a file changes
 
@@ -32,19 +32,27 @@ Heliox shows:
 
 The card adds: "A step of this trigger is one Heliox always asks about; approving the trigger approves it for every fire." Read that line twice before you approve.
 
-### A nightly command
+### A daily command
 
-You ask: "Every night at 2, add done to ran.log."
+You ask: "Every day at 9, run backup.cmd --full."
 
 Heliox shows:
 
-- Schedule nightly to add "done" to ran.log (0 2 * * *), without asking you each time.
+- Every day at 9:00, run backup.cmd --full, without asking you each time.
 
-A system schedule always asks, and the card warns: "The system will run this command by itself on its schedule, outside Heliox, until the task is removed." A spoken request cannot create one.
+A system schedule always asks, and the card warns: "The system will run this command by itself on its schedule, in this computer's local time, outside Heliox, until the task is removed." A spoken request cannot create one.
 
 ## What a job may do alone
 
 A background job may do only what whoever started it could do directly. By itself it may not run shell commands or scripts, write into start-up places, or read the screen, the clipboard or environment variables.
+
+## System schedules
+
+A schedule means the same on Windows, macOS and Linux: once, every so many minutes or hours, every day, chosen weekdays or one day of the month. One the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file.
+
+## When a job is unsure or reaches a cost limit
+
+Nobody is there to ask, so a job whose request fits several files stops before its first change and tells you why. A job that reaches the cost limit you set stops and says so.
 
 ## Jobs and restarts
 

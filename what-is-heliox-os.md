@@ -2,9 +2,9 @@
 
 > Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it and it answers out loud. With the live companion on, it speaks up the second before you send a mistake.
 
-Updated: 2026-12-23. Describes Heliox OS v0.17.0.
+Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
-Release answers checked on 23 December 2026. The current benchmark snapshot is dated 26 October 2026 and is a separate record.
+Release answers checked on 25 December 2026. The current benchmark snapshot is dated 26 October 2026 and is a separate record.
 
 ## What does Heliox OS do?
 
@@ -15,6 +15,7 @@ It can take 162 kinds of action, among them files, applications, the browser, pr
 - Each step gets a permission tier and a risk score in code, and risky steps wait for you to press Approve.
 - The approval card marks each step "Can undo" or "Can't undo".
 - Every task that ran actions leaves a signed receipt.
+- When a request fits several files, Heliox asks which one you mean.
 - You bring the model: your own key, an existing Codex or Claude subscription, or a local model.
 
 ## Is Heliox OS the same product as Heliox IDE?
@@ -45,19 +46,25 @@ Partly. With a local model (Ollama or the built-in llama.cpp runner), planning r
 
 It can put back file, clipboard, environment-variable, volume and brightness changes that it recorded. The approval card marks each step "Can undo" or "Can't undo" before you approve. Undo leaves alone anything you changed since and names anything it could not put back. Emails, messages, web form submissions, shell commands and package changes can never be undone.
 
+## Which apps can Heliox OS read by itself?
+
+You choose. Setup asks "Which apps may Heliox read?" with nothing preselected: "Every app except these", "Only these apps" or "None for now". On a new install Heliox reads no app by itself before you answer. Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place.
+
+After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. [Privacy policy](https://www.helioxos.dev/privacy.html.md).
+
 ## What is the latest published Heliox OS installer version?
 
-As checked on 23 December 2026, the latest published Heliox OS installer release is v0.17.0, published on 23 December 2026. The release is Conversation, the Live Companion and Plain Approval Cards. The GitHub release page is the authority for installer downloads.
+As checked on 25 December 2026, the latest published Heliox OS installer release is v0.18.0, published on 25 December 2026. The release is A Choice of Apps, One Question and Task Costs. The GitHub release page is the authority for installer downloads.
 
-- [Heliox OS v0.17.0 release and installers](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0)
-- [What is new in 0.17](https://www.helioxos.dev/release-0-17.md)
+- [Heliox OS v0.18.0 release and installers](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0)
+- [What is new in 0.18](https://www.helioxos.dev/release-0-18.md)
 - [Machine-readable release history](https://www.helioxos.dev/releases.json)
 
-## What is new in Heliox OS v0.17.0?
+## What is new in Heliox OS v0.18.0?
 
-Heliox OS v0.17.0 adds spoken conversation in real time, a live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do, a click in the window as the only approval for spoken requests, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, tighter limits on background jobs, a dark window, a "Speak aloud" switch and a first run that shows each download's size before it starts.
+Heliox OS v0.18.0 lets you choose which apps Heliox may read by itself, and a new install reads none before you choose. It asks one question when a request fits several files, folders or triggers, shows what a task has spent on model calls, and takes a limit per task. A dropped document that cannot be read says why, a crash in speech recognition no longer ends Heliox, speech on Windows goes through WASAPI, the screen is looked at less when nothing happens, system schedules work the same way on all three systems, and the approval card names a step that cannot be done.
 
-[Release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md).
+[Release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/releases/v0.18.0.md).
 
 ## What measured guarded-task latency does Heliox OS publish?
 
@@ -76,14 +83,14 @@ No. Heliox OS assistance co-adaptation is an opt-in desktop selection study. Pub
 
 The installers are not code-signed yet, so Windows and macOS warn before the first open. 6 of the 106 actions that change something have no independent check afterwards. Response times were measured with synthetic questions on one laptop. The Brain interface has not been tested with a live headset on a person. Hardware features need checking on your device, and model behavior, availability, quotas and prices belong to the model provider.
 
-[Known limits of v0.17.0](https://www.helioxos.dev/release-0-17.html#known-limits).
+[Known limits of v0.18.0](https://www.helioxos.dev/release-0-18.html#known-limits).
 
 ## Names and addresses
 
 - Name: Heliox OS
 - Website: [www.helioxos.dev](https://www.helioxos.dev/)
 - Source: [VyomKulshrestha/Heliox-OS](https://github.com/VyomKulshrestha/Heliox-OS)
-- Current release: 0.17.0, 23 December 2026
+- Current release: 0.18.0, 25 December 2026
 - License: MIT
 
 ## Read next

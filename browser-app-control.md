@@ -13,7 +13,7 @@ Status: **Implemented with platform limits**
 
 ## Worked examples
 
-The sentences on the card are the ones v0.17.0 builds for these steps.
+The sentences on the card are the ones v0.18.0 builds for these steps.
 
 ### Look something up
 
