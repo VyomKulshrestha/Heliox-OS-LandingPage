@@ -1,12 +1,31 @@
 ---
 title: Heliox OS changelog
 canonical_url: https://www.helioxos.dev/changelog.md
-last_updated: 2026-12-23
+last_updated: 2026-12-25
 ---
 
 # Heliox OS changelog
 
 This page is generated from the changelog shipped by the Heliox daemon. It distinguishes published installers from draft and source-only milestones; current limitations remain in the proof center.
+
+## 0.18.0 — A Choice of Apps, One Question and Task Costs
+
+Status: **Published**
+
+Released: **2026-12-25**
+
+A choice of which apps Heliox may read by itself, one question when a request fits several things, what each task has cost with a limit you set, dropped documents that say why they cannot be read, speech recognition in its own process, WASAPI sound on Windows, one form for system schedules, and steps that cannot be done named on the card
+
+- **Which Apps May Heliox Read?** — You choose what Heliox may read by itself: "Every app except these", "Only these apps" or "None for now". A new install reads no app by itself until you answer. Password fields, password managers and what is in Heliox's own window are never read, and every change is shown in Settings, Your data.
+- **Which One Do You Mean?** — When a request fits two to four files, folders or triggers equally well and a wrong pick would change something, Heliox asks one question and does nothing until you click, type or say the answer. An answer chooses and never approves. Settings, Security has the switch.
+- **What a Task Costs, and a Limit** — The plan and approval cards show what the request has spent on model calls and, once 5 earlier tasks like it have finished, what those cost to run. A limit in dollars, for one task or for every task, pauses the task before its next model call.
+- **Dropped Documents Say What Is Wrong** — A dropped file that cannot be read is named above the message field with the reason: a type Heliox does not read, too large, protected with a password, damaged, without text or too slow. Word text comes back as it reads in Word, and a PDF is read in a process of its own.
+- **Hearing in Its Own Process** — Speech recognition runs in a process of its own, so a crash in it does not end Heliox. It is started again once; after a second stop within a day, Heliox says so and offers Try again.
+- **Sound Through WASAPI on Windows** — Heliox's voice plays through WASAPI on Windows, which starts sooner, and goes on through MME when a device fails. Settings, Voice, Sound output has Automatic, WASAPI and Classic (MME).
+- **One Form for System Schedules** — Once, every so many minutes or hours, daily, on chosen weekdays or on a day of the month means the same on Windows, macOS and Linux. A schedule the system cannot run exactly is refused with what it can do, and a task Heliox did not make is never replaced.
+- **Steps Left Out Are Named** — A step that cannot be done is named on the approval card with the reason, and the result and the receipt count it as not done. A plan that shows no card does not start.
+
+[Release artifacts](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0)
 
 ## 0.17.0 — Conversation, the Live Companion and Plain Approval Cards
 
@@ -17,7 +36,7 @@ Released: **2026-12-23**
 Real-time spoken conversation, the live companion, approval cards that say what each step does, clicked approvals for spoken requests, checks after actions, undo that names what it left, jobs limited to their maker, a dark window and a new first run
 
 - **Conversation in Real Time** — Heliox answers out loud as a conversation and stops when you start speaking. An optional face moves its mouth with the voice. Replies are written as sentences, and the planner plans the request in front of it.
-- **Plain Approval Cards** — Each step on the card says in one sentence what it will do and whether it can be undone, under what you asked. The three reviewers answer in one strip: Clear, Flagged, Stopped or Did not run. A spoken request may ask for what a typed one may; only a click in the window approves it.
+- **Plain Approval Cards** — Each step on the card says in one sentence what it will do and whether it can be undone, under what you asked. The three reviewers answer in one strip: Clear, Flagged, Stopped or Did not run. A spoken request may ask for what a typed one may. A card it raises is approved by a click or a typed confirmation in the window, or, if you have turned camera gestures on, by a thumbs-up or a palm pushed forward once the card has been on screen for a second.
 - **Live Companion** — Turned on in Settings or by saying "be my live companion", it notices a slip while you type or speak (a weekday that does not match its date, a wrong sum, a pasted key, a risky command) and says so at your next pause. It never reads password fields, Heliox's own window or the apps on the "Apps Heliox never reads" list, which you can edit.
 - **Checks After Actions and Undo** — 85 of the 106 actions that change something are checked independently afterwards, and 15 more when the plan declares a check. Undo names anything it could not put back.
 - **Jobs Keep to Their Maker** — A background job or a trigger's stored steps may do only what the person who started or made them could do directly. Code a model writes runs isolated or asks, and a write into a place the system runs by itself asks every time.
