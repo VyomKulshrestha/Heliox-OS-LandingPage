@@ -1,6 +1,6 @@
 # Download Heliox OS
 
-> Heliox OS 0.18.0 is free. The installers are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.
+> Heliox OS 0.18.0 is free. The installers are 35 to 41 MB (the AppImage is 119 MB), and they are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.
 
 Updated: 2026-12-25. Describes Heliox OS v0.18.0.
 
@@ -8,15 +8,15 @@ Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. It
 
 ## Files
 
-| System | File |
-| --- | --- |
-| Windows 10 and 11 (recommended) | [Heliox-OS_0.18.0_x64-setup.exe](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64-setup.exe) |
-| Windows 10 and 11 (.msi) | [Heliox-OS_0.18.0_x64_en-US.msi](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64_en-US.msi) |
-| macOS 10.15 or later, Apple Silicon | [Heliox-OS_0.18.0_aarch64.dmg](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_aarch64.dmg) |
-| macOS 10.15 or later, Intel | [Heliox-OS_0.18.0_x64.dmg](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64.dmg) |
-| Ubuntu and Debian, x86_64 | [Heliox-OS_0.18.0_amd64.deb](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_amd64.deb) |
-| Fedora, x86_64 | [Heliox-OS-0.18.0-1.x86_64.rpm](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS-0.18.0-1.x86_64.rpm) |
-| Other Linux, x86_64 | [Heliox-OS_0.18.0_amd64.AppImage](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_amd64.AppImage) |
+| System | File | Size |
+| --- | --- | --- |
+| Windows 10 and 11 (recommended) | [Heliox-OS_0.18.0_x64-setup.exe](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64-setup.exe) | 35 MB |
+| Windows 10 and 11 (.msi) | [Heliox-OS_0.18.0_x64_en-US.msi](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64_en-US.msi) | 39 MB |
+| macOS 10.15 or later, Apple Silicon | [Heliox-OS_0.18.0_aarch64.dmg](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_aarch64.dmg) | 40 MB |
+| macOS 10.15 or later, Intel | [Heliox-OS_0.18.0_x64.dmg](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_x64.dmg) | 40 MB |
+| Ubuntu and Debian, x86_64 | [Heliox-OS_0.18.0_amd64.deb](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_amd64.deb) | 41 MB |
+| Fedora, x86_64 | [Heliox-OS-0.18.0-1.x86_64.rpm](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS-0.18.0-1.x86_64.rpm) | 41 MB |
+| Other Linux, x86_64 | [Heliox-OS_0.18.0_amd64.AppImage](https://github.com/VyomKulshrestha/Heliox-OS/releases/download/v0.18.0/Heliox-OS_0.18.0_amd64.AppImage) | 119 MB |
 
 All files, the notes and older versions are on the [GitHub release page](https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0).
 

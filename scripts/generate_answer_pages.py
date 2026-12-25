@@ -428,7 +428,7 @@ RELEASE_PAGE = {
              id="mcp"),
         card("Response times",
              "v0.18.0 publishes no new response times. These are the current figures.", SPEED_CONDITIONS, table(SPEED_ROWS), SPEED_NOTE, wide=True, id="conversation"),
-        card("Download and install", "File links and checksums are on the [download page](/download.html).", table(INSTALL_ROWS), SIGNING, f"[All files for v{VERSION}]({DOWNLOADS}).", wide=True, id="install"),
+        card("Download and install", "File links, sizes and checksums are on the [download page](/download.html).", table(INSTALL_ROWS), SIGNING, f"[All files for v{VERSION}]({DOWNLOADS}).", wide=True, id="install"),
         card("Upgrading from 0.17",
              ["When the app finds the 0.17.0 daemon it offers \"Update Heliox\". \"See what changes\" lists every package that will change and changes nothing. If the update fails, the previous version is put back.",
               "Heliox goes on reading what it read before: \"Every app except these\", with the list you had. The record gets one entry that says so. You can change the choice in Settings, Live companion.",

@@ -7,9 +7,17 @@ from __future__ import annotations
 
 CHECKED = "23 December 2026"
 
-# Installer sizes as the release page lists them, by file ending. Empty until the files are published; the Files table
-# then has no Size column. Fill in, for example, {"x64-setup.exe": "37 MB", ...} and run generate_answer_pages.py.
-SIZES: dict[str, str] = {}
+# Installer sizes of the current release, by file ending, in whole decimal MB (gh release view --json assets). For a new
+# version, empty this until its files are published: the Files table then has no Size column.
+SIZES: dict[str, str] = {
+    "x64-setup.exe": "35 MB",
+    "x64_en-US.msi": "39 MB",
+    "aarch64.dmg": "40 MB",
+    "x64.dmg": "40 MB",
+    "amd64.deb": "41 MB",
+    "-1.x86_64.rpm": "41 MB",
+    "amd64.AppImage": "119 MB",
+}
 
 
 FILES = [
@@ -234,7 +242,7 @@ def build(g) -> list[dict]:
         "title": "Download Heliox OS",
         "meta_title": f"Download Heliox OS {g.VERSION} for Windows, macOS and Linux",
         "meta_description": f"Install Heliox OS {g.VERSION} on Windows, macOS or Linux: files, first-run download sizes, the unsigned-installer warnings you will see, and file checksums.",
-        "lede": f"Heliox OS {g.VERSION} is free. The installers are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.",
+        "lede": f"Heliox OS {g.VERSION} is free. The installers are 35 to 41 MB (the AppImage is 119 MB), and they are not code-signed yet, so your system will warn you. This page shows what you will see and how to check the file.",
         "strip": [f"Released {g.RELEASED_TEXT}", "Free, MIT-licensed", "Not code-signed yet"],
         "cards": [
             card("Files", table(file_rows(g)), f"All files, the notes and older versions are on the [GitHub release page]({DOWNLOADS}).", wide=True, id="files"),

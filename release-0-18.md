@@ -88,7 +88,7 @@ Ranges span that day's runs. Every figure includes the talk model's own wait bef
 
 ## Download and install
 
-File links and checksums are on the [download page](https://www.helioxos.dev/download.md).
+File links, sizes and checksums are on the [download page](https://www.helioxos.dev/download.md).
 
 | System | Download | What the system shows, and what to do |
 | --- | --- | --- |

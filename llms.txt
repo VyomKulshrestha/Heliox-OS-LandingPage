@@ -44,7 +44,7 @@ For machine calls, start with the [developer portal](https://www.helioxos.dev/de
 - [Heliox OS identity](https://www.helioxos.dev/what-is-heliox-os.md): Canonical name, domain, repository, supported platforms, limitations, and the explicit Heliox IDE boundary.
 - [Machine-readable capability catalog](https://www.helioxos.dev/capabilities.json): Canonical source for the filterable homepage capability explorer, including action types, platform declarations, permission and approval requirements, specialist providers, verifier coverage, and plugin manifests.
 - [How to make an AI agent ask before it acts](https://www.helioxos.dev/ai-agent-approval-and-undo.md): How to make any agent ask first, what a Heliox approval card says, what can and cannot be undone, and receipts.
-- [Download Heliox OS](https://www.helioxos.dev/download.md): File links per system, unsigned-installer warnings, checksums and first-run download sizes.
+- [Download Heliox OS](https://www.helioxos.dev/download.md): File links and sizes per system, unsigned-installer warnings, checksums and first-run download sizes.
 - [A local AI assistant for your computer](https://www.helioxos.dev/local-ai-assistant.md): What stays on the computer with a local model, what needs a network, setup with Ollama, and what works without a model.
 - [Choose which apps an AI assistant may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.md): The three answers, what is never read, where the window name and title go, and the limits per system.
 - [Live companion](https://www.helioxos.dev/live-companion.md): What it notices, how to choose the apps it may read, where the window name goes, and its scripted test with simulated typists.

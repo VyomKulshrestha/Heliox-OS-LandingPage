@@ -11,7 +11,7 @@ const DOCUMENTS = [
   ["Release 0.17", "/release-0-17.md", "The previous release. Real-time conversation and measured response times, live companion, approval cards, undo, and background-job limits."],
   ["Frequently asked questions", "/faq.md", "What it is, cost, safety, offline use, systems, installer warnings, models, voice, undo, receipts, privacy, upgrading, and troubleshooting."],
   ["How to make an AI agent ask before it acts", "/ai-agent-approval-and-undo.md", "How to make any agent ask first, what a Heliox approval card says, what can and cannot be undone, and receipts."],
-  ["Download Heliox OS", "/download.md", "File links per system, unsigned-installer warnings, checksums and first-run download sizes."],
+  ["Download Heliox OS", "/download.md", "File links and sizes per system, unsigned-installer warnings, checksums and first-run download sizes."],
   ["A local AI assistant for your computer", "/local-ai-assistant.md", "What stays on the computer with a local model, what needs a network, setup with Ollama, and what works without a model."],
   ["Local MCP server to control your computer", "/mcp-server-control-computer.md", "Set-up with uvx pilot-daemon mcp, nine tools, what needs approval, what it cannot do, and how it differs from this public documentation server."],
   ["Choose which apps an AI assistant may read", "/choose-which-apps-ai-can-read.md", "The three answers, what is never read, where the window name and title go, and limits per system."],
