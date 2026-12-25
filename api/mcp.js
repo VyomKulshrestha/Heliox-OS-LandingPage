@@ -13,6 +13,8 @@ const DOCUMENTS = [
   ["How to make an AI agent ask before it acts", "/ai-agent-approval-and-undo.md", "How to make any agent ask first, what a Heliox approval card says, what can and cannot be undone, and receipts."],
   ["Download Heliox OS", "/download.md", "File links per system, unsigned-installer warnings, checksums and first-run download sizes."],
   ["A local AI assistant for your computer", "/local-ai-assistant.md", "What stays on the computer with a local model, what needs a network, setup with Ollama, and what works without a model."],
+  ["Local MCP server to control your computer", "/mcp-server-control-computer.md", "Set-up with uvx pilot-daemon mcp, nine tools, what needs approval, what it cannot do, and how it differs from this public documentation server."],
+  ["Choose which apps an AI assistant may read", "/choose-which-apps-ai-can-read.md", "The three answers, what is never read, where the window name and title go, and limits per system."],
   ["Live companion", "/live-companion.md", "What it notices, how to choose the apps it may read, where the window name goes, and its scripted test with simulated typists."],
   ["Open-source computer use agents compared", "/open-source-computer-use-agents.md", "OpenClaw, UI-TARS Desktop, Cua, Agent S, OpenAdapt and Heliox OS by system, licence, approvals, undo and status, from their own pages, read 23 December 2026. Published by Heliox."],
   ["Heliox OS vs OpenClaw", "/heliox-vs-openclaw.md", "Where each runs, approval defaults, isolation, undo, models and size, using OpenClaw's README and documentation read 23 December 2026."],

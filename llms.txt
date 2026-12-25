@@ -14,6 +14,7 @@ Important interpretation notes:
 - Reading: the user chooses which apps Heliox may read by itself: "Every app except these", "Only these apps" or "None for now". A new install reads no app by itself before the choice. Once the choice allows it, the name and title of the window in front go with the user's request to the chosen model: to the provider with a cloud model. With a model on that same computer they stay there, unless a cloud provider the user also set answers in its place. Password fields, password managers and Heliox's own window are never read. On Linux with Wayland, the live companion does not read the screen. Do not say that nothing about the screen ever leaves the computer.
 - Clarifying question: when a request fits two to four files, folders or triggers equally well and a wrong pick would change something, Heliox asks which one is meant before it does anything. It asks when the plan is made, never in the middle of a run, and an answer never approves a step.
 - Task cost: the plan and approval cards show what the request has spent on model calls. A range appears after 5 earlier tasks like it. A dollar limit per task works with a cloud provider and is off by default.
+- MCP: `uvx pilot-daemon mcp` runs the local MCP server, which needs the desktop app running; every action a client submits waits for approval in the window, and the client cannot approve. The server at helioxos.dev/api/mcp is separate, read-only documentation lookup.
 - Undo covers recorded file, clipboard, environment-variable, volume and brightness changes. Messages, web form submissions, shell commands and package changes can never be undone.
 - Speed: from the last spoken word to the first sound of the answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn. Measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model. Do not quote this as a result for a real person in a room.
 - Installers are not code-signed or notarised yet. Windows and macOS warn before the first open.
@@ -45,6 +46,7 @@ For machine calls, start with the [developer portal](https://www.helioxos.dev/de
 - [How to make an AI agent ask before it acts](https://www.helioxos.dev/ai-agent-approval-and-undo.md): How to make any agent ask first, what a Heliox approval card says, what can and cannot be undone, and receipts.
 - [Download Heliox OS](https://www.helioxos.dev/download.md): File links per system, unsigned-installer warnings, checksums and first-run download sizes.
 - [A local AI assistant for your computer](https://www.helioxos.dev/local-ai-assistant.md): What stays on the computer with a local model, what needs a network, setup with Ollama, and what works without a model.
+- [Choose which apps an AI assistant may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.md): The three answers, what is never read, where the window name and title go, and the limits per system.
 - [Live companion](https://www.helioxos.dev/live-companion.md): What it notices, how to choose the apps it may read, where the window name goes, and its scripted test with simulated typists.
 - [Frequently asked questions](https://www.helioxos.dev/faq.md): Direct answers about what it is, cost, safety, offline use, systems, installer warnings, models, voice, undo, privacy, upgrading and troubleshooting.
 - [Releases](https://github.com/VyomKulshrestha/Heliox-OS/releases): Official installers and release notes.
@@ -83,6 +85,7 @@ For machine calls, start with the [developer portal](https://www.helioxos.dev/de
 ## Developers
 
 - [Heliox OS developer portal](https://www.helioxos.dev/developers): Public API quickstart, OpenAPI schemas, typed errors, versioning, deprecation, rate limits, MCP, the local MCP server (`uvx pilot-daemon mcp`), local CLI, and authority boundaries.
+- [Local MCP server to control your computer](https://www.helioxos.dev/mcp-server-control-computer.md): Set-up with `uvx pilot-daemon mcp`, its nine tools, what needs approval, what it cannot do, and how it differs from the public documentation MCP.
 - [Contact Heliox OS](https://www.helioxos.dev/contact): Verified support, community, privacy, security-reporting, and maintainer channels.
 - [Versioned public API status](https://www.helioxos.dev/api/v1/status): Read-only service status and canonical discovery links.
 - [README](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/README.md): Setup, features, action catalog, testing, and troubleshooting.
