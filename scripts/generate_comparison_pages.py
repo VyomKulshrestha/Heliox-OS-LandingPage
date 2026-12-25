@@ -68,6 +68,7 @@ PAGES = [
             ("Where you talk to it", "Its own window, by typing or by voice. A paired phone can send a request that waits for Run on the computer.", "Discord, iMessage, Slack, Teams, Telegram, WhatsApp and more than 20 others, plus apps for macOS, iOS, Android, Windows and Linux."),
             ("Asking before a command", "Shell commands, scripts and unisolated code ask every time, whatever the settings say.", "Set by policy. On gateway and node hosts, exec security defaults to full and ask defaults to off. Modes named ask, auto, allowlist and deny are available, and the documentation recommends auto for coding agents."),
             ("Isolation", "Code a model writes runs without a card only in an isolating container; otherwise it asks or is refused.", "Tools run on the host for the main session unless you configure sandboxing, which is off by default."),
+            ("Settings to check first", "Which apps it may read by itself, and whether you want a limit on what a task may cost; the limit is off until you set it. Commands ask every time without a setting.", "Read 25 December 2026: exec security defaults to full on gateway and node hosts, ask defaults to off, and sandboxing is off by default. The documentation gives the command openclaw security audit to check a setup."),
             ("What it reads by itself", "You choose: every app except your list, only the apps on your list, or none for now. A new install reads none before you choose.", "Not checked."),
             ("Undo", "Recorded file, clipboard, environment-variable, volume and brightness changes. Emails, web forms and shell commands can never be undone.", "Not mentioned in the pages read. The approvals page notes that an approved command can still change files."),
             ("Record of what ran", "A signed receipt for every task that ran actions.", "Not checked."),
@@ -92,6 +93,7 @@ PAGES = [
             ("OpenClaw: exec approvals", "https://docs.openclaw.ai/tools/exec-approvals"),
             ("OpenClaw: permission modes", "https://docs.openclaw.ai/tools/permission-modes"),
             ("OpenClaw: sandboxing", "https://docs.openclaw.ai/gateway/sandboxing"),
+            ("OpenClaw: security", "https://docs.openclaw.ai/gateway/security"),
             ("Heliox security design", "https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md"),
             ("Heliox evidence and limitations", f"{SITE}/proof.md"),
         ],
@@ -225,6 +227,7 @@ def render_html(page: dict[str, object]) -> str:
   <title>{esc(page.get('meta_title') or str(page['title']) + ' | Honest comparison')}</title>
   <meta name="description" content="{esc(page.get('meta_description') or page['lede'])}"><meta name="robots" content="index, follow">
   <link rel="canonical" href="{SITE}/{slug}.html"><link rel="alternate" type="text/markdown" href="{SITE}/{slug}.md">
+  {site_links.social_tags(str(page.get('meta_title') or str(page['title']) + ' | Honest comparison'), str(page.get('meta_description') or page['lede']), f"{SITE}/{slug}.html")}
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap"><link rel="stylesheet" href="content-page.css">
   <script type="application/ld+json">{structured}</script>
 </head>

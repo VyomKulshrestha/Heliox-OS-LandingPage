@@ -24,6 +24,8 @@ All files, the notes and older versions are on the [GitHub release page](https:/
 
 Because the installer is not code-signed yet. Choose More info, then Run anyway. The install prompt will say "Publisher: Unknown". If Smart App Control is on, Windows 11 blocks the app.
 
+Before you install, read [what checks a plan and what is refused](https://www.helioxos.dev/whitepaper.html.md).
+
 ## Why does macOS say Apple could not verify Heliox OS?
 
 Because the app is not notarised yet. Drag Heliox-OS to Applications and open it once. On macOS 15 and later, open System Settings, Privacy & Security, and press Open Anyway.

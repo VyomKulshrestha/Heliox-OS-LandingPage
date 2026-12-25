@@ -38,7 +38,7 @@ Setup asks "Which apps may Heliox read?" with nothing preselected, and Settings,
 
 The same choice covers screen awareness, the activity timeline, clipboard history, supervision and what the model is told about the app in front. Every change is written down and shown in Settings, Your data. A change that lets Heliox read more waits for your approval in the window, also when you asked for it by voice.
 
-If you update from 0.17, Heliox keeps "Every app except these" with the list you had.
+If you update from 0.17, Heliox keeps "Every app except these" with the list you had. The choice has [a page of its own](https://www.helioxos.dev/choose-which-apps-ai-can-read.md).
 
 ## Where does what it reads go?
 

@@ -1,4 +1,4 @@
-"""One list of site pages for the footer of every HTML page.
+"""One list of site pages for the footer of every HTML page, and the social-sharing tags of the templates.
 
 Generated pages call render(). Hand-written pages hold the block between two markers; run this file to refresh them.
 validate_site_metadata.py checks that every page carries the current block and that it links every sitemap page.
@@ -6,6 +6,7 @@ validate_site_metadata.py checks that every page carries the current block and t
 
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -33,6 +34,7 @@ GROUPS = [
         ("/live-companion.html", "Live companion"),
         ("/local-ai-assistant.html", "Local AI assistant"),
         ("/plugin-marketplace.html", "Plugins"),
+        ("/mcp-server-control-computer.html", "MCP server"),
         ("/subscription-models.html", "Use an AI subscription"),
         ("/neural-research.html", "EEG research"),
     ]),
@@ -49,6 +51,7 @@ GROUPS = [
         ("/whitepaper.html", "Is it safe?"),
         ("/proof.html", "Evidence and benchmarks"),
         ("/privacy.html", "Privacy"),
+        ("/choose-which-apps-ai-can-read.html", "Which apps it may read"),
         ("/developers", "Developers and API"),
         ("/contact", "Contact"),
     ]),
@@ -59,6 +62,21 @@ MANUAL_PAGES = ("index.html", "privacy.html", "whitepaper.html", "proof.html", "
 
 def paths() -> list[str]:
     return [path for _, links in GROUPS for path, _ in links]
+
+
+SITE = "https://www.helioxos.dev"
+SHARE_IMAGE = "/assets/v0.17/approval-card.webp"
+SHARE_ALT = "Heliox OS approval card with two steps, one marked Can undo and one marked Can't undo, beside Deny and Approve buttons"
+
+
+def social_tags(title: str, description: str, url: str, image: str = SHARE_IMAGE, alt: str = SHARE_ALT) -> str:
+    """Open Graph and Twitter card tags, and the release feed, for the head of a page."""
+    rows = [("og:title", title), ("og:description", description), ("og:type", "article"), ("og:url", url),
+            ("og:site_name", "Heliox OS"), ("og:image", SITE + image), ("og:image:alt", alt)]
+    tags = [f'<meta property="{name}" content="{html.escape(value, quote=True)}">' for name, value in rows]
+    tags.append('<meta name="twitter:card" content="summary_large_image">')
+    tags.append(f'<link rel="alternate" type="application/rss+xml" href="{SITE}/releases.xml" title="Heliox OS releases">')
+    return "\n  ".join(tags)
 
 
 def render() -> str:

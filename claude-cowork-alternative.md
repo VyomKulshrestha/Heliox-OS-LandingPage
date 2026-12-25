@@ -22,11 +22,25 @@ The Claude column comes from one article, [Let Claude use your computer in Cowor
 | Working in the background | Background jobs, limited to what whoever started them could do directly. | On macOS 15 or later, works in background windows without taking your pointer. |
 | Source code | [Public, MIT license](https://github.com/VyomKulshrestha/Heliox-OS) | Not mentioned in this article |
 
+Microsoft has a product with a similar name, Copilot Cowork: see [Heliox OS and Copilot on Windows](https://www.helioxos.dev/heliox-vs-windows-copilot.md).
+
 ## Is there an open-source alternative to Claude Cowork that runs on Linux?
 
 Heliox OS is one. It is MIT-licensed, has .deb, .rpm and AppImage files for x86_64 Linux, and shows a plan and an approval card before risky steps. Others are listed on the overview page linked below, with their own sources.
 
 See [open-source computer use agents compared](https://www.helioxos.dev/open-source-computer-use-agents.md).
+
+## Is there a free alternative to Claude Cowork?
+
+Heliox OS is free, MIT-licensed desktop software that carries out tasks on your computer, with no Heliox subscription. If you use a cloud model key, its provider bills you. A local model through Ollama has no per-request charge. The installers are not code-signed yet.
+
+Costs in detail: [what Heliox OS costs](https://www.helioxos.dev/cost.md). Running it without a cloud model: [local AI assistant](https://www.helioxos.dev/local-ai-assistant.md).
+
+## Is there a Claude Cowork alternative for Windows?
+
+Heliox OS runs on Windows 10 and 11, and also on macOS and Linux. It shows the plan before it acts, asks before risky steps and can undo recorded file changes. Windows shows a SmartScreen warning because the installer is not code-signed, and Windows 11 with Smart App Control on blocks it.
+
+Claude Cowork's computer use runs on Windows as well; the table above has the differences.
 
 ## Can I use my Claude subscription with Heliox OS?
 

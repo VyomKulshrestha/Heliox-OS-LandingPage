@@ -617,6 +617,7 @@ def render_html(page: dict[str, object]) -> str:
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{SITE}/{slug}.html">
   <link rel="alternate" type="text/markdown" href="{SITE}/{slug}.md">
+  {site_links.social_tags(str(page.get('meta_title') or str(page['eyebrow']) + ' | Heliox OS'), str(page.get('meta_description') or page['lede']), f"{SITE}/{slug}.html")}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
   <link rel="stylesheet" href="content-page.css">

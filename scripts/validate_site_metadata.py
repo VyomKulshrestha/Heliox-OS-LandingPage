@@ -308,13 +308,13 @@ def main() -> None:
         raise SystemExit("homepage does not expose the Heliox OS developer portal")
     if 'href="/contact"' not in html:
         raise SystemExit("homepage does not expose the Heliox OS contact page")
-    olud_page = "https://olud.ai/tool/vyomkulshrestha-heliox-os.html"
+    olud_page = "https://olud.ai/project/vyomkulshrestha-heliox-os.html"
     olud_badge = "https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os"
     if olud_page not in html or olud_badge not in html:
         raise SystemExit("homepage does not expose the verified olud.ai listing badge")
     olud_fallback_contract = (
         'aria-label="View the Heliox OS listing on olud.ai"',
-        'alt=""',
+        'alt="Heliox OS on olud.ai"',
         'onload="this.hidden=false; this.nextElementSibling.hidden=true;"',
         'onerror="this.hidden=true;"',
         '<span class="olud-badge-fallback">OLUD listing &middot; badge unavailable</span>',
@@ -500,6 +500,13 @@ def main() -> None:
             raise SystemExit(f"page must have exactly one h1: {url}")
         if any("noindex" in value.lower() for value in robots):
             raise SystemExit(f"sitemap includes a noindex page: {url}")
+        for tag in ("og:title", "og:description", "og:url", "og:image", "og:image:alt"):
+            if sum(attrs.get("property") == tag for _, attrs in metadata.tags) != 1:
+                raise SystemExit(f"page needs exactly one {tag}: {url}")
+        if not any(attrs.get("name") == "twitter:card" for _, attrs in metadata.tags):
+            raise SystemExit(f"page has no Twitter card: {url}")
+        if "cdn.tailwindcss.com" in markup:
+            raise SystemExit(f"page loads the Tailwind development script: {url}")
         titles.add(title[0])
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', markup, re.S):
             json.loads(block)

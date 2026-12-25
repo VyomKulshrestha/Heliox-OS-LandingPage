@@ -28,6 +28,8 @@ export const MARKDOWN_ROUTES = new Map([
   ["/faq.html", "/faq.md"],
   ["/release-0-18.html", "/release-0-18.md"],
   ["/release-0-17.html", "/release-0-17.md"],
+  ["/mcp-server-control-computer.html", "/mcp-server-control-computer.md"],
+  ["/choose-which-apps-ai-can-read.html", "/choose-which-apps-ai-can-read.md"],
   ["/ai-agent-approval-and-undo.html", "/ai-agent-approval-and-undo.md"],
   ["/download.html", "/download.md"],
   ["/local-ai-assistant.html", "/local-ai-assistant.md"],

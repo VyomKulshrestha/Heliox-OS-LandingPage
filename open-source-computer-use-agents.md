@@ -57,4 +57,4 @@ Choose by the job. No project here is the right one for everyone.
 
 ## Longer comparisons
 
-[Heliox OS and OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.md), [Heliox OS and Open Interpreter](https://www.helioxos.dev/heliox-vs-open-interpreter.md), which is now a coding agent for the terminal, and [an alternative to Claude Cowork](https://www.helioxos.dev/claude-cowork-alternative.md), whose help article does not mention its source code. For how approval should work in any agent, read [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md).
+[Heliox OS and OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.md), [Heliox OS and Open Interpreter](https://www.helioxos.dev/heliox-vs-open-interpreter.md), which is now a coding agent for the terminal, and [an alternative to Claude Cowork](https://www.helioxos.dev/claude-cowork-alternative.md), whose help article does not mention its source code. For how approval should work in any agent, read [approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.md). To drive Heliox from your own agent, use [its local MCP server](https://www.helioxos.dev/mcp-server-control-computer.md).

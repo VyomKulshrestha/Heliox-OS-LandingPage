@@ -22,6 +22,8 @@ It can take 162 kinds of action, among them files, applications, the browser, pr
 
 No. Heliox OS is the desktop agent at helioxos.dev and VyomKulshrestha/Heliox-OS. Heliox IDE is a different project. Heliox OS is also unrelated to heliox helium-oxygen medical gas.
 
+Projects with similar names, such as Helios, HeliumOS and Helix, are not Heliox OS.
+
 ## Which operating systems does Heliox OS support?
 
 Heliox OS has installers for Windows 10 and 11, macOS 10.15 or later (Apple Silicon and Intel) and x86_64 Linux (.deb, .rpm and AppImage). Windows is the primary hardware-development platform. Microphone, camera and desktop permissions still need checking on your own computer.

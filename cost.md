@@ -30,9 +30,9 @@ Heliox adds no charge to any of these. What you supply differs.
 
 That is your provider's price, and it depends on the model and on how much you use it. This page does not estimate it, because Heliox does not control provider prices.
 
-- [OpenAI API pricing](https://openai.com/api/pricing/)
-- [Anthropic pricing](https://www.anthropic.com/pricing)
-- [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
+- [OpenAI API pricing](https://openai.com/business/pricing/#api)
+- [Anthropic pricing](https://claude.com/pricing)
+- [Gemini API pricing](https://aistudio.google.com/docs/pricing)
 - [OpenRouter model catalog](https://openrouter.ai/models)
 
 Settings has a monthly budget, and you can set a limit for one task.

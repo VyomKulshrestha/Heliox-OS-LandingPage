@@ -73,6 +73,10 @@ It can put back files it wrote, moved, copied or deleted, the clipboard, environ
 
 The limits are defaults you can change. Source: [per-task undo](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
 
+## Can an AI agent's actions be rolled back?
+
+Some can. Heliox OS can put back file, clipboard, environment-variable, volume and brightness changes that it recorded, and leaves alone anything you changed since. Emails, web form submissions, shell commands and package changes cannot be rolled back, so read those steps before you approve.
+
 ## How do I check afterwards what an agent did?
 
 Look for a record you can check, not only a summary the model wrote. Heliox OS writes a signed receipt after every task that ran actions: the request, each action and its target, whether you approved it, and the outcome.
@@ -87,4 +91,4 @@ Check an exported receipt with `python -m pilot.workflows.task_receipts verify r
 
 ## Related pages
 
-[Is Heliox OS safe?](https://www.helioxos.dev/whitepaper.html.md) covers what is refused outright. [Background jobs](https://www.helioxos.dev/autonomous-workflows.md) explains what a job may do while you are away. [Open-source computer use agents](https://www.helioxos.dev/open-source-computer-use-agents.md) lists what other projects say about approvals. To try the card yourself, [download Heliox OS](https://www.helioxos.dev/download.md).
+[Is Heliox OS safe?](https://www.helioxos.dev/whitepaper.html.md) covers what is refused outright. [Background jobs](https://www.helioxos.dev/autonomous-workflows.md) explains what a job may do while you are away. [Open-source computer use agents](https://www.helioxos.dev/open-source-computer-use-agents.md) lists what other projects say about approvals. [The local MCP server](https://www.helioxos.dev/mcp-server-control-computer.md) puts tasks from other programs on the same card. To try the card yourself, [download Heliox OS](https://www.helioxos.dev/download.md).

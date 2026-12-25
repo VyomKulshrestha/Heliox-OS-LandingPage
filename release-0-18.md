@@ -20,7 +20,7 @@ Once your choice allows it, the name and title of the window in front go with yo
 
 After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. Every change of the choice is written down and shown in Settings, Your data. A change that lets Heliox read more waits for your approval in the window.
 
-Heliox still does what you ask. "Close this window" and "what app am I in?" work after any answer, because it looks once, for that request alone. A step you ask for in an app is not governed by the choice. More: [the live companion](https://www.helioxos.dev/live-companion.md), the [privacy policy](https://www.helioxos.dev/privacy.html.md) and [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
+Heliox still does what you ask. "Close this window" and "what app am I in?" work after any answer, because it looks once, for that request alone. A step you ask for in an app is not governed by the choice. More: [which apps an assistant may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.md), [the live companion](https://www.helioxos.dev/live-companion.md), the [privacy policy](https://www.helioxos.dev/privacy.html.md) and [SECURITY_DESIGN.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md).
 
 ## One question instead of a guess
 
@@ -58,7 +58,7 @@ No picture is taken while the computer is locked, the display is off or an app H
 
 Ask for once at a date and time, every so many minutes or hours, every day, chosen weekdays or one day of the month. The card says it in words: "Every day at 9:00, run backup.cmd --full, without asking you each time." Heliox writes it for Task Scheduler, launchd or your crontab and reads it back to check it.
 
-A schedule the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file. A task Heliox does not recognise as its own is never replaced.
+A schedule the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file. A task Heliox does not recognise as its own is never replaced. Examples: [background jobs and schedules](https://www.helioxos.dev/autonomous-workflows.md).
 
 ## A step that cannot be done is named
 
@@ -70,7 +70,7 @@ The approval card says which step is left out and why, along with any later step
 
 ## An MCP server from the published package
 
-`uvx pilot-daemon mcp` runs the local MCP server on Windows, macOS and Linux. It starts no daemon and opens no port, and says so when Heliox is not running. `heliox-mcp` works as before. More: [developers](https://www.helioxos.dev/developers#cli).
+`uvx pilot-daemon mcp` runs the local MCP server on Windows, macOS and Linux. It starts no daemon and opens no port, and says so when Heliox is not running. `heliox-mcp` works as before. Set-up, tools and limits: [the local MCP server](https://www.helioxos.dev/mcp-server-control-computer.md).
 
 ## Response times
 

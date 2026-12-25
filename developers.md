@@ -35,6 +35,8 @@ Dynamic public endpoints enforce 120 requests per 60 seconds per client and runt
 
 ## MCP
 
+This is the public documentation server. To hand tasks to your own Heliox app, see [the local MCP server](https://www.helioxos.dev/mcp-server-control-computer.md).
+
 - Discovery: [/.well-known/mcp.json](https://www.helioxos.dev/.well-known/mcp.json)
 - Endpoint: `https://www.helioxos.dev/api/mcp`
 - Stable protocol: `2025-11-25`
@@ -53,7 +55,7 @@ The six public tools search Heliox documentation, list capabilities, inspect one
 
 The Python daemon is on PyPI as [`pilot-daemon`](https://pypi.org/project/pilot-daemon/), version 0.18.0 on 25 December 2026. It installs the `pilot-daemon`, `pilot-neurod` and `heliox-mcp` commands and the receipt checker. The desktop app installs its own copy, so you need this only for development or to check a receipt on another computer. There is no npm package, and the winget, Homebrew and AUR templates in the repository have not been submitted. Local daemon RPC and local MCP remain governed by the desktop application's identity, permission, confirmation, and audit boundaries; the public metadata API is not a remote-control bridge.
 
-`uvx pilot-daemon mcp` runs the local MCP server from the published package on Windows, macOS and Linux. It speaks MCP over standard input and output, starts no daemon and opens no port. The desktop app has to be running; while it is not, each tool call says so. As a host configuration that is `"command": "uvx"` with `"args": ["pilot-daemon", "mcp"]`. `heliox-mcp` runs the same server where the package is installed ([MCP.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/MCP.md)).
+`uvx pilot-daemon mcp` runs the local MCP server from the published package on Windows, macOS and Linux. It speaks MCP over standard input and output, starts no daemon and opens no port. The desktop app has to be running; while it is not, each tool call says so. As a host configuration that is `"command": "uvx"` with `"args": ["pilot-daemon", "mcp"]`. `heliox-mcp` runs the same server where the package is installed ([MCP.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/MCP.md)). Set-up, tools and limits are on the page about [the local MCP server](https://www.helioxos.dev/mcp-server-control-computer.md).
 
 ```bash
 uvx pilot-daemon mcp

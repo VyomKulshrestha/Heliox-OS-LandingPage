@@ -21,11 +21,15 @@ With a model on this computer, your words, the earlier turns of the conversation
 
 Source: [what leaves the machine](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/INTERACTION_MODEL.md).
 
+## Is Heliox OS a local AI operating system?
+
+No. Heliox OS is an application that runs on Windows, macOS or Linux. With a local model through Ollama or the built-in llama.cpp runner, planning runs on your computer, and so do speech recognition and Heliox's own voices. Downloading Heliox and the models needs a network.
+
 ## Which apps may Heliox read by itself?
 
 You choose. Setup asks "Which apps may Heliox read?" with nothing preselected: "Every app except these", "Only these apps" or "None for now". On a new install Heliox reads no app by itself before you answer. Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place.
 
-After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. More: [privacy policy](https://www.helioxos.dev/privacy.html.md).
+After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. More: [which apps an assistant may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.md).
 
 ## Does an Ollama server on another machine count as local?
 

@@ -197,10 +197,11 @@ WINDOW_NAME = (
     "to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also "
     "set answers in its place."
 )
-APPS_ANSWER = (
+APPS_CHOICE = (
     "You choose. Setup asks \"Which apps may Heliox read?\" with nothing preselected: \"Every app except these\", \"Only "
-    "these apps\" or \"None for now\". On a new install Heliox reads no app by itself before you answer. "
-) + WINDOW_NAME
+    "these apps\" or \"None for now\". On a new install Heliox reads no app by itself before you answer."
+)
+APPS_ANSWER = f"{APPS_CHOICE} {WINDOW_NAME}"
 NEVER_READ = (
     "After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads "
     "nothing from an app it cannot name."
@@ -388,7 +389,7 @@ RELEASE_PAGE = {
              "Until you answer, Heliox reads no app by itself: not the name or title of the window in front, not the screen and not the clipboard. The choice is checked on every read. It holds for the live companion, screen awareness, the activity timeline, clipboard history, supervision and what the model is told about the app in front.",
              WINDOW_NAME,
              NEVER_READ + " Every change of the choice is written down and shown in Settings, Your data. A change that lets Heliox read more waits for your approval in the window.",
-             STILL_WORKS + f" More: [the live companion](/live-companion.html), the [privacy policy](/privacy.html) and [SECURITY_DESIGN.md]({DOCS}/docs/SECURITY_DESIGN.md).",
+             STILL_WORKS + f" More: [which apps an assistant may read](/choose-which-apps-ai-can-read.html), [the live companion](/live-companion.html), the [privacy policy](/privacy.html) and [SECURITY_DESIGN.md]({DOCS}/docs/SECURITY_DESIGN.md).",
              wide=True, id="apps"),
         card("One question instead of a guess",
              "When a request fits two to four files, folders or triggers equally well and a wrong pick would change something, Heliox asks which one you mean: \"Which report do you mean, report-march.docx or report-april.docx?\" It does nothing until you answer.",
@@ -414,7 +415,7 @@ RELEASE_PAGE = {
              id="screen-looks"),
         card("System schedules mean the same on all three systems",
              "Ask for once at a date and time, every so many minutes or hours, every day, chosen weekdays or one day of the month. The card says it in words: \"Every day at 9:00, run backup.cmd --full, without asking you each time.\" Heliox writes it for Task Scheduler, launchd or your crontab and reads it back to check it.",
-             "A schedule the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file. A task Heliox does not recognise as its own is never replaced.",
+             "A schedule the system cannot run exactly is refused with what it can do. The command is one program with its arguments; pipes, redirects and several commands go in a script file. A task Heliox does not recognise as its own is never replaced. Examples: [background jobs and schedules](/autonomous-workflows.html).",
              id="schedules"),
         card("A step that cannot be done is named",
              "The approval card says which step is left out and why, along with any later step that needs it. Only the other steps run, and the result and the receipt count the ones left out as not done.",
@@ -423,7 +424,7 @@ RELEASE_PAGE = {
              "\"Delete the trigger that watches notes.txt\" works, and so do pausing one trigger, turning it on again and asking what it does. Heliox does not ask you for a generated name.",
              id="triggers"),
         card("An MCP server from the published package",
-             "`uvx pilot-daemon mcp` runs the local MCP server on Windows, macOS and Linux. It starts no daemon and opens no port, and says so when Heliox is not running. `heliox-mcp` works as before. More: [developers](/developers#cli).",
+             "`uvx pilot-daemon mcp` runs the local MCP server on Windows, macOS and Linux. It starts no daemon and opens no port, and says so when Heliox is not running. `heliox-mcp` works as before. Set-up, tools and limits: [the local MCP server](/mcp-server-control-computer.html).",
              id="mcp"),
         card("Response times",
              "v0.18.0 publishes no new response times. These are the current figures.", SPEED_CONDITIONS, table(SPEED_ROWS), SPEED_NOTE, wide=True, id="conversation"),
@@ -537,7 +538,7 @@ IDENTITY_PAGE = {
               "When a request fits several files, Heliox asks which one you mean.",
               "You bring the model: your own key, an existing Codex or Claude subscription, or a local model."],
              faq=True, wide=True, id="what-it-does"),
-        card("Is Heliox OS the same product as Heliox IDE?", IDE_ANSWER, faq=True, id="heliox-ide"),
+        card("Is Heliox OS the same product as Heliox IDE?", IDE_ANSWER, "Projects with similar names, such as Helios, HeliumOS and Helix, are not Heliox OS.", faq=True, id="heliox-ide"),
         card("Which operating systems does Heliox OS support?", SYSTEMS_ANSWER, faq=True, id="systems"),
         card("What does Heliox OS cost?", COST_ANSWER, "[Cost in detail](/cost.html).", faq=True, id="cost"),
         card("Is Heliox OS safe?", SAFE_ANSWER, "[How plans are checked, and what is refused](/whitepaper.html).", faq=True, id="safe"),
@@ -586,7 +587,7 @@ COST_PAGE = {
              ]), faq=True, wide=True, id="choices"),
         card("How much will a model key cost me?",
              "That is your provider's price, and it depends on the model and on how much you use it. This page does not estimate it, because Heliox does not control provider prices.",
-             ["[OpenAI API pricing](https://openai.com/api/pricing/)", "[Anthropic pricing](https://www.anthropic.com/pricing)", "[Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)", "[OpenRouter model catalog](https://openrouter.ai/models)"],
+             ["[OpenAI API pricing](https://openai.com/business/pricing/#api)", "[Anthropic pricing](https://claude.com/pricing)", "[Gemini API pricing](https://aistudio.google.com/docs/pricing)", "[OpenRouter model catalog](https://openrouter.ai/models)"],
              "Settings has a monthly budget, and you can set a limit for one task.", faq=True, id="model-key"),
         card("Can I see what a task has cost, and stop it at a limit?",
              "Yes. The plan and approval cards show what the request has spent on model calls so far. With a cloud provider you can set a limit in dollars for one task or for every task. At the limit the task pauses before its next model call and goes on only when you answer in the window.",
@@ -776,13 +777,7 @@ def render_html(page) -> str:
   <link rel="canonical" href="{url}">
   <link rel="alternate" type="text/markdown" href="{SITE}/{slug}.md">
   <link rel="describedby" href="{SITE}/llms.txt" type="text/plain">
-  <meta property="og:title" content="{esc(page['meta_title'])}">
-  <meta property="og:description" content="{esc(page['meta_description'])}">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}{picture['image']}">
-  <meta property="og:image:alt" content="{esc(picture['alt'])}">
-  <meta name="twitter:card" content="summary_large_image">
+  {site_links.social_tags(page['meta_title'], page['meta_description'], url, picture['image'], picture['alt'])}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
   <link rel="stylesheet" href="content-page.css">
