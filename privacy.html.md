@@ -16,7 +16,7 @@ Heliox can also invoke an officially authenticated Codex or Claude Code CLI as a
 
 ## Which apps Heliox may read by itself
 
-Setup asks "Which apps may Heliox read?" with nothing preselected. Settings, Live companion changes the answer.
+Setup asks "Which apps may Heliox read?" with nothing preselected. Settings, Live companion changes the answer. The short version is on the page about [choosing which apps an assistant may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.md); the [live companion](https://www.helioxos.dev/live-companion.md) page says what that feature does with it.
 
 - "Every app except these": Heliox may read any app in front, except the ones you list. The list starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access.
 - "Only these apps": Heliox reads nothing from an app that is not on your list.

@@ -58,7 +58,7 @@ module.exports = {
         headline: ["Space Grotesk"],
         body: ["Inter"],
         label: ["Space Grotesk"],
-        mono: ["JetBrains Mono", "monospace"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
       },
       borderRadius: {
         DEFAULT: "0.125rem",
