@@ -51,9 +51,13 @@ The six public tools search Heliox documentation, list capabilities, inspect one
 
 ## Local development and CLI boundary
 
-The Python daemon is on PyPI as [`pilot-daemon`](https://pypi.org/project/pilot-daemon/), version 0.17.0 on 23 December 2026. It installs the `pilot-daemon`, `pilot-neurod` and `heliox-mcp` commands and the receipt checker. The desktop app installs its own copy, so you need this only for development or to check a receipt on another computer. There is no npm package, and the winget, Homebrew and AUR templates in the repository have not been submitted. Local daemon RPC and local MCP remain governed by the desktop application's identity, permission, confirmation, and audit boundaries; the public metadata API is not a remote-control bridge.
+The Python daemon is on PyPI as [`pilot-daemon`](https://pypi.org/project/pilot-daemon/), version 0.18.0 on 25 December 2026. It installs the `pilot-daemon`, `pilot-neurod` and `heliox-mcp` commands and the receipt checker. The desktop app installs its own copy, so you need this only for development or to check a receipt on another computer. There is no npm package, and the winget, Homebrew and AUR templates in the repository have not been submitted. Local daemon RPC and local MCP remain governed by the desktop application's identity, permission, confirmation, and audit boundaries; the public metadata API is not a remote-control bridge.
+
+`uvx pilot-daemon mcp` runs the local MCP server from the published package on Windows, macOS and Linux. It speaks MCP over standard input and output, starts no daemon and opens no port. The desktop app has to be running; while it is not, each tool call says so. As a host configuration that is `"command": "uvx"` with `"args": ["pilot-daemon", "mcp"]`. `heliox-mcp` runs the same server where the package is installed ([MCP.md](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/MCP.md)).
 
 ```bash
+uvx pilot-daemon mcp
+
 python -m pip install pilot-daemon
 python -m pilot.workflows.task_receipts verify receipt.json
 

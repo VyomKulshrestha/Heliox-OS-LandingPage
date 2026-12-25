@@ -2,7 +2,7 @@
 
 > Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put things back afterwards. Heliox OS is a free, MIT-licensed desktop agent for Windows, macOS and Linux. You can type to it or talk to it, and it answers out loud.
 
-Current public release: 0.17.0 (Conversation, the Live Companion and Plain Approval Cards, published 23 December 2026).
+Current public release: 0.18.0 (A Choice of Apps, One Question and Task Costs, published 25 December 2026).
 
 Important interpretation notes:
 
@@ -11,6 +11,9 @@ Important interpretation notes:
 - Offline: planning with a local model, speech recognition and Heliox's own voices run on the computer. Downloads, cloud models, web pages and integrations need a network.
 - Actions: 162 declared action types across 21 specialists. 85 of the 106 actions that change something have an independent check afterwards, 15 more are checked when a plan declares a check, 6 rely on the executor result, and 56 only read. Do not say that every action is independently verified.
 - Approval: risky steps wait for an answer in the window, by click or keyboard. With camera gestures turned on, a thumbs-up can approve a card that has been visible for at least a second. A spoken "yes" approves nothing. Creating, writing, copying and moving files does not ask by default; deleting does. Reviewers can stop a plan or ask for approval; they cannot remove an approval a step needs.
+- Reading: the user chooses which apps Heliox may read by itself: "Every app except these", "Only these apps" or "None for now". A new install reads no app by itself before the choice. Once the choice allows it, the name and title of the window in front go with the user's request to the chosen model: to the provider with a cloud model. With a model on that same computer they stay there, unless a cloud provider the user also set answers in its place. Password fields, password managers and Heliox's own window are never read. On Linux with Wayland, the live companion does not read the screen. Do not say that nothing about the screen ever leaves the computer.
+- Clarifying question: when a request fits two to four files, folders or triggers equally well and a wrong pick would change something, Heliox asks which one is meant before it does anything. It asks when the plan is made, never in the middle of a run, and an answer never approves a step.
+- Task cost: the plan and approval cards show what the request has spent on model calls. A range appears after 5 earlier tasks like it. A dollar limit per task works with a cloud provider and is off by default.
 - Undo covers recorded file, clipboard, environment-variable, volume and brightness changes. Messages, web form submissions, shell commands and package changes can never be undone.
 - Speed: from the last spoken word to the first sound of the answer took 1.48 to 2.10 s (median, depending on the voice) and 2.00 to 4.33 s on the slowest turn. Measured on 24 November 2026 on one laptop with synthetic questions, silent playback and Claude Haiku 5.5 as the talk model. Do not quote this as a result for a real person in a room.
 - Installers are not code-signed or notarised yet. Windows and macOS warn before the first open.
@@ -34,32 +37,33 @@ For machine calls, start with the [developer portal](https://www.helioxos.dev/de
 - [Current software benchmark data](https://www.helioxos.dev/benchmarks.json): Dated measurements, source commit, simulation scope and exclusions; the same data powers the documentation MCP evidence tool.
 - [Assistance co-adaptation study](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/COADAPTATION.md): Opt-in consented selection assistance inside Heliox, presentation only, with simulated-user evidence and no established human benefit.
 
-- [What is new in 0.17](https://www.helioxos.dev/release-0-17.md): Real-time conversation with measured response times, the live companion, approval cards, undo, installers per system, upgrading and known limits.
+- [What is new in 0.18](https://www.helioxos.dev/release-0-18.md): The choice of apps Heliox may read, one clarifying question, task costs and limits, dropped documents, speech recognition in its own process, system schedules, installers per system, upgrading and known limits.
+- [Release 0.17](https://www.helioxos.dev/release-0-17.md): The previous release. Real-time conversation with measured response times, the live companion, approval cards and undo.
 - [Product overview](https://www.helioxos.dev/index.html.md): Capabilities, installation, architecture, availability, and important limitations.
 - [Heliox OS identity](https://www.helioxos.dev/what-is-heliox-os.md): Canonical name, domain, repository, supported platforms, limitations, and the explicit Heliox IDE boundary.
 - [Machine-readable capability catalog](https://www.helioxos.dev/capabilities.json): Canonical source for the filterable homepage capability explorer, including action types, platform declarations, permission and approval requirements, specialist providers, verifier coverage, and plugin manifests.
 - [How to make an AI agent ask before it acts](https://www.helioxos.dev/ai-agent-approval-and-undo.md): How to make any agent ask first, what a Heliox approval card says, what can and cannot be undone, and receipts.
-- [Download Heliox OS](https://www.helioxos.dev/download.md): File links and sizes per system, unsigned-installer warnings, checksums and first-run download sizes.
+- [Download Heliox OS](https://www.helioxos.dev/download.md): File links per system, unsigned-installer warnings, checksums and first-run download sizes.
 - [A local AI assistant for your computer](https://www.helioxos.dev/local-ai-assistant.md): What stays on the computer with a local model, what needs a network, setup with Ollama, and what works without a model.
-- [Live companion](https://www.helioxos.dev/live-companion.md): What it notices, reads and skips, and its scripted test with simulated typists.
+- [Live companion](https://www.helioxos.dev/live-companion.md): What it notices, how to choose the apps it may read, where the window name goes, and its scripted test with simulated typists.
 - [Frequently asked questions](https://www.helioxos.dev/faq.md): Direct answers about what it is, cost, safety, offline use, systems, installer warnings, models, voice, undo, privacy, upgrading and troubleshooting.
 - [Releases](https://github.com/VyomKulshrestha/Heliox-OS/releases): Official installers and release notes.
-- [v0.17.0 release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md): Current features, upgrade guidance, known limits and fixed issues.
-- [v0.16.0 release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/releases/v0.16.0.md): Previous release (to-dos, watchers, habits, quick answers).
+- [v0.18.0 release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/releases/v0.18.0.md): Current features, upgrade guidance, known limits and fixed issues.
+- [v0.17.0 release notes](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/releases/v0.17.0.md): Previous release (spoken conversation, the live companion, plain approval cards).
 - [Generated changelog](https://www.helioxos.dev/changelog.md): Versioned product milestones generated from the daemon's shipped changelog.
 - [Machine-readable releases](https://www.helioxos.dev/releases.json): Current version and structured feature records.
 - [JSON Feed](https://www.helioxos.dev/releases.feed.json): JSON Feed 1.1 release updates.
 - [RSS Feed](https://www.helioxos.dev/releases.xml): RSS 2.0 release updates.
 - [Source repository](https://github.com/VyomKulshrestha/Heliox-OS): MIT-licensed source and project documentation.
-- [Cost](https://www.helioxos.dev/cost.md): What is free, who bills for a model key, what a local model uses, and hosted-service status.
+- [Cost](https://www.helioxos.dev/cost.md): What is free, who bills for a model key, what a task has cost and how to limit it, what a local model uses, and hosted-service status.
 
 ## Trust and Safety
 
 - [Evidence and limitations](https://www.helioxos.dev/proof.md): Generated capability coverage, guarded latency distributions, local status actions, intent-routing controls, the built-in command suite, event-loop responsiveness, learned-risk validation, CI links, hardware boundaries, and closed regressions.
-- [Privacy policy](https://www.helioxos.dev/privacy.html.md): Local records (including undo copies, task receipts, the opt-in activity timeline, to-dos, habits, focus history, snippets, memory-only clipboard history, and what the live companion never reads), generated passwords, external providers, credentials, sensors, and telemetry boundaries.
+- [Privacy policy](https://www.helioxos.dev/privacy.html.md): Which apps Heliox may read by itself and where the window name and title go, local records (including undo copies, task receipts, the opt-in activity timeline, to-dos, habits, focus history, snippets, memory-only clipboard history, and what the live companion never reads), generated passwords, external providers, credentials, sensors, and telemetry boundaries.
 - [Security overview](https://www.helioxos.dev/whitepaper.html.md): What checks a plan, what always asks, what is refused, credentials, auditing and known limits.
 - [Security policy](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/SECURITY.md): How to report a vulnerability.
-- [Security design](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/SECURITY_DESIGN.md): Implementation-specific rules for code, commands, jobs and approvals, including per-task undo, signed task receipts, the activity timeline, focus sessions, phone requests, and backups.
+- [Security design](https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/SECURITY_DESIGN.md): Implementation-specific rules for code, commands, jobs and approvals, including per-task undo, signed task receipts, the activity timeline, focus sessions, phone requests, and backups.
 - [Architecture](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/docs/ARCHITECTURE.md): Runtime components, data flows, and authority boundaries.
 - [AI visibility audit](https://www.helioxos.dev/ai-visibility.md): 68 recurring prompts, real ChatGPT and Gemini samples, citation coverage, discovery gaps, and explicit measurement limits.
 - [Visibility report](https://www.helioxos.dev/visibility-report.json): Machine-readable 18 October 2026 source-readiness and assistant-sampling results.
@@ -78,7 +82,7 @@ For machine calls, start with the [developer portal](https://www.helioxos.dev/de
 
 ## Developers
 
-- [Heliox OS developer portal](https://www.helioxos.dev/developers): Public API quickstart, OpenAPI schemas, typed errors, versioning, deprecation, rate limits, MCP, local CLI, and authority boundaries.
+- [Heliox OS developer portal](https://www.helioxos.dev/developers): Public API quickstart, OpenAPI schemas, typed errors, versioning, deprecation, rate limits, MCP, the local MCP server (`uvx pilot-daemon mcp`), local CLI, and authority boundaries.
 - [Contact Heliox OS](https://www.helioxos.dev/contact): Verified support, community, privacy, security-reporting, and maintainer channels.
 - [Versioned public API status](https://www.helioxos.dev/api/v1/status): Read-only service status and canonical discovery links.
 - [README](https://github.com/VyomKulshrestha/Heliox-OS/blob/main/README.md): Setup, features, action catalog, testing, and troubleshooting.

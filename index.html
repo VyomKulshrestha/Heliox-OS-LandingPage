@@ -69,9 +69,9 @@
           "mainEntityOfPage": "https://www.helioxos.dev/what-is-heliox-os.html",
           "codeRepository": "https://github.com/VyomKulshrestha/Heliox-OS",
           "downloadUrl": "https://www.helioxos.dev/download.html",
-          "softwareVersion": "0.17.0",
-          "releaseNotes": "https://www.helioxos.dev/release-0-17.html",
-          "dateModified": "2026-12-23",
+          "softwareVersion": "0.18.0",
+          "releaseNotes": "https://www.helioxos.dev/release-0-18.html",
+          "dateModified": "2026-12-25",
           "applicationCategory": "UtilitiesApplication",
           "applicationSubCategory": "AI desktop automation agent",
           "operatingSystem": "Windows 10/11, macOS 10.15 or later, Linux (x86_64)",
@@ -90,6 +90,9 @@
             "Approval cards that say in one sentence what each step will do and whether it can be undone",
             "Spoken conversation in real time that stops when you start talking",
             "Opt-in live companion that points out a slip at your next pause",
+            "A choice of which apps Heliox may read by itself, with nothing read on a new install before the choice",
+            "One question when a request fits several files, folders or triggers",
+            "What a task has spent on model calls, and a limit per task",
             "Independent checks after 85 of the 106 actions that change something",
             "Undo that names anything it could not put back",
             "Natural-language desktop automation",
@@ -136,7 +139,7 @@
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
-            "url": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0"
+            "url": "https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0"
           },
           "subjectOf": {
             "@type": "Dataset",
@@ -236,8 +239,8 @@
             <a href="#features">Explore the system</a>
             <a href="proof.html">Evidence</a>
             <a href="/developers">Developers / API</a>
-            <a href="download.html">Download v0.17.0</a>
-            <a href="release-0-17.html">What is new in 0.17</a>
+            <a href="download.html">Download v0.18.0</a>
+            <a href="release-0-18.html">What is new in 0.18</a>
             <a class="heliox-nav__mobile-sponsor" href="https://github.com/sponsors/VyomKulshrestha" target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>
             <a class="heliox-nav__mobile-github" href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
         </div>
@@ -312,7 +315,7 @@
             <img src="assets/scroll-world/posters/clip-01-start.webp" alt="A Heliox service robot overlooking a storm-lit autonomous city" width="1920" height="1080" fetchpriority="high" />
             <div class="heliox-scroll-fallback__shade"></div>
             <div class="heliox-scroll-fallback__copy">
-                <span>v0.17.0 / OPEN-SOURCE DESKTOP AGENT</span>
+                <span>v0.18.0 / OPEN-SOURCE DESKTOP AGENT</span>
                 <h2>Tell Heliox what you want done on your computer.</h2>
                 <p>It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake. Free for Windows, macOS and Linux.</p>
             </div>
@@ -329,7 +332,7 @@
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                     </span>
-                    v0.17.0 Conversation, the Live Companion and Plain Approval Cards
+                    v0.18.0 A Choice of Apps, One Question and Task Costs
                 </div>
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-headline font-bold text-white leading-[1.1]">
                     An open-source AI agent that controls your computer and <span
@@ -342,7 +345,7 @@
                     <a href="#install"
                         class="bg-primary-container text-on-primary-fixed px-8 py-4 font-bold rounded-lg shadow-[0_0_20px_rgba(0,225,255,0.2)] hover:scale-105 hover:shadow-[0_0_35px_rgba(0,225,255,0.35)] transition-all inline-flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">download</span>
-                        Download v0.17.0
+                        Download v0.18.0
                     </a>
                     <a href="#features"
                         class="glass-panel ghost-border px-8 py-4 font-bold text-primary rounded-lg hover:bg-primary/10 transition-all flex items-center justify-center">
@@ -409,7 +412,7 @@
                         <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">visibility</span>
                     </div>
                     <h3 class="text-xl font-headline font-bold text-white">Screen context</h3>
-                    <p class="text-sm text-on-surface-variant leading-relaxed">Opt-in monitoring follows the active window and visual changes. "Read my screen" runs text recognition on your computer when you ask. What is on screen never approves an action.</p>
+                    <p class="text-sm text-on-surface-variant leading-relaxed">You choose which apps Heliox may read by itself, and a new install reads none before you choose. "Read my screen" runs text recognition on your computer when you ask. What is on screen never approves an action.</p>
                 </div>
                 <!-- Card 4 -->
                 <div class="glass-panel ghost-border p-8 rounded-xl space-y-5 hover:translate-y-[-8px] transition-all duration-300 group">
@@ -424,7 +427,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- ═══════════════ JARVIS AUTONOMY v0.17.0 ═══════════════ -->
+        <!-- ═══════════════ JARVIS AUTONOMY v0.18.0 ═══════════════ -->
         <section id="jarvis" class="relative overflow-hidden rounded-2xl p-[1px] bg-gradient-to-r from-primary/40 via-secondary/40 to-primary/40 shadow-[0_0_40px_rgba(162,5,255,0.15)]">
             <div class="bg-surface-container-low rounded-2xl px-6 py-10 md:px-10 lg:px-12 relative overflow-hidden space-y-10">
                 <div class="absolute top-0 right-0 w-80 h-80 bg-secondary/10 blur-[100px] pointer-events-none"></div>
@@ -456,7 +459,7 @@
                             <span class="text-lg">🧠</span>
                             <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Adaptive Proactive Suggestions</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">Pattern-matches local screen context and surfaces visible, optional help before you ask. Accept/dismiss feedback tunes each pattern's timing and priority, and temporarily suppresses repeatedly rejected suggestions.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Pattern-matches the apps you let Heliox read and surfaces visible, optional help before you ask. Accept/dismiss feedback tunes each pattern's timing and priority, and temporarily suppresses repeatedly rejected suggestions.</p>
                     </div>
                     <!-- 2 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -480,7 +483,7 @@
                             <span class="text-lg">👁️</span>
                             <h4 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Live companion</h4>
                         </div>
-                        <p class="text-sm text-on-surface-variant leading-relaxed">Off until you turn it on. It notices a wrong weekday, a wrong sum, a pasted key or a risky command and says so at your next pause. It never reads password fields or the apps on your "never reads" list.</p>
+                        <p class="text-sm text-on-surface-variant leading-relaxed">Off until you turn it on. It notices a wrong weekday, a wrong sum, a pasted key or a risky command and says so at your next pause. It reads only in the apps you allow, and never password fields or password managers.</p>
                     </div>
                     <!-- 5 -->
                     <div class="p-5 rounded-xl bg-surface/50 border border-white/5 hover:border-secondary/30 hover:bg-surface-container-highest/60 transition-all space-y-3 group">
@@ -789,11 +792,11 @@
         <section id="actions" class="space-y-10">
             <div class="text-center space-y-4">
                 <h2 class="text-4xl md:text-5xl font-headline font-bold text-white"><span class="count-up" data-target="162">162</span> Action Types</h2>
-                <p class="text-on-surface-variant max-w-2xl mx-auto">v0.17.0 declares 162 action types, each with a provider among 21 specialists. 85 of the 106 actions that change something have an independent check afterwards, 15 more are checked when a plan declares a check, and the other 6 rely on the executor result. The remaining 56 only read. What is available depends on your system, permissions and connected services.</p>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">v0.18.0 declares 162 action types, each with a provider among 21 specialists. 85 of the 106 actions that change something have an independent check afterwards, 15 more are checked when a plan declares a check, and the other 6 rely on the executor result. The remaining 56 only read. What is available depends on your system, permissions and connected services.</p>
             </div>
             <div class="capability-explorer-launch glass-panel ghost-border" aria-labelledby="capability-explorer-launch-title">
                 <div>
-                    <p class="capability-explorer-kicker">v0.17 capability explorer</p>
+                    <p class="capability-explorer-kicker">v0.18 capability explorer</p>
                     <h3 id="capability-explorer-launch-title">Trace every action to its specialist and verification depth.</h3>
                     <p>Filter the canonical 162-action catalog without treating provider coverage as independent outcome verification.</p>
                 </div>
@@ -1156,40 +1159,46 @@
             <div class="max-w-4xl space-y-5">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-secondary/30 bg-secondary/10 text-secondary text-xs font-label tracking-widest uppercase">
                     <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">new_releases</span>
-                    Public release &middot; v0.17.0 &middot; <time datetime="2026-12-23">23 December 2026</time>
+                    Public release &middot; v0.18.0 &middot; <time datetime="2026-12-25">25 December 2026</time>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">Conversation, the Live Companion and Plain Approval Cards</h2>
-                <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl">In v0.17.0 you can talk with Heliox in real time, and each approval card says in one sentence what a step will do and whether it can be undone. <a href="release-0-17.html">Read everything that is new in 0.17</a>.</p>
+                <h2 class="text-4xl md:text-5xl font-headline font-bold text-white">A Choice of Apps, One Question and Task Costs</h2>
+                <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl">In v0.18.0 you choose which apps Heliox may read by itself, Heliox asks when a request fits several files, and the approval card shows what a task has spent on model calls. <a href="release-0-18.html">Read everything that is new in 0.18</a>.</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">mic</span><h3 class="text-lg font-bold text-white mt-4">Talk in real time</h3><p class="text-sm text-on-surface-variant mt-2">Heliox answers out loud and stops talking when you start. "Speak aloud" in Settings turns the voice off and keeps everything as text.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">visibility</span><h3 class="text-lg font-bold text-white mt-4">Live companion</h3><p class="text-sm text-on-surface-variant mt-2">Opt-in. It notices slips while you type or speak and says so at your next pause. It never reads password fields, its own window or the apps on your list, which starts with 1Password, Bitwarden, KeePass, LastPass, Dashlane and Keychain Access. <a href="live-companion.html">More</a></p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">fact_check</span><h3 class="text-lg font-bold text-white mt-4">Plain approval cards</h3><p class="text-sm text-on-surface-variant mt-2">What you asked, then one sentence per step. Three reviewers answer in one strip: Clear, Flagged, Stopped or Did not run. If one stopped the plan, Deny is highlighted.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">record_voice_over</span><h3 class="text-lg font-bold text-white mt-4">Speak it, click to approve</h3><p class="text-sm text-on-surface-variant mt-2">A spoken request may ask for what a typed one may, but a spoken "yes" never approves it. You do that in the window. A spoken "no" denies.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">undo</span><h3 class="text-lg font-bold text-white mt-4">Undo that says what it left</h3><p class="text-sm text-on-surface-variant mt-2">The undo card counts what it put back and names anything it could not, such as a file that stays.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">shield</span><h3 class="text-lg font-bold text-white mt-4">Limits on background jobs</h3><p class="text-sm text-on-surface-variant mt-2">A job may do only what whoever started it could do directly. Shell commands and writes to start-up places ask every time.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">download</span><h3 class="text-lg font-bold text-white mt-4">A first run that asks</h3><p class="text-sm text-on-surface-variant mt-2">Nothing is installed until you press "Set up Heliox", and each part shows its size and source first.</p></article>
-                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">neurology</span><h3 class="text-lg font-bold text-white mt-4">Brain interface: research</h3><p class="text-sm text-on-surface-variant mt-2">Synthetic and recorded EEG work in software. Nothing has been tested with a live headset on a person, and physical control is turned off in code.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">visibility</span><h3 class="text-lg font-bold text-white mt-4">You choose what it reads</h3><p class="text-sm text-on-surface-variant mt-2">Setup asks which apps Heliox may read by itself: "Every app except these", "Only these apps" or "None for now". A new install reads none before you answer. <a href="live-companion.html#which-apps">More</a></p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">manage_search</span><h3 class="text-lg font-bold text-white mt-4">One question, no guess</h3><p class="text-sm text-on-surface-variant mt-2">When a request fits two to four files, folders or triggers equally well, Heliox asks which one you mean and does nothing until you answer.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">calculate</span><h3 class="text-lg font-bold text-white mt-4">What a task has cost</h3><p class="text-sm text-on-surface-variant mt-2">The approval card shows what the request has spent on model calls. With a cloud provider you can set a limit in dollars for one task. <a href="cost.html#task-cost">More</a></p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">content_paste</span><h3 class="text-lg font-bold text-white mt-4">Dropped documents</h3><p class="text-sm text-on-surface-variant mt-2">When Heliox cannot read a Word document, PDF or text file you dropped, one sentence names the file and says why.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">mic</span><h3 class="text-lg font-bold text-white mt-4">Speech that recovers</h3><p class="text-sm text-on-surface-variant mt-2">Speech recognition runs in a process of its own, so a crash there no longer ends Heliox. On Windows the voice plays through WASAPI.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-primary">monitoring</span><h3 class="text-lg font-bold text-white mt-4">Fewer looks at the screen</h3><p class="text-sm text-on-surface-variant mt-2">After a minute with no input and nothing new, Heliox looks less often. It takes no picture while the computer is locked or the display is off.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-secondary">schedule</span><h3 class="text-lg font-bold text-white mt-4">One form for schedules</h3><p class="text-sm text-on-surface-variant mt-2">"Every day at 9:00" means the same on Windows, macOS and Linux. A schedule the system cannot run exactly is refused with what it can do.</p></article>
+                <article class="glass-panel ghost-border rounded-xl p-6"><span class="material-symbols-outlined text-tertiary">fact_check</span><h3 class="text-lg font-bold text-white mt-4">Steps left out are named</h3><p class="text-sm text-on-surface-variant mt-2">The approval card says which step cannot be done and why. The receipt counts it as not done.</p></article>
+            </div>
+            <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 space-y-4">
+                <h3 class="text-lg font-bold text-white">Where the name of your window goes</h3>
+                <p class="text-sm text-on-surface-variant">Once your choice allows it, the name and title of the window in front go with your request to the model you chose: to the provider with a cloud model. With a model on your computer they stay there, unless a cloud provider you also set answers in its place.</p>
+                <p class="text-sm text-on-surface-variant">After any answer, Heliox never reads password fields, password managers or what is in its own window. It reads nothing from an app it cannot name. <a href="privacy.html#which-apps">Privacy policy</a></p>
             </div>
             <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 space-y-4">
                 <h3 class="text-lg font-bold text-white">How fast it answers</h3>
                 <p class="text-sm text-on-surface-variant">Time from your last word to the first sound of the answer. Measured on 24 November 2026 on one development laptop, with synthetic questions played through the real listener, server and voice, Claude Haiku 5.5 as the talk model and playback silenced.</p>
                 <div class="overflow-x-auto"><table class="w-full text-sm text-on-surface-variant"><thead><tr><th scope="col" class="py-2 text-left">Voice</th><th scope="col" class="py-2 text-left">Median</th><th scope="col" class="py-2 text-left">Slowest turn</th></tr></thead><tbody><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Pocket TTS on the processor, streaming</th><td class="py-2">1.48 to 1.59 s</td><td class="py-2">2.00 to 4.33 s</td></tr><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Kokoro on a graphics card</th><td class="py-2">1.53 to 1.60 s</td><td class="py-2">2.14 to 2.69 s</td></tr><tr class="border-t border-white/5"><th scope="row" class="py-2 text-left">Kokoro on the processor</th><td class="py-2">2.10 s</td><td class="py-2">3.94 s</td></tr></tbody></table></div>
-                <p class="text-xs text-on-surface-variant">Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, 0.72 to 1.12 s across those runs. A person's own voice in a real room has not been measured. <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.17.0/docs/INTERACTION_MODEL.md#3-measured">How it was measured</a>.</p>
+                <p class="text-xs text-on-surface-variant">Ranges span that day's runs. Every figure includes the talk model's own wait before its first word, 0.72 to 1.12 s across those runs. A person's own voice in a real room has not been measured. <a href="https://github.com/VyomKulshrestha/Heliox-OS/blob/v0.18.0/docs/INTERACTION_MODEL.md#3-measured">How it was measured</a>.</p>
             </div>
             <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 space-y-4">
                 <h3 class="text-lg font-bold text-white">Known limits</h3>
                 <ul class="list-disc pl-6 space-y-2 text-sm text-on-surface-variant">
                     <li>The installers are not code-signed or notarised yet, so Windows and macOS warn before the first open. Windows 11 with Smart App Control on blocks the app.</li>
-                    <li>Not built yet: a cost estimate before a task runs, one clarifying question in the middle of a run, and an "only these apps" mode for the live companion.</li>
+                    <li>Heliox asks which file you mean when the plan is made, never in the middle of a run. A task gets no cost estimate until 5 earlier ones like it have finished.</li>
+                    <li>On Linux with Wayland, the live companion does not read the screen.</li>
                     <li>6 of the 106 actions that change something rely on the executor's result without an independent check.</li>
                     <li>Automated tests do not prove the camera, microphone, speakers, EEG or human accuracy.</li>
                 </ul>
-                <p class="text-sm"><a href="release-0-17.html#known-limits">All known limits of v0.17.0</a></p>
+                <p class="text-sm"><a href="release-0-18.html#known-limits">All known limits of v0.18.0</a></p>
             </div>
             <div class="glass-panel ghost-border rounded-xl p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div><p class="text-xs font-mono text-primary tracking-widest uppercase">Versioned evidence</p><p class="text-white mt-2"><a href="proof.html">Read the dated benchmark results</a> and <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml">current CI results</a>.</p><p class="text-xs text-on-surface-variant mt-2">The benchmark snapshot is from 26 October 2026 and was taken with v0.16.0.</p></div>
-                <div class="flex flex-wrap gap-3 shrink-0"><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0" target="_blank" class="bg-primary-container text-on-primary-fixed px-6 py-3 font-bold rounded-lg hover:scale-105 transition-all">Download v0.17.0</a><a href="release-0-17.html" class="glass-panel border border-secondary/30 text-secondary px-6 py-3 font-bold rounded-lg hover:bg-secondary/10 transition-all">What is new</a></div>
+                <div class="flex flex-wrap gap-3 shrink-0"><a href="https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0" target="_blank" class="bg-primary-container text-on-primary-fixed px-6 py-3 font-bold rounded-lg hover:scale-105 transition-all">Download v0.18.0</a><a href="release-0-18.html" class="glass-panel border border-secondary/30 text-secondary px-6 py-3 font-bold rounded-lg hover:bg-secondary/10 transition-all">What is new</a></div>
             </div>
         </section>
 
@@ -1267,7 +1276,7 @@
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">1.</span>
-                            <p class="text-sm text-on-surface-variant">Download <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_x64-setup.exe</code> or the <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">.msi</code> from the latest published release.</p>
+                            <p class="text-sm text-on-surface-variant">Download <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.18.0_x64-setup.exe</code> or the <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">.msi</code> from the latest published release.</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
@@ -1293,11 +1302,11 @@
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">1.</span>
-                            <p class="text-sm text-on-surface-variant">Download for Apple Silicon: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_aarch64.dmg</code></p>
+                            <p class="text-sm text-on-surface-variant">Download for Apple Silicon: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.18.0_aarch64.dmg</code></p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
-                            <p class="text-sm text-on-surface-variant">Download for Intel: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.17.0_x64.dmg</code></p>
+                            <p class="text-sm text-on-surface-variant">Download for Intel: <code class="text-primary/80 bg-primary/10 px-1.5 py-0.5 rounded text-xs">Heliox-OS_0.18.0_x64.dmg</code></p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">3.</span>
@@ -1323,7 +1332,7 @@
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">2.</span>
-                            <p class="text-sm text-on-surface-variant">Install it with <code>sudo apt install ./Heliox-OS_0.17.0_amd64.deb</code> or <code>sudo dnf install ./Heliox-OS-0.17.0-1.x86_64.rpm</code>, or make the AppImage executable and run it. x86_64 only; the files are not signed.</p>
+                            <p class="text-sm text-on-surface-variant">Install it with <code>sudo apt install ./Heliox-OS_0.18.0_amd64.deb</code> or <code>sudo dnf install ./Heliox-OS-0.18.0-1.x86_64.rpm</code>, or make the AppImage executable and run it. x86_64 only; the files are not signed.</p>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="text-primary font-headline font-bold text-sm mt-0.5">3.</span>
@@ -1524,7 +1533,7 @@
                     <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases" target="_blank" id="download-btn-2"
                         class="bg-primary-container text-on-primary-fixed px-10 py-4 font-bold rounded-lg shadow-[0_0_25px_rgba(0,225,255,0.4)] hover:scale-105 transition-all inline-flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">download</span>
-                        Download v0.17.0
+                        Download v0.18.0
                     </a>
                     <a id="discord-btn" href="https://discord.gg/EcEtkBfXU" target="_blank"
                         class="glass-panel ghost-border px-10 py-4 font-bold text-white rounded-lg hover:bg-white/5 transition-all flex items-center justify-center">
@@ -1559,7 +1568,7 @@
         <div class="capability-explorer-shell">
             <header class="capability-explorer-header">
                 <div>
-                    <p class="capability-explorer-kicker">Heliox OS / v0.17.0</p>
+                    <p class="capability-explorer-kicker">Heliox OS / v0.18.0</p>
                     <h2 id="capability-explorer-title">Capability explorer</h2>
                     <p>Provider coverage shows that an action has an executable route. It does not mean the outcome has a separate observed post-condition check.</p>
                 </div>
@@ -1609,7 +1618,7 @@
     </dialog>
 
     <!-- Footer -->
-    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-17.html">What is new in 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
+    <footer class="bg-[#0e0e12] w-full py-12 border-t border-[#353439]/20"><!-- site-links:start --><nav class="site-links" aria-label="All pages"><div><strong>Start here</strong><ul><li><a href="/">Home</a></li><li><a href="/what-is-heliox-os.html">What Heliox OS is</a></li><li><a href="/download.html">Download</a></li><li><a href="/release-0-18.html">What is new in 0.18</a></li><li><a href="/release-0-17.html">Release 0.17</a></li><li><a href="/faq.html">Questions and answers</a></li><li><a href="/cost.html">Cost</a></li><li><a href="/changelog.md">Changelog</a></li></ul></div><div><strong>What you can do</strong><ul><li><a href="/voice-control.html">Voice control</a></li><li><a href="/accessibility-hands-free.html">Hands-free control</a></li><li><a href="/gesture-gaze-control.html">Gestures and gaze</a></li><li><a href="/browser-app-control.html">Browser and apps</a></li><li><a href="/autonomous-workflows.html">Background jobs</a></li><li><a href="/live-companion.html">Live companion</a></li><li><a href="/local-ai-assistant.html">Local AI assistant</a></li><li><a href="/plugin-marketplace.html">Plugins</a></li><li><a href="/subscription-models.html">Use an AI subscription</a></li><li><a href="/neural-research.html">EEG research</a></li></ul></div><div><strong>Compare</strong><ul><li><a href="/open-source-computer-use-agents.html">Open-source computer use agents</a></li><li><a href="/heliox-vs-openclaw.html">Heliox OS vs OpenClaw</a></li><li><a href="/claude-cowork-alternative.html">Claude Cowork alternative</a></li><li><a href="/heliox-vs-windows-copilot.html">Heliox OS vs Copilot on Windows</a></li><li><a href="/heliox-vs-open-interpreter.html">Heliox OS vs Open Interpreter</a></li><li><a href="/heliox-vs-traditional-automation.html">Heliox OS vs scripts and RPA</a></li></ul></div><div><strong>Safety and evidence</strong><ul><li><a href="/ai-agent-approval-and-undo.html">Approval and undo</a></li><li><a href="/whitepaper.html">Is it safe?</a></li><li><a href="/proof.html">Evidence and benchmarks</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/developers">Developers and API</a></li><li><a href="/contact">Contact</a></li></ul></div></nav><!-- site-links:end -->
         <div class="flex flex-col md:flex-row justify-between items-center px-8 md:px-12 max-w-7xl mx-auto gap-8">
             <div class="text-lg font-black text-[#00e1ff] font-headline tracking-widest">
                 HELIOX OS
@@ -1628,7 +1637,7 @@
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
                     href="#comparisons">Comparisons</a>
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
-                    href="release-0-17.html">Release 0.17</a>
+                    href="release-0-18.html">Release 0.18</a>
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
                     href="faq.html">FAQ</a>
                 <a class="text-white/40 hover:text-[#dfb7ff] transition-transform hover:translate-y-[-2px]"
@@ -1645,11 +1654,11 @@
                     href="https://github.com/VyomKulshrestha/Heliox-OS" target="_blank">GitHub</a>
             </div>
             <div class="text-white/40 font-headline text-[10px] uppercase tracking-widest">
-                &copy; 2026 Heliox OS. v0.17.0 &middot; Updated <time datetime="2026-12-23">23 December 2026</time>
+                &copy; 2026 Heliox OS. v0.18.0 &middot; Updated <time datetime="2026-12-25">25 December 2026</time>
             </div>
         </div>
     </footer>
-    <script defer src="scroll-world-bootstrap.js?v=6"></script>
+    <script defer src="scroll-world-bootstrap.js?v=7"></script>
     <script defer src="script.js?v=22"></script>
 </body>
 

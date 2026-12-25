@@ -10,7 +10,7 @@
                 id: 'awakening',
                 label: 'Awakening',
                 anchors: ['#top'],
-                eyebrow: 'v0.17.0 / OPEN-SOURCE DESKTOP AGENT',
+                eyebrow: 'v0.18.0 / OPEN-SOURCE DESKTOP AGENT',
                 title: 'Tell Heliox what you want done on your computer.',
                 body: 'It shows the plan, has it checked before it acts, and can put things back afterwards. You can type to it or talk to it, and it answers out loud. With the live companion on, it speaks up the second before you send a mistake.',
                 accent: '#6deeff',
@@ -32,7 +32,7 @@
                     { value: '5', label: 'permission tiers' }
                 ],
                 cta: {
-                    primary: { label: 'Download v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
+                    primary: { label: 'Download v0.18.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0' },
                     secondary: { label: 'Explore source', href: 'https://github.com/VyomKulshrestha/Heliox-OS' }
                 }
             },
@@ -68,19 +68,19 @@
                 clip: 'assets/scroll-world/clip-03.mp4',
                 clipAv1: 'assets/scroll-world/optimized-av1/clip-03.mp4',
                 signals: [
-                    { title: 'What it never reads', body: 'Password fields, its own window, and the apps on your list, which starts with 1Password, Bitwarden and KeePass.' },
-                    { title: 'What it keeps', body: 'Nothing it reads is logged, stored or sent.' },
+                    { title: 'What it never reads', body: 'Password fields, password managers, its own window, and any app outside the choice you made.' },
+                    { title: 'What it keeps', body: 'What the companion reads is not logged, stored or sent.' },
                     { title: 'Correct a running task', body: 'Ask a question, change the task or stop it while it is still running.' },
                     { title: 'Next steps', body: 'It can offer a next step after a checked result. You decide whether it runs.' }
                 ]
             },
             {
                 id: 'release',
-                label: 'v0.17 Release',
+                label: 'v0.18 Release',
                 anchors: ['#release', '#architecture'],
-                eyebrow: 'HELIOX OS v0.17.0 / 23 DECEMBER 2026',
-                title: 'Talk to it. Read each step in plain words.',
-                body: 'Each approval card says in one sentence what a step will do and whether it can be undone. From your last word to the first sound of the answer took 1.48 to 2.10 s (median by voice) and up to 4.33 s, on one laptop with synthetic questions, 24 November 2026.',
+                eyebrow: 'HELIOX OS v0.18.0 / 25 DECEMBER 2026',
+                title: 'You choose which apps it may read.',
+                body: 'A new install reads no app by itself before you answer. After that, the name and title of the window in front go with your request to the model you chose, a cloud model included. From your last word to the first sound of the answer took 1.48 to 2.10 s (median by voice) and up to 4.33 s, on one laptop with synthetic questions, 24 November 2026.',
                 accent: '#c4a4ff',
                 align: 'right',
                 still: 'assets/scroll-world/posters/clip-04-start.webp',
@@ -92,14 +92,14 @@
                     { target: 162, label: 'kinds of action' }
                 ],
                 signals: [
-                    { title: 'Speak it, click to approve', body: 'A spoken "yes" approves nothing. A spoken "no" denies.' },
-                    { title: 'Undo that says what it left', body: 'The undo card names anything it could not put back.' },
-                    { title: 'Limits on background jobs', body: 'A job may do only what whoever started it could do directly.' },
+                    { title: 'One question', body: 'When a request fits several files, Heliox asks which one you mean and waits.' },
+                    { title: 'What a task has cost', body: 'The approval card shows what the request has spent on model calls.' },
+                    { title: 'Steps left out are named', body: 'The card says which step cannot be done, and why.' },
                     { title: 'Known limits', body: 'Installers are not code-signed yet. No live headset test of the Brain interface.' }
                 ],
                 cta: {
-                    primary: { label: 'Get v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
-                    secondary: { label: 'What is new and known limits', href: 'release-0-17.html' }
+                    primary: { label: 'Get v0.18.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0' },
+                    secondary: { label: 'What is new and known limits', href: 'release-0-18.html' }
                 }
             },
             {
@@ -219,7 +219,7 @@
                     { title: 'Your model', body: 'Add your own key, sign in with a Codex or Claude subscription, or use a local model.' }
                 ],
                 cta: {
-                    primary: { label: 'Download v0.17.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.17.0' },
+                    primary: { label: 'Download v0.18.0', href: 'https://github.com/VyomKulshrestha/Heliox-OS/releases/tag/v0.18.0' },
                     secondary: { label: 'Files, warnings and checksums', href: 'download.html' }
                 }
             },
@@ -255,7 +255,7 @@
                         { label: 'Security', href: 'whitepaper.html' },
                         { label: 'YouTube', href: 'https://www.youtube.com/@HelioxOS' }
                     ],
-                    meta: '© 2026 HELIOX OS / v0.17.0'
+                    meta: '© 2026 HELIOX OS / v0.18.0'
                 }
             }
         ]
